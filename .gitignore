@@ -1,0 +1,67 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+auth.json
+/storage/*.key
+
+# Dependencies and build output
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/public/fonts-manifest.dev.json
+/storage/pail
+
+# Storage (keep the folder structure through each .gitignore)
+/storage/logs/*
+!/storage/logs/.gitignore
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+!/storage/framework/cache/data/
+/storage/framework/cache/data/*
+!/storage/framework/cache/data/.gitignore
+!/storage/framework/cache/locks/
+/storage/framework/cache/locks/*
+!/storage/framework/cache/locks/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/app/public/*
+!/storage/app/public/.gitignore
+
+# Tests and static analysis
+.phpunit.result.cache
+/.phpunit.cache
+/.phpstan
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log
+
+# Editors and OS files
+/.fleet
+/.idea
+/.vscode
+/.nova
+/.zed
+.DS_Store
+Thumbs.db
+
+# Local tooling files
+/.codex
+/.cursor/
+.phpactor.json
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+
+# Database dumps, releases and backups
+*.sql
+*.sql.gz
+/releases
+/backups
+*.zip
