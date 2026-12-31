@@ -11,12 +11,14 @@ use App\Models\User;
 use App\Support\AdminMenu;
 use App\Support\Modules\ModuleLoader;
 use App\Support\Settings;
+use App\View\Composers\SiteChrome;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -48,6 +50,8 @@ class AppServiceProvider extends ServiceProvider
         $this->registerGates();
 
         Route::model('event', SpecialEvent::class);
+
+        View::composer('components.layouts.site', SiteChrome::class);
 
         Blade::if('feature', fn (string $name) => feature($name));
 

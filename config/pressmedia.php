@@ -94,6 +94,11 @@ return [
 
     'settings' => [
         'site_name' => ['system' => false, 'rules' => ['required', 'string', 'max:100']],
+        'tagline' => ['system' => false, 'rules' => ['nullable', 'string', 'max:150']],
+        'editor_name' => ['system' => false, 'rules' => ['nullable', 'string', 'max:100']],
+        'publisher_name' => ['system' => false, 'rules' => ['nullable', 'string', 'max:100']],
+        'contact_address' => ['system' => false, 'rules' => ['nullable', 'string', 'max:255']],
+        'contact_phone' => ['system' => false, 'rules' => ['nullable', 'string', 'max:100']],
         'home_layout' => ['system' => true, 'default' => 'classic', 'rules' => ['required', 'in:classic,magazine,modern']],
         'header_style' => ['system' => true, 'default' => 'default', 'rules' => ['required', 'in:default,centered']],
         'theme_color' => ['system' => true, 'default' => '#0b4f6c', 'rules' => ['required', 'hex_color']],

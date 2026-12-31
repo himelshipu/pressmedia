@@ -84,6 +84,32 @@ class News extends Model
         $query->where('status', NewsStatus::Published)->where('published_at', '>', now());
     }
 
+    /**
+     * What a public list shows, newest first. The text is never loaded.
+     *
+     * @param  Builder<News>  $query
+     */
+    public function scopeForList(Builder $query): void
+    {
+        $query->published()
+            ->select(['id', 'category_id', 'reporter_id', 'byline_text', 'shoulder', 'title', 'slug', 'excerpt', 'thumbnail_id', 'is_live', 'published_at'])
+            ->with(['category:id,name,slug,parent_id', 'reporter:id,name,slug,photo', 'thumbnail'])
+            ->orderByDesc('published_at')
+            ->orderByDesc('id');
+    }
+
+    /**
+     * The public address. Needs the category loaded.
+     */
+    public function url(): string
+    {
+        return route('news.show', array_filter([
+            'category' => $this->category?->slug,
+            'news' => $this->id,
+            'slug' => $this->slug,
+        ], fn ($part) => $part !== null && $part !== ''));
+    }
+
     public function isVisible(): bool
     {
         return $this->status === NewsStatus::Published && $this->published_at !== null && $this->published_at->lte(now());
@@ -138,6 +164,14 @@ class News extends Model
     public function reporter(): BelongsTo
     {
         return $this->belongsTo(Reporter::class);
+    }
+
+    /**
+     * @return BelongsTo<SpecialEvent, $this>
+     */
+    public function event(): BelongsTo
+    {
+        return $this->belongsTo(SpecialEvent::class, 'event_id');
     }
 
     /**

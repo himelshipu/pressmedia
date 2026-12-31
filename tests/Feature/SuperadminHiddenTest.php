@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\Category;
 use App\Models\News;
+use App\Models\Page;
 use App\Models\Reporter;
 use App\Models\SpecialEvent;
 use App\Models\Tag;
@@ -36,6 +37,11 @@ it('keeps the superadmin out of every page', function (string $state) {
         '/admin/users', '/admin/users/create', "/admin/users/{$user->id}/edit",
         '/admin/media', '/admin/tag-suggestions?q=pol',
     ];
+
+    if ($state === 'admin') {
+        $page = Page::query()->create(['title' => 'x', 'slug' => 'x']);
+        array_push($pages, '/admin/pages', '/admin/pages/create', "/admin/pages/{$page->id}/edit");
+    }
 
     foreach ($pages as $page) {
         $content = (string) $this->get($page)->assertOk()->getContent();

@@ -2,12 +2,20 @@
 :root {
     /* Overridden per site from the theme colour setting. */
     --brand: #0b4f6c;
+    /* The brand colour as text: lifted on dark backgrounds to stay readable. */
+    --brand-ink: var(--brand);
+}
+
+.dark {
+    --brand-ink: color-mix(in oklab, var(--brand) 40%, white);
 }
 
 @theme inline {
     --color-brand: var(--brand);
     --color-brand-strong: color-mix(in oklab, var(--brand) 82%, black);
     --color-brand-soft: color-mix(in oklab, var(--brand) 10%, white);
+    --color-brand-ink: var(--brand-ink);
+    --color-ink: #111827;
 
     --font-sans: 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
     --font-serif: 'Noto Serif Bengali', ui-serif, Georgia, serif;

@@ -28,6 +28,9 @@ return Application::configure(basePath: dirname(__DIR__))
             Route::middleware(['web', SetAdminLocale::class])
                 ->prefix('admin/system')
                 ->group(__DIR__.'/../routes/system.php');
+
+            // Category addresses are a single segment, so they are matched last.
+            Route::middleware('web')->group(__DIR__.'/../routes/categories.php');
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {

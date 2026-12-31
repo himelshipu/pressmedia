@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 function registerMenuRoutes(): void
 {
     foreach (['news.index', 'photocards.index', 'homepage.index', 'categories.index', 'events.index',
-        'reporters.index', 'analytics', 'ads.index', 'users.index', 'settings.edit'] as $name) {
+        'reporters.index', 'analytics', 'ads.index', 'users.index', 'pages.index', 'settings.edit'] as $name) {
         Route::get('/_menu/'.$name, fn () => '')->name('admin.'.$name);
     }
 
@@ -61,7 +61,7 @@ it('shows each role only its own menu', function () {
         ->and(menuFor(User::factory()->onlineHead()->make()))
         ->toBe(['dashboard', 'news', 'homepage', 'categories', 'reporters', 'analytics', 'users'])
         ->and(menuFor(User::factory()->admin()->make()))
-        ->toBe(['dashboard', 'news', 'homepage', 'categories', 'reporters', 'analytics', 'ads', 'users', 'settings']);
+        ->toBe(['dashboard', 'news', 'homepage', 'categories', 'reporters', 'analytics', 'ads', 'users', 'pages', 'settings']);
 });
 
 it('adds feature entries only when the feature is on', function () {

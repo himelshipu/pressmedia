@@ -7,6 +7,7 @@ namespace App\Support;
 use App\Enums\Role;
 use App\Models\User;
 use Database\Seeders\DefaultCategoriesSeeder;
+use Database\Seeders\DefaultPagesSeeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -89,6 +90,8 @@ class Installer
                 $this->createAccount($data['admin_name'], $data['admin_email'], $data['admin_password'], Role::Admin);
 
                 app(DefaultCategoriesSeeder::class)->run();
+
+                app(DefaultPagesSeeder::class)->run();
 
                 $this->settings->set('site_name', $data['site_name']);
 

@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\ReporterController;
 use App\Http\Controllers\Admin\SpecialEventController;
 use App\Http\Controllers\Admin\TagController;
@@ -76,6 +77,8 @@ Route::middleware('staff')->group(function () {
             Route::get('users/{user}/edit', 'edit')->middleware('can:update,user')->name('users.edit');
             Route::put('users/{user}', 'update')->name('users.update');
         });
+
+        Route::resource('pages', PageController::class)->except('show')->middleware('can:settings.manage');
 
         // Anyone who writes news may look up existing tags.
         Route::get('tag-suggestions', [TagController::class, 'suggest'])->middleware('can:news.write')->name('tags.suggest');

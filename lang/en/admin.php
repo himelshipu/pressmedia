@@ -47,6 +47,7 @@ return [
         'analytics' => 'Analytics',
         'ads' => 'Ads',
         'users' => 'Users',
+        'pages' => 'Pages',
         'settings' => 'Settings',
     ],
 ];

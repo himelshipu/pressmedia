@@ -1,0 +1,50 @@
+# কমান্ডের তালিকা
+
+সব কমান্ড প্রজেক্ট ফোল্ডারে (`/var/www/pressmedia`) চালাবেন।
+
+## প্রতিদিনের কাজ (লোকাল)
+
+| কমান্ড | কী করে | কখন |
+|---|---|---|
+| `npm run dev` | CSS/JS বদল সাথে সাথে দেখায় | কাজ করার সময় চালু রাখবেন |
+| `sudo -u www-data php artisan schedule:work` | ছবির ছোট সাইজ বানায়, নির্ধারিত সময়ের খবর প্রকাশ করে | ছবি আপলোড বা নির্ধারিত প্রকাশ দেখার সময় |
+| `npm run build` | চূড়ান্ত CSS/JS বানায় | `npm run dev` বন্ধ রেখে সাইট দেখতে হলে |
+
+সাইট: `http://pressmedia.local` · অ্যাডমিন: `http://pressmedia.local/admin`
+
+## নতুন কোড আসার পরে
+
+| কমান্ড | কখন |
+|---|---|
+| `composer install` | `composer.json` বদলালে |
+| `npm install` | `package.json` বদলালে |
+| `php artisan migrate` | নতুন migration এলে |
+| `php artisan optimize:clear` | পুরনো কিছু দেখালে (ক্যাশ মোছে) |
+
+## সাইট সেটআপ ও সেটিংস
+
+| কমান্ড | কী করে |
+|---|---|
+| `php artisan site:install` | খালি ডাটাবেসে প্রথমবার সেটআপ (একবারই; ব্রাউজারে `/install`-ও একই কাজ) |
+| `sudo -u www-data php artisan site:set features.events on` | কোনো ফিচার চালু বা বন্ধ (`on` / `off`) |
+| `sudo -u www-data php artisan site:set user_limit 10` | ইউজার সীমা (`null` দিলে সীমা নেই) |
+| `sudo -u www-data php artisan site:set home_layout magazine` | হোমপেজ লেআউট: `classic`, `magazine`, `modern` |
+| `sudo -u www-data php artisan demo:content` | নকশা দেখার জন্য নমুনা খবর বসায় (শুধু লোকালে); `--remove` দিলে ঠিক সেগুলোই মুছে দেয় |
+| `php artisan news:publish-due` | সময় হয়ে যাওয়া নির্ধারিত খবর হাতে প্রকাশ (সাধারণত নিজে থেকে হয়) |
+
+ফিচারের নাম ভুল দিলে কমান্ডটা সঠিক নামের তালিকা দেখায়।
+`sudo -u www-data` দেওয়া হয় কারণ ক্যাশ ফাইলগুলোর মালিক ওয়েব সার্ভার।
+
+## টেস্ট ও কোড যাচাই
+
+| কমান্ড | কী করে | কখন |
+|---|---|---|
+| `php artisan test tests/Feature/NewsTest.php` | শুধু একটা অংশের টেস্ট | প্রতিটা টাস্কের পরে |
+| `composer test` | সব PHP টেস্ট | ধাপের শেষে |
+| `composer lint` | কোড স্টাইল (Pint) ও Larastan | ধাপের শেষে |
+| `composer format` | কোড স্টাইল নিজে ঠিক করে | lint আটকালে |
+| `npm test` | বিজয় কনভার্টারের টেস্ট | কনভার্টার বদলালে, ধাপের শেষে |
+
+## সাবধান
+
+`php artisan migrate:fresh` বা `migrate:reset` **ডাটাবেসের সব ডেটা মুছে দেয়**। আসল ডেটা থাকলে চালাবেন না।

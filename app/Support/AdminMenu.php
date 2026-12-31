@@ -34,6 +34,7 @@ class AdminMenu
         ['label' => 'admin.menu.analytics', 'route' => 'admin.analytics', 'icon' => 'chart', 'ability' => 'analytics.view'],
         ['label' => 'admin.menu.ads', 'route' => 'admin.ads.index', 'icon' => 'megaphone', 'ability' => 'ads.manage'],
         ['label' => 'admin.menu.users', 'route' => 'admin.users.index', 'icon' => 'users', 'ability' => 'viewAny', 'model' => User::class],
+        ['label' => 'admin.menu.pages', 'route' => 'admin.pages.index', 'icon' => 'news', 'ability' => 'settings.manage'],
         ['label' => 'admin.menu.settings', 'route' => 'admin.settings.edit', 'icon' => 'cog', 'ability' => 'settings.manage'],
     ];
 

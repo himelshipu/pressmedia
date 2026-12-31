@@ -7,6 +7,9 @@
 @source '../views/install';
 @source '../views/components';
 @source not '../views/components/layouts/front.blade.php';
+@source not '../views/components/layouts/site.blade.php';
+@source not '../views/components/site';
+@source not '../views/components/news';
 @source '../js/admin.js';
 
 @layer components {
