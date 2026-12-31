@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Admin;
 
+use App\Enums\Permission;
+use App\Models\HomeSection;
 use App\Models\News;
 use App\Models\SpecialEvent;
 use App\Support\BodySanitizer;
@@ -65,6 +67,12 @@ class NewsRequest extends FormRequest
                 ...SpecialEvent::query()->ongoing()->pluck('id')->all(),
                 ...($news?->event_id ? [$news->event_id] : []),
             ])]] : []),
+            // Absent for anyone who may not pin, which leaves pins untouched.
+            ...($this->user()?->can(Permission::PinToHomepage->value) ? [
+                'pin_section' => ['nullable', 'integer', 'exists:home_sections,id'],
+                'pin_position' => ['nullable', 'integer', 'between:1,'.HomeSection::MAX_ITEMS],
+                'pin_expires_at' => ['nullable', 'date', 'after:now'],
+            ] : []),
             'thumbnail_id' => ['nullable', 'integer', 'exists:media,id'],
             'thumbnail_caption' => ['nullable', 'string', 'max:255'],
             'tags' => ['array', 'max:20'],

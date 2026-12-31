@@ -108,6 +108,17 @@
                             <x-admin.checkbox name="is_live" :label="__('news.live')" :checked="$news->is_live" />
                         @endfeature
                     </div>
+
+                    @can('homepage.pin')
+                        <fieldset class="space-y-3 border-t border-neutral-100 pt-4" x-data="{ section: @js((string) old('pin_section', $pin?->home_section_id)) }">
+                            <legend class="sr-only">{{ __('news.pin') }}</legend>
+                            <x-admin.select name="pin_section" :label="__('news.pin')" :options="$pinSections" :value="$pin?->home_section_id" :placeholder="__('news.not_pinned')" x-model="section" />
+                            <div x-cloak x-show="section" class="space-y-3">
+                                <x-admin.input type="number" name="pin_position" :label="__('news.pin_position')" :value="$pin?->position ?? 1" min="1" max="{{ \App\Models\HomeSection::MAX_ITEMS }}" />
+                                <x-admin.input type="datetime-local" name="pin_expires_at" :label="__('news.pin_until')" :value="$pin?->expires_at?->format('Y-m-d\TH:i')" :hint="__('news.pin_until_hint')" />
+                            </div>
+                        </fieldset>
+                    @endcan
                 </div>
             </x-admin.card>
 

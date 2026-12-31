@@ -57,4 +57,6 @@ return [
     'report_count' => ':countটি রিপোর্ট',
     'reports' => 'সব রিপোর্ট',
     'no_reporters' => 'এখনো কোনো প্রতিবেদক নেই।',
+    'section_titles' => ['lead' => 'প্রধান খবর', 'breaking' => 'ব্রেকিং', 'latest' => 'সর্বশেষ', 'most_read' => 'সর্বাধিক পঠিত', 'category' => '', 'event' => ''],
+    'all_of' => 'সব খবর',
 ];

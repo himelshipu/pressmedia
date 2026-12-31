@@ -30,10 +30,15 @@
 | `sudo -u www-data php artisan site:set user_limit 10` | ইউজার সীমা (`null` দিলে সীমা নেই) |
 | `sudo -u www-data php artisan site:set home_layout magazine` | হোমপেজ লেআউট: `classic`, `magazine`, `modern` |
 | `sudo -u www-data php artisan demo:content` | নকশা দেখার জন্য নমুনা খবর বসায় (শুধু লোকালে); `--remove` দিলে ঠিক সেগুলোই মুছে দেয় |
+| `php artisan db:seed --class=DefaultHomeSectionsSeeder` | ডিফল্ট হোমপেজ সেকশন বসায় (সেকশন আগে থেকে থাকলে কিছু করে না) |
 | `php artisan news:publish-due` | সময় হয়ে যাওয়া নির্ধারিত খবর হাতে প্রকাশ (সাধারণত নিজে থেকে হয়) |
 
 ফিচারের নাম ভুল দিলে কমান্ডটা সঠিক নামের তালিকা দেখায়।
 `sudo -u www-data` দেওয়া হয় কারণ ক্যাশ ফাইলগুলোর মালিক ওয়েব সার্ভার।
+
+### "Permission denied" (laravel.log বা cache) দেখালে
+
+ওই ফাইলগুলো ওয়েব সার্ভারের তৈরি। কমান্ডটার আগে `sudo -u www-data` দিয়ে চালান।
 
 ## টেস্ট ও কোড যাচাই
 

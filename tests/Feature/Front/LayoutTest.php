@@ -44,7 +44,8 @@ it('shows the menu, breaking line and footer around the latest news', function (
     Page::query()->create(['title' => 'খালি পাতা', 'slug' => 'empty']);
     app(Settings::class)->set('editor_name', 'নমুনা সম্পাদক');
 
-    $this->get('/')
+    // The homepage takes its breaking line from a section; other pages always have it.
+    $this->get('/economy')
         ->assertOk()
         ->assertSee('অর্থনীতি')
         ->assertSee('ব্রেকিং')

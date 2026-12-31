@@ -6,6 +6,8 @@ namespace App\Providers;
 
 use App\Auth\StaffUserProvider;
 use App\Enums\Permission;
+use App\Models\HomePlacement;
+use App\Models\HomeSection;
 use App\Models\SpecialEvent;
 use App\Models\User;
 use App\Support\AdminMenu;
@@ -50,6 +52,8 @@ class AppServiceProvider extends ServiceProvider
         $this->registerGates();
 
         Route::model('event', SpecialEvent::class);
+        Route::model('section', HomeSection::class);
+        Route::model('placement', HomePlacement::class);
 
         View::composer('components.layouts.site', SiteChrome::class);
 

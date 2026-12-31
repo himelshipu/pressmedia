@@ -9,6 +9,7 @@ use App\Events\NewsUpdated;
 use App\Models\News;
 use App\Models\Tag;
 use App\Models\User;
+use App\Support\Home\Pins;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -18,7 +19,7 @@ use Illuminate\Support\Str;
  */
 class NewsWriter
 {
-    public function __construct(private readonly BodySanitizer $sanitizer)
+    public function __construct(private readonly BodySanitizer $sanitizer, private readonly Pins $pins)
     {
     }
 
@@ -33,7 +34,7 @@ class NewsWriter
 
         DB::transaction(function () use ($news, $data, $action, $user, $wasDraft): void {
             $body = $this->sanitizer->clean((string) ($data['body'] ?? ''));
-            $attributes = Arr::except($data, ['body', 'tags', 'action', 'published_at']);
+            $attributes = Arr::except($data, ['body', 'tags', 'action', 'published_at', 'pin_section', 'pin_position', 'pin_expires_at']);
 
             if (! empty($attributes['reporter_id'])) {
                 $attributes['byline_text'] = null;
@@ -66,6 +67,15 @@ class NewsWriter
 
             $news->save();
             $news->body()->updateOrCreate([], ['body' => $body]);
+
+            if (array_key_exists('pin_section', $data)) {
+                $this->pins->set(
+                    $news,
+                    empty($data['pin_section']) ? null : (int) $data['pin_section'],
+                    (int) ($data['pin_position'] ?? 1),
+                    $data['pin_expires_at'] ?? null,
+                );
+            }
 
             if (array_key_exists('tags', $data)) {
                 /** @var list<string> $names */

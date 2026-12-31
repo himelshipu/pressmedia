@@ -7,6 +7,7 @@ namespace App\Support;
 use App\Enums\Role;
 use App\Models\User;
 use Database\Seeders\DefaultCategoriesSeeder;
+use Database\Seeders\DefaultHomeSectionsSeeder;
 use Database\Seeders\DefaultPagesSeeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
@@ -92,6 +93,7 @@ class Installer
                 app(DefaultCategoriesSeeder::class)->run();
 
                 app(DefaultPagesSeeder::class)->run();
+                app(DefaultHomeSectionsSeeder::class)->run();
 
                 $this->settings->set('site_name', $data['site_name']);
 

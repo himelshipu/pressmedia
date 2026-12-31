@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\Auth\PasswordResetController;
 use App\Http\Controllers\Admin\Auth\SessionController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\HomepageController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\PageController;
@@ -79,6 +80,17 @@ Route::middleware('staff')->group(function () {
         });
 
         Route::resource('pages', PageController::class)->except('show')->middleware('can:settings.manage');
+
+        Route::controller(HomepageController::class)->middleware('can:homepage.manage')->prefix('homepage')->name('homepage.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('reorder', 'reorder')->name('reorder');
+            Route::get('create', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('{section}/edit', 'edit')->name('edit');
+            Route::put('{section}', 'update')->name('update');
+            Route::delete('{section}', 'destroy')->name('destroy');
+            Route::delete('pins/{placement}', 'unpin')->name('unpin');
+        });
 
         // Anyone who writes news may look up existing tags.
         Route::get('tag-suggestions', [TagController::class, 'suggest'])->middleware('can:news.write')->name('tags.suggest');

@@ -36,6 +36,7 @@ it('keeps the superadmin out of every page', function (string $state) {
         '/admin/events', '/admin/events/create', "/admin/events/{$event->id}/edit",
         '/admin/users', '/admin/users/create', "/admin/users/{$user->id}/edit",
         '/admin/media', '/admin/tag-suggestions?q=pol',
+        '/admin/homepage', '/admin/homepage/create?type=latest',
     ];
 
     if ($state === 'admin') {

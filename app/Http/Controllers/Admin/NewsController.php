@@ -8,6 +8,8 @@ use App\Events\NewsDeleted;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\NewsRequest;
 use App\Models\Category;
+use App\Models\HomePlacement;
+use App\Models\HomeSection;
 use App\Models\Media;
 use App\Models\News;
 use App\Models\Reporter;
@@ -114,6 +116,14 @@ class NewsController extends Controller
                     ->orderBy('name')
                     ->pluck('name', 'id')
                 : null,
+            'pin' => $news->exists ? HomePlacement::query()->current()->where('news_id', $news->id)->first() : null,
+            // Headings are what the editor knows the sections by.
+            'pinSections' => HomeSection::query()
+                ->with(['category:id,name', 'event:id,name'])
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->get()
+                ->mapWithKeys(fn (HomeSection $section) => [$section->id => $section->heading()]),
             'thumbnail' => $thumbnailId ? Media::query()->find((int) $thumbnailId) : null,
         ]);
     }

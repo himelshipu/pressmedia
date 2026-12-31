@@ -3,8 +3,12 @@
 declare(strict_types=1);
 
 use App\Enums\Role;
+use App\Enums\SectionType;
 use App\Models\Category;
+use App\Models\HomeSection;
 use App\Models\User;
+use Database\Seeders\DefaultCategoriesSeeder;
+use Database\Seeders\DefaultHomeSectionsSeeder;
 
 function installData(array $changes = []): array
 {
@@ -116,4 +120,13 @@ describe('site:set', function () {
         'site:set features.nonsense on',
         'site:set features.events maybe',
     ]);
+});
+
+it('gives a new site its default homepage, once', function () {
+    $this->seed(DefaultCategoriesSeeder::class);
+    $this->seed(DefaultHomeSectionsSeeder::class);
+    $this->seed(DefaultHomeSectionsSeeder::class);
+
+    expect(HomeSection::query()->count())->toBe(11)
+        ->and(HomeSection::query()->orderBy('sort_order')->first()->type)->toBe(SectionType::Breaking);
 });
