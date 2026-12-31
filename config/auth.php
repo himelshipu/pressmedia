@@ -65,8 +65,9 @@ return [
 
     'providers' => [
         'users' => [
-            'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', User::class),
+            // Eloquent, minus the scope that hides accounts from other users.
+            'driver' => 'staff',
+            'model' => User::class,
         ],
 
         // 'users' => [

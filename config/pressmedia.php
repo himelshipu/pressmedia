@@ -37,4 +37,56 @@ return [
         'search' => env('SCOUT_DRIVER'),
     ]),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Installer lock
+    |--------------------------------------------------------------------------
+    |
+    | Written when installation finishes. While it exists /install stays closed.
+    |
+    */
+
+    'install_lock' => storage_path('app/private/installed.lock'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Features
+    |--------------------------------------------------------------------------
+    |
+    | Every optional feature and whether a new site starts with it.
+    |
+    */
+
+    'features' => [
+        'photocard' => false,
+        'events' => false,
+        'live' => false,
+        'webpush' => false,
+        'video' => false,
+        'photos' => false,
+        'reporters_page' => true,
+        'prayer_time' => false,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Known settings
+    |--------------------------------------------------------------------------
+    |
+    | "system" settings are managed by the service provider only. "rules"
+    | validate values given to `php artisan site:set`.
+    |
+    */
+
+    'settings' => [
+        'site_name' => ['system' => false, 'rules' => ['required', 'string', 'max:100']],
+        'home_layout' => ['system' => true, 'default' => 'classic', 'rules' => ['required', 'in:classic,magazine,modern']],
+        'header_style' => ['system' => true, 'default' => 'default', 'rules' => ['required', 'in:default,centered']],
+        'theme_color' => ['system' => true, 'default' => '#0b4f6c', 'rules' => ['required', 'hex_color']],
+        'features' => ['system' => true, 'default' => [], 'rules' => ['present', 'array']],
+        'package_expires_at' => ['system' => true, 'rules' => ['nullable', 'date']],
+        'user_limit' => ['system' => true, 'rules' => ['nullable', 'integer', 'min:1']],
+        'installed_at' => ['system' => true, 'rules' => ['required', 'date']],
+    ],
+
 ];

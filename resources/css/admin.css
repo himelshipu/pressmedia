@@ -4,6 +4,18 @@
 
 @source '../views/admin';
 @source '../views/system';
+@source '../views/install';
 @source '../views/components';
 @source not '../views/components/layouts/front.blade.php';
 @source '../js/admin.js';
+
+@layer components {
+    .form-control {
+        @apply block w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-base shadow-xs sm:text-sm;
+        @apply focus:border-brand focus:outline-2 focus:outline-brand/30 disabled:bg-neutral-100;
+    }
+
+    .form-control-invalid {
+        @apply border-red-500;
+    }
+}
