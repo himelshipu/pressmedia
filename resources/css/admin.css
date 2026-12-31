@@ -1,0 +1,9 @@
+@import 'tailwindcss' source(none);
+@import './fonts.css';
+@import './theme.css';
+
+@source '../views/admin';
+@source '../views/system';
+@source '../views/components';
+@source not '../views/components/layouts/front.blade.php';
+@source '../js/admin.js';

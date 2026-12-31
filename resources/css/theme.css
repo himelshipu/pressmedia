@@ -1,0 +1,22 @@
+/* Design tokens shared by the public site and the admin panel. */
+:root {
+    /* Overridden per site from the theme colour setting. */
+    --brand: #0f5e9c;
+}
+
+@theme inline {
+    --color-brand: var(--brand);
+    --color-brand-strong: color-mix(in oklab, var(--brand) 82%, black);
+    --color-brand-soft: color-mix(in oklab, var(--brand) 10%, white);
+
+    --font-sans: 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Noto Serif Bengali', ui-serif, Georgia, serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+}

@@ -1,0 +1,10 @@
+@import 'tailwindcss' source(none);
+@import './fonts.css';
+@import './theme.css';
+
+/* Only scan public views, so admin utilities never reach readers. */
+@source '../views/front';
+@source '../views/components';
+@source not '../views/components/admin';
+@source not '../views/components/layouts/admin.blade.php';
+@source '../js/front.js';
