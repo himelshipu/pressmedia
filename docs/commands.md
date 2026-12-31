@@ -29,9 +29,13 @@
 | `sudo -u www-data php artisan site:set features.events on` | কোনো ফিচার চালু বা বন্ধ (`on` / `off`) |
 | `sudo -u www-data php artisan site:set user_limit 10` | ইউজার সীমা (`null` দিলে সীমা নেই) |
 | `sudo -u www-data php artisan site:set home_layout magazine` | হোমপেজ লেআউট: `classic`, `magazine`, `modern` |
-| `sudo -u www-data php artisan demo:content` | নকশা দেখার জন্য নমুনা খবর বসায় (শুধু লোকালে); `--remove` দিলে ঠিক সেগুলোই মুছে দেয় |
+| `sudo -u www-data php artisan db:seed --class=DemoSeeder` | নকশা দেখার ডেমো পত্রিকা (৪০ খবর, ৬ প্রতিবেদক) বসায়; আবার চালালে আগেরটা সরিয়ে নতুন বসায়। **হোমপেজ সেকশন আর সাইটের নাম/যোগাযোগ বদলে দেয়।** আসল সাইটে চালাবেন না |
 | `php artisan db:seed --class=DefaultHomeSectionsSeeder` | ডিফল্ট হোমপেজ সেকশন বসায় (সেকশন আগে থেকে থাকলে কিছু করে না) |
 | `php artisan news:publish-due` | সময় হয়ে যাওয়া নির্ধারিত খবর হাতে প্রকাশ (সাধারণত নিজে থেকে হয়) |
+
+ডেমোর ছবি রাখবেন `storage/app/demo-images`-এ (JPG/PNG/WebP)। `reporter` দিয়ে শুরু নামের ফাইল প্রতিবেদকের ছবি হয়, বাকিগুলো খবরের ছবি। ছবি না থাকলে রঙিন গ্রেডিয়েন্ট দেখায়।
+
+সোশ্যাল লিংক আর লোগোও `site:set` দিয়ে: `facebook_url`, `youtube_url`, `x_url`, `instagram_url`, `logo` (`storage/app/public`-এর ভেতরের পথ)।
 
 ফিচারের নাম ভুল দিলে কমান্ডটা সঠিক নামের তালিকা দেখায়।
 `sudo -u www-data` দেওয়া হয় কারণ ক্যাশ ফাইলগুলোর মালিক ওয়েব সার্ভার।
@@ -49,6 +53,15 @@
 | `composer lint` | কোড স্টাইল (Pint) ও Larastan | ধাপের শেষে |
 | `composer format` | কোড স্টাইল নিজে ঠিক করে | lint আটকালে |
 | `npm test` | বিজয় কনভার্টারের টেস্ট | কনভার্টার বদলালে, ধাপের শেষে |
+
+## ডিজাইন মিলিয়ে দেখা
+
+| কমান্ড | কী করে | কখন |
+|---|---|---|
+| `npm run shots` | হোম (তিন লেআউট), একটা খবর আর অর্থনীতি পেজের স্ক্রিনশট `storage/screenshots`-এ রাখে, সাথে ডিজাইন HTML-এরও | পাবলিক UI বদলালে |
+| `npx playwright install chromium` | স্ক্রিনশটের ব্রাউজার নামায় | নতুন কম্পিউটারে একবার |
+
+লোকালে `http://pressmedia.local/?layout=magazine` (বা `modern`) দিলে সেটিং না বদলেই অন্য লেআউট দেখা যায়।
 
 ## সাবধান
 

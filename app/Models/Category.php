@@ -16,12 +16,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $id
  * @property string $name
  * @property string $slug
+ * @property string|null $description
  * @property int|null $parent_id
  * @property int $sort_order
  * @property string|null $color
  * @property bool $is_active
  */
-#[Fillable(['name', 'slug', 'parent_id', 'sort_order', 'color', 'is_active'])]
+#[Fillable(['name', 'slug', 'description', 'parent_id', 'sort_order', 'color', 'is_active'])]
 class Category extends Model
 {
     /** @use HasFactory<CategoryFactory> */

@@ -1,24 +1,29 @@
-<div class="grid gap-6 lg:grid-cols-3">
-    <x-news.card :news="$news->first()" lead excerpt priority :level="2" class="lg:col-span-2" />
-    <div class="grid content-start gap-6 sm:grid-cols-2 lg:grid-cols-1">
-        @foreach ($news->slice(1, 2) as $item)
-            <x-news.card :news="$item" />
-        @endforeach
+{{-- A wide opening story, a row of cards, then the two lists side by side. --}}
+@php $rest = $news->slice(1); @endphp
+<section class="mag linked">
+    <x-news.image :media="$news->first()->thumbnail" :alt="$news->first()->title" :width="1200" :seed="$news->first()->id" priority />
+    <div>
+        @if ($news->first()->shoulder)
+            <div class="shoulder">{{ $news->first()->shoulder }}</div>
+        @endif
+        <h2><a href="{{ $news->first()->url() }}" class="stretch">{{ $news->first()->title }}</a></h2>
+        <p>{{ $news->first()->excerpt }}</p>
+        <x-news.meta :news="$news->first()" />
     </div>
-</div>
+</section>
 
-@if ($news->count() > 3)
-    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        @foreach ($news->slice(3) as $item)
-            <x-news.card :news="$item" />
+@if ($rest->isNotEmpty())
+    <div @class(['mt rows-sm', $rest->count() === 3 ? 'row3' : 'row4'])>
+        @foreach ($rest as $item)
+            <x-news.card :news="$item" excerpt />
         @endforeach
     </div>
 @endif
 
 @if ($rail)
-    <div class="mt-10 grid gap-10 md:grid-cols-2">
+    <div class="mt duo">
         @foreach ($rail as $block)
-            <x-news.ranked :items="$block['news']" :title="$block['section']->heading()" />
+            <x-news.ranked :items="$block['news']->take(5)" :title="$block['section']->heading()" time />
         @endforeach
     </div>
 @endif

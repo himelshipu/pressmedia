@@ -6,6 +6,7 @@
 
             <x-admin.input name="name" :label="__('categories.name')" :value="$category->name" required maxlength="100" />
             <x-admin.input name="slug" :label="__('categories.slug')" :value="$category->slug" :hint="__('categories.slug_hint')" required maxlength="100" />
+            <x-admin.input name="description" :label="__('categories.description')" :value="$category->description" :hint="__('categories.description_hint')" maxlength="255" />
             <x-admin.select name="parent_id" :label="__('categories.parent')" :options="$parents" :value="$category->parent_id" :placeholder="__('categories.no_parent')" />
 
             <div x-data="{ use: @js((bool) old('color', $category->color)), color: @js(old('color', $category->color) ?? '#0b4f6c') }">

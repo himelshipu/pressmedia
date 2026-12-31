@@ -58,6 +58,7 @@ class CategoryRequest extends FormRequest
                     }
                 },
             ],
+            'description' => ['nullable', 'string', 'max:255'],
             'color' => ['nullable', 'hex_color'],
             'is_active' => ['boolean'],
         ];

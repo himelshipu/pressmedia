@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Front;
 
+use App\Models\Category;
 use App\Models\News;
+use App\Support\ArticleBody;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
@@ -32,15 +34,22 @@ class NewsController extends FrontController
             return redirect()->to($item->url(), 301);
         }
 
-        $related = $this->related($item);
+        // "The same category" means its whole family, so a small sub-category is not left bare.
+        $top = $item->category->parent ?? $item->category;
+        $family = Category::query()->where('id', $top->id)->orWhere('parent_id', $top->id)->pluck('id')->all();
+
+        $related = $this->related($item, $family);
         $shown = [$item->id, ...$related->modelKeys()];
 
         return view('front.news.show', [
             'news' => $item,
             'related' => $related,
-            'latest' => $this->latest(5, $shown),
+            'topCategory' => $top,
+            'mostRead' => $this->mostRead(5),
+            'bodyParts' => ArticleBody::split((string) $item->body?->body),
+            'reportCount' => $item->reporter_id === null ? 0 : News::query()->published()->where('reporter_id', $item->reporter_id)->count(),
             'sameCategory' => News::query()->forList()
-                ->where('category_id', $item->category_id)
+                ->whereIn('category_id', $family)
                 ->whereKeyNot($shown)
                 ->limit(3)
                 ->get(),
@@ -50,9 +59,10 @@ class NewsController extends FrontController
     /**
      * Stories sharing a tag first, then the newest of the same category.
      *
+     * @param  array<int, mixed>  $family
      * @return Collection<int, News>
      */
-    private function related(News $news, int $limit = 4): Collection
+    private function related(News $news, array $family, int $limit = 4): Collection
     {
         $tagIds = $news->tags->modelKeys();
 
@@ -64,7 +74,7 @@ class NewsController extends FrontController
 
         if ($related->count() < $limit) {
             $related = $related->concat(News::query()->forList()
-                ->where('category_id', $news->category_id)
+                ->whereIn('category_id', $family)
                 ->whereKeyNot([$news->id, ...$related->modelKeys()])
                 ->limit($limit - $related->count())
                 ->get());

@@ -19,7 +19,7 @@ class MediaLibrary
     /**
      * Keep a WebP copy no wider than 1200px. The original is not stored.
      */
-    public function add(UploadedFile $file, User $uploader, ?string $alt = null): Media
+    public function add(UploadedFile $file, ?User $uploader, ?string $alt = null): Media
     {
         $image = $this->images->read($file->getPathname())->scaleDown(width: Media::LARGE, height: 1600);
         $path = 'media/'.now()->format('Y/m').'/'.Str::uuid().'-'.Media::LARGE.'.webp';
@@ -30,7 +30,7 @@ class MediaLibrary
             'width' => $image->width(),
             'height' => $image->height(),
             'alt' => $alt,
-            'uploaded_by' => $uploader->getKey(),
+            'uploaded_by' => $uploader?->getKey(),
         ]);
 
         MediaUploaded::dispatch($media);

@@ -21,14 +21,14 @@
         } catch {}
     </script>
 
-    @foreach (['noto-sans-bengali-bengali', 'noto-serif-bengali-bengali'] as $font)
+    @foreach (['noto-sans-bengali-bengali-400', 'noto-serif-bengali-bengali-700'] as $font)
         <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset("resources/fonts/{$font}.woff2") }}" crossorigin>
     @endforeach
 
     @vite(['resources/css/front.css', 'resources/js/front.js'])
     <x-brand-style />
 </head>
-<body {{ $attributes->class('min-h-screen bg-white font-sans text-ink antialiased dark:bg-neutral-950 dark:text-neutral-100') }}>
+<body {{ $attributes->class('site min-h-screen antialiased') }}>
     {{ $slot }}
 </body>
 </html>

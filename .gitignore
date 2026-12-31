@@ -13,6 +13,7 @@ auth.json
 /public/storage
 /public/fonts-manifest.dev.json
 /storage/pail
+/storage/screenshots
 
 # Storage (keep the folder structure through each .gitignore)
 /storage/logs/*

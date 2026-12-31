@@ -1,39 +1,54 @@
+{{-- docs/design/html/category.html --}}
 @php
     $items = $news->getCollection();
     $hasLead = $news->currentPage() === 1 && $items->count() >= 3;
+    $first = $items->first();
     $crumbs = $category->is($top) ? [$category->name => null] : [$top->name => route('category', $top->slug), $category->name => null];
-    $chip = 'shrink-0 rounded-full border px-4 py-1.5 text-sm font-semibold';
-    $on = 'border-ink bg-ink text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900';
-    $off = 'border-neutral-300 hover:border-brand-ink dark:border-neutral-700';
 @endphp
-<x-layouts.site :title="$category->name" :current="$top->id">
-    <div class="shell py-6">
-        <x-site.breadcrumbs :items="$crumbs" />
-        <h1 class="mt-1 font-serif text-4xl font-bold">{{ $category->name }}</h1>
-
-        @if ($children->isNotEmpty())
-            <div class="mt-4 flex gap-2 overflow-x-auto pb-1">
-                <a href="{{ route('category', $top->slug) }}" @class([$chip, $category->is($top) ? $on : $off])>{{ __('site.all') }}</a>
-                @foreach ($children as $child)
-                    <a href="{{ route('category', $child->slug) }}" @class([$chip, $category->is($child) ? $on : $off])>{{ $child->name }}</a>
-                @endforeach
+<x-layouts.site :title="$category->name" :description="$category->description" :current="$top->id">
+    <div class="wrap">
+        <div class="chead">
+            <x-site.breadcrumbs :items="$crumbs" />
+            <h1>{{ $category->name }}</h1>
+            @if ($category->description)
+                <div class="desc">{{ $category->description }}</div>
+            @endif
+            <div class="chips">
+                @if ($children->isNotEmpty())
+                    <a href="{{ route('category', $top->slug) }}" @class(['on' => $category->is($top)])>{{ __('site.all') }}</a>
+                    @foreach ($children as $child)
+                        <a href="{{ route('category', $child->slug) }}" @class(['on' => $category->is($child)])>{{ $child->name }}</a>
+                    @endforeach
+                @endif
             </div>
+        </div>
+
+        @if ($hasLead)
+            <section class="top">
+                <article class="main linked">
+                    <x-news.image :media="$first->thumbnail" :alt="$first->title" :width="1200" :seed="$first->id" priority />
+                    @if ($first->shoulder)
+                        <div class="shoulder">{{ $first->shoulder }}</div>
+                    @endif
+                    <h2><a href="{{ $first->url() }}" class="stretch">{{ $first->title }}</a></h2>
+                    <p>{{ $first->excerpt }}</p>
+                </article>
+                <div class="side2">
+                    @foreach ($items->slice(1, 2) as $item)
+                        <article class="linked">
+                            <x-news.image :media="$item->thumbnail" :alt="$item->title" :width="400" :seed="$item->id" />
+                            <h2><a href="{{ $item->url() }}" class="stretch">{{ $item->title }}</a></h2>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
         @endif
 
-        <div class="mt-5 border-t border-neutral-200 pt-6 dark:border-neutral-800">
-            @if ($hasLead)
-                <div class="mb-10 grid gap-6 lg:grid-cols-5">
-                    <x-news.card :news="$items->first()" lead excerpt priority :level="2" class="lg:col-span-3" />
-                    <div class="grid content-start gap-6 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
-                        @foreach ($items->slice(1, 2) as $item)
-                            <x-news.card :news="$item" :level="2" />
-                        @endforeach
-                    </div>
-                </div>
-            @endif
-
-            {{-- The lead stories are not repeated in the list below. --}}
-            <x-news.listing :news="$hasLead ? (clone $news)->setCollection($items->slice(3)) : $news" :latest="$latest" :title="__('site.latest')" />
-        </div>
+        {{-- The lead stories are not repeated in the list below. --}}
+        <x-news.listing :news="$hasLead ? (clone $news)->setCollection($items->slice(3)) : $news" :title="__('site.latest')">
+            <x-news.ranked :items="$mostRead" :title="__('site.in_this_category')" />
+            <x-site.ad :height="250" class="my-[30px]" />
+            <x-news.reporters :reporters="$reporters" :title="__('site.category_reporters')" :designation="false" />
+        </x-news.listing>
     </div>
 </x-layouts.site>

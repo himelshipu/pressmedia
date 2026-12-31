@@ -7,6 +7,7 @@ namespace App\View\Composers;
 use App\Models\Category;
 use App\Models\News;
 use App\Models\Page;
+use App\Models\SpecialEvent;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\View\View;
@@ -28,6 +29,9 @@ class SiteChrome
                 ->limit(8)
                 ->get(['id', 'category_id', 'title', 'slug']),
             'sitePages' => Page::query()->filled()->orderBy('id')->get(['id', 'title', 'slug']),
+            'activeEvent' => feature('events')
+                ? SpecialEvent::query()->where('is_active', true)->latest('id')->first(['id', 'name', 'slug'])
+                : null,
         ]);
     }
 

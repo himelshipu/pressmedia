@@ -10,6 +10,8 @@ return [
     'name' => 'Name',
     'slug' => 'Address (slug)',
     'slug_hint' => 'English letters, numbers and hyphens, e.g. national. It appears in the page address.',
+    'description' => 'Short description',
+    'description_hint' => 'One line shown under the name on the category page.',
     'parent' => 'Parent category',
     'no_parent' => 'None (top level)',
     'use_color' => 'Give this category its own colour',

@@ -39,6 +39,12 @@ class BanglaDate
         return self::digits($date->day).' '.self::MONTHS[$date->month - 1].' '.self::digits($date->year);
     }
 
+    /** ১০:১৫ */
+    public static function time(DateTimeInterface $date): string
+    {
+        return self::digits(self::local($date)->format('H:i'));
+    }
+
     /** ৩১ ডিসেম্বর ২০২৬, ১০:১৫ */
     public static function dateTime(DateTimeInterface $date): string
     {

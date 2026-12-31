@@ -93,7 +93,7 @@ class News extends Model
     {
         $query->published()
             ->select(['id', 'category_id', 'reporter_id', 'byline_text', 'shoulder', 'title', 'slug', 'excerpt', 'thumbnail_id', 'is_live', 'published_at'])
-            ->with(['category:id,name,slug,parent_id', 'reporter:id,name,slug,photo', 'thumbnail'])
+            ->with(['category:id,name,slug,parent_id', 'reporter:id,name,slug,photo,designation', 'thumbnail'])
             ->orderByDesc('published_at')
             ->orderByDesc('id');
     }

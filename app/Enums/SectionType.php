@@ -49,8 +49,8 @@ enum SectionType: string
     public function styles(): array
     {
         return match ($this) {
-            self::Category => ['big-left', 'grid', 'list'],
-            self::Event => ['grid', 'big-left'],
+            self::Category => ['big-left', 'grid', 'list', 'opinion'],
+            self::Event => ['banner', 'grid', 'big-left'],
             self::MostRead => ['day', 'week'],
             default => [],
         };

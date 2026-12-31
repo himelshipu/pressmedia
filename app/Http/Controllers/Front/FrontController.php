@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
 use App\Models\News;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
 abstract class FrontController extends Controller
@@ -19,5 +20,23 @@ abstract class FrontController extends Controller
     protected function latest(int $limit = 6, array $except = []): Collection
     {
         return News::query()->forList()->whereKeyNot($except)->limit($limit)->get();
+    }
+
+    /**
+     * The most viewed of the last month, for the sidebar.
+     *
+     * @param  list<int>  $categoryIds  every category when empty
+     * @return Collection<int, News>
+     */
+    protected function mostRead(int $limit, array $categoryIds = []): Collection
+    {
+        return News::query()->forList()
+            ->where('published_at', '>=', now()->subMonth())
+            ->when($categoryIds !== [], fn (Builder $query) => $query->whereIn('category_id', $categoryIds))
+            ->reorder()
+            ->orderByDesc('views')
+            ->orderByDesc('published_at')
+            ->limit($limit)
+            ->get();
     }
 }

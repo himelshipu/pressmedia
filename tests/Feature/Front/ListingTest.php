@@ -22,7 +22,8 @@ it('pages a category and shows each story once', function () {
     }
 
     $first = (string) $this->get('/national')->assertOk()->assertSee('page=2', false)->getContent();
-    expect(substr_count($first, '>story-1-end</a>'))->toBe(1)
+    // The sidebar's "most read" may repeat a story; the page's own list may not.
+    expect(substr_count(\Illuminate\Support\Str::before($first, '<aside'), '>story-1-end</a>'))->toBe(1)
         ->and($first)->not->toContain('story-16-end</a></h2>');
 
     $this->get('/national?page=2')->assertOk()->assertSee('story-17-end');

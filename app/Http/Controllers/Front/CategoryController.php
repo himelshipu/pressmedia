@@ -6,6 +6,9 @@ namespace App\Http\Controllers\Front;
 
 use App\Models\Category;
 use App\Models\News;
+use App\Models\Reporter;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\View\View;
 
 class CategoryController extends FrontController
@@ -24,7 +27,10 @@ class CategoryController extends FrontController
             'top' => $top,
             'children' => $children,
             'news' => $news,
-            'latest' => $this->latest(6, $news->getCollection()->modelKeys()),
+            'mostRead' => $this->mostRead(4, $ids),
+            'reporters' => feature('reporters_page')
+                ? Reporter::query()->withReportCount()->whereHas('news', fn (Builder $query) => $query->whereIn('category_id', $ids))->limit(2)->get()
+                : new Collection(),
         ]);
     }
 }

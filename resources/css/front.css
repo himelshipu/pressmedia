@@ -1,6 +1,7 @@
 @import 'tailwindcss' source(none);
 @import './fonts.css';
 @import './theme.css';
+@import './design.css';
 
 /* Only scan public views, so admin utilities never reach readers. */
 @source '../views/front';
@@ -16,39 +17,77 @@
         --reading-scale: 1;
     }
 
+    /* Design tokens (docs/design/html/common.css). */
+    :root {
+        --brand-soft: #e6f0f4;
+        /* Second stop of the event band, and the logo accent on the dark footer. */
+        --brand-2: #12708f;
+        --brand-light: #7cc4e4;
+        --ink: #111827;
+        --ink2: #374151;
+        --body-ink: #1f2937;
+        --muted: #6b7280;
+        --line: #e5e7eb;
+        --bg: #ffffff;
+        --alt: #f7f7f5;
+        --red: #c8102e;
+        --rank: #d1d5db;
+    }
+
     .dark {
         color-scheme: dark;
+        --brand-soft: color-mix(in oklab, var(--brand) 30%, #0b0f14);
+        --ink: #f3f4f6;
+        --ink2: #d1d5db;
+        --body-ink: #e5e7eb;
+        --muted: #9ca3af;
+        --line: #262c35;
+        --bg: #0b0f14;
+        --alt: #141a22;
+        --rank: #4b5563;
+    }
+
+    body.site {
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--ink);
+        background: var(--bg);
     }
 }
 
 @layer components {
+    /* The 1240px column, with 16px sides on narrow screens. */
+    .wrap,
     .shell {
-        @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
-    }
-
-    .headline {
-        @apply font-serif font-bold text-balance transition-colors group-hover:text-brand-ink;
+        width: min(1240px, 100% - 32px);
+        margin-inline: auto;
     }
 
     .article-body {
-        font-size: calc(1.125rem * var(--reading-scale));
+        max-width: 720px;
+        font-size: calc(19px * var(--reading-scale));
         line-height: 1.85;
+        color: var(--body-ink);
         overflow-wrap: break-word;
 
         & > * + * {
-            margin-top: 1.25em;
+            margin-top: 22px;
         }
 
         & h2 {
-            @apply font-serif font-bold;
-            font-size: 1.4em;
-            line-height: 1.5;
+            font-size: calc(28px * var(--reading-scale));
+            margin-top: 34px;
         }
 
         & h3 {
-            @apply font-serif font-semibold;
-            font-size: 1.2em;
-            line-height: 1.5;
+            font-size: calc(24px * var(--reading-scale));
+            margin-top: 30px;
+        }
+
+        & h2 + *,
+        & h3 + * {
+            margin-top: 14px;
         }
 
         & ul {
@@ -60,8 +99,13 @@
         }
 
         & blockquote {
-            @apply border-l-4 border-brand-ink pl-5 font-serif;
-            font-size: 1.1em;
+            border-left: 4px solid var(--brand-ink);
+            padding: 6px 0 6px 22px;
+            margin-block: 28px;
+            font-family: var(--font-serif);
+            font-size: calc(24px * var(--reading-scale));
+            line-height: 1.55;
+            color: var(--ink);
         }
 
         & a {
@@ -94,5 +138,12 @@
 @media (prefers-reduced-motion: reduce) {
     .ticker-track {
         animation: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .article-body {
+        font-size: calc(17px * var(--reading-scale));
+        line-height: 1.8;
     }
 }

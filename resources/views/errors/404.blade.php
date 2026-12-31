@@ -4,8 +4,8 @@
         <div class="max-w-md">
             <p class="font-serif text-7xl font-bold text-brand-ink">{{ app()->getLocale() === 'bn' ? \App\Support\BanglaDate::digits(404) : '404' }}</p>
             <h1 class="mt-4 text-2xl font-semibold">{{ __('errors.404.title') }}</h1>
-            <p class="mt-3 leading-8 text-neutral-600 dark:text-neutral-400">{{ __('errors.404.text') }}</p>
-            <a href="{{ url('/') }}" class="mt-6 inline-block rounded-md bg-brand px-5 py-2.5 font-semibold text-white">{{ __('errors.home') }}</a>
+            <p class="mt-3 leading-8 muted">{{ __('errors.404.text') }}</p>
+            <a href="{{ url('/') }}" class="btn mt-6">{{ __('errors.home') }}</a>
         </div>
     </main>
 </x-layouts.front>

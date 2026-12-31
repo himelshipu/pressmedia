@@ -23,7 +23,7 @@ class DefaultHomeSectionsSeeder extends Seeder
         'international' => ['list', 4],
         'sports' => ['grid', 4],
         'entertainment' => ['big-left', 5],
-        'opinion' => ['grid', 4],
+        'opinion' => ['opinion', 4],
     ];
 
     public function run(): void
@@ -34,7 +34,7 @@ class DefaultHomeSectionsSeeder extends Seeder
 
         $sections = [
             ['type' => SectionType::Breaking, 'items' => 8],
-            ['type' => SectionType::Lead, 'items' => 5],
+            ['type' => SectionType::Lead, 'items' => 4],
             ['type' => SectionType::Latest, 'items' => 6],
             ['type' => SectionType::MostRead, 'items' => 6, 'style' => 'day'],
         ];

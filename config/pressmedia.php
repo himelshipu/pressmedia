@@ -51,6 +51,9 @@ return [
         'max_kilobytes' => 5120,
     ],
 
+    // Where DemoSeeder looks for pictures.
+    'demo_images' => storage_path('app/demo-images'),
+
     /*
     |--------------------------------------------------------------------------
     | Installer lock
@@ -99,6 +102,12 @@ return [
         'publisher_name' => ['system' => false, 'rules' => ['nullable', 'string', 'max:100']],
         'contact_address' => ['system' => false, 'rules' => ['nullable', 'string', 'max:255']],
         'contact_phone' => ['system' => false, 'rules' => ['nullable', 'string', 'max:100']],
+        // A picture on the public disk; without one the site name is written out.
+        'logo' => ['system' => false, 'rules' => ['nullable', 'string', 'max:255']],
+        'facebook_url' => ['system' => false, 'rules' => ['nullable', 'url', 'max:255']],
+        'youtube_url' => ['system' => false, 'rules' => ['nullable', 'url', 'max:255']],
+        'x_url' => ['system' => false, 'rules' => ['nullable', 'url', 'max:255']],
+        'instagram_url' => ['system' => false, 'rules' => ['nullable', 'url', 'max:255']],
         'home_layout' => ['system' => true, 'default' => 'classic', 'rules' => ['required', 'in:classic,magazine,modern']],
         'header_style' => ['system' => true, 'default' => 'default', 'rules' => ['required', 'in:default,centered']],
         'theme_color' => ['system' => true, 'default' => '#0b4f6c', 'rules' => ['required', 'hex_color']],

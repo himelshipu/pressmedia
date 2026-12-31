@@ -19,7 +19,7 @@ return [
         'category' => 'Stories of one category and its sub-categories.',
         'event' => 'Stories of a special event. Hidden automatically when it ends.',
     ],
-    'styles' => ['big-left' => 'One big story and a list', 'grid' => 'Cards in a row', 'list' => 'Narrow column', 'day' => 'Last 24 hours', 'week' => 'Last 7 days'],
+    'styles' => ['big-left' => 'One big story and a list', 'grid' => 'Cards in a row', 'list' => 'Narrow column', 'opinion' => 'Opinion cards', 'banner' => 'Slim band without stories', 'day' => 'Last 24 hours', 'week' => 'Last 7 days'],
     'title' => 'Homepage',
     'intro' => 'Drag, or use the arrows, to change the order of the sections.',
     'type' => 'Section type',
