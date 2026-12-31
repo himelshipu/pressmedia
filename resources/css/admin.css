@@ -19,3 +19,45 @@
         @apply border-red-500;
     }
 }
+
+@layer components {
+    .editor-content .ProseMirror {
+        @apply min-h-80 px-4 py-4 text-lg leading-[1.8] outline-none;
+
+        & > * + * {
+            @apply mt-4;
+        }
+
+        & h2 {
+            @apply text-2xl font-bold;
+        }
+
+        & h3 {
+            @apply text-xl font-bold;
+        }
+
+        & ul {
+            @apply list-disc pl-6;
+        }
+
+        & ol {
+            @apply list-decimal pl-6;
+        }
+
+        & blockquote {
+            @apply border-l-4 border-brand pl-4 text-neutral-700;
+        }
+
+        & a {
+            @apply text-brand underline;
+        }
+
+        & img {
+            @apply h-auto max-w-full rounded-lg;
+        }
+
+        & img.ProseMirror-selectednode {
+            @apply outline-2 outline-brand;
+        }
+    }
+}

@@ -73,5 +73,7 @@ it('adds feature entries only when the feature is on', function () {
 });
 
 it('hides entries whose page does not exist', function () {
-    expect(menuFor(User::factory()->admin()->make()))->toBe(['dashboard']);
+    app(AdminMenu::class)->add(['label' => 'admin.menu.missing', 'route' => 'admin.missing', 'icon' => 'home']);
+
+    expect(menuFor(User::factory()->admin()->make()))->not->toContain('missing');
 });

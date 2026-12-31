@@ -1,0 +1,81 @@
+import { request } from './http';
+
+/** Shortcuts, the unsaved-changes warning and submitting of the news form. */
+export const newsForm = () => ({
+    dirty: false,
+    sending: false,
+
+    shortcut(event) {
+        if (!(event.ctrlKey || event.metaKey)) {
+            return;
+        }
+
+        const action = event.key === 'Enter' ? 'publish' : event.key.toLowerCase() === 's' ? 'save' : null;
+
+        if (!action) {
+            return;
+        }
+
+        event.preventDefault();
+        this.$root.querySelector(`button[data-shortcut~="${action}"]`)?.click();
+    },
+
+    // Enter in a one-line field must not submit the story by accident.
+    ignoreEnter(event) {
+        if (event.target.tagName === 'INPUT' && !event.ctrlKey && !event.metaKey) {
+            event.preventDefault();
+        }
+    },
+
+    submitting(event) {
+        if (this.sending) {
+            event.preventDefault();
+
+            return;
+        }
+
+        this.sending = true;
+        this.dirty = false;
+    },
+
+    warn(event) {
+        if (this.dirty) {
+            event.preventDefault();
+            event.returnValue = '';
+        }
+    },
+});
+
+export const tagInput = (tags, url) => ({
+    tags,
+    entry: '',
+    options: [],
+
+    add() {
+        const name = this.entry.replace(/\s+/g, ' ').trim();
+
+        if (name && !this.tags.includes(name)) {
+            this.tags.push(name);
+            this.$dispatch('input');
+        }
+
+        this.entry = '';
+    },
+
+    comma(event) {
+        if (event.key === ',') {
+            event.preventDefault();
+            this.add();
+        }
+    },
+
+    remove(index) {
+        this.tags.splice(index, 1);
+        this.$dispatch('input');
+    },
+
+    async suggest() {
+        const term = this.entry.trim();
+        this.options = term ? await request(`${url}?q=${encodeURIComponent(term)}`).catch(() => []) : [];
+    },
+});

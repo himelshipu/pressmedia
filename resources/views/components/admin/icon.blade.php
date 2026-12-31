@@ -12,6 +12,9 @@
         @case('megaphone') <path d="M3 10v4h3l8 4V6l-8 4Zm15-1a4 4 0 0 1 0 6M7 14l1 6h3l-1-5"/> @break
         @case('users') <circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-3.500 2.500-5.500 6-5.500s6 2 6 5.500M16 5a3.500 3.500 0 0 1 0 6.500M17.500 14.800c2.200.700 3.500 2.500 3.500 5.200"/> @break
         @case('cog') <circle cx="12" cy="12" r="3"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/> @break
+        @case('grip') <path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.5"/> @break
+        @case('up') <path d="M12 19V5M6 11l6-6 6 6"/> @break
+        @case('down') <path d="M12 5v14M6 13l6 6 6-6"/> @break
         @case('menu') <path d="M4 7h16M4 12h16M4 17h16"/> @break
         @case('close') <path d="M6 6l12 12M18 6 6 18"/> @break
         @case('logout') <path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/> @break
