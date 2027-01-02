@@ -13,6 +13,20 @@ use Illuminate\View\View;
 
 class LiveUpdateController extends Controller
 {
+    /** Every story that is running live. */
+    public function stories(): View
+    {
+        return view('admin.news.live-index', [
+            'stories' => News::query()->published()
+                ->where('is_live', true)
+                ->select(['id', 'title', 'published_at'])
+                ->withCount('liveUpdates')
+                ->orderByDesc('published_at')
+                ->limit(30)
+                ->get(),
+        ]);
+    }
+
     public function index(News $news): View
     {
         abort_unless($news->is_live, 404);

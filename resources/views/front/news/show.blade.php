@@ -8,11 +8,13 @@
     $crumbs[$category->name] = route('category', $category->slug);
     $reporter = $news->reporter;
     $schema = [\App\Support\Seo\Schema::article($news, $updates), \App\Support\Seo\Schema::breadcrumbs($crumbs)];
+    $preview ??= false;
     $updated = $news->updated_at && $news->updated_at->diffInMinutes($news->published_at, true) >= 5 && $news->updated_at->gt($news->published_at);
 @endphp
 <x-layouts.site :title="$news->meta_title ?: $news->title" :description="$news->meta_description ?: $news->excerpt" :current="$category->parent_id ?? $category->id" class="has-sharebar"
-    type="article" :canonical="$news->url()" :image="$news->thumbnail?->socialUrl()" :schema="$schema" :published="$news->published_at->toIso8601String()">
-    <div class="wrap" data-view="{{ route('news.view', $news->id, false) }}">
+    type="article" :canonical="$news->url()" :noindex="$preview" :image="$news->thumbnail?->socialUrl()" :schema="$schema" :published="$news->published_at->toIso8601String()">
+    {{-- A preview is not a reading. --}}
+    <div class="wrap" @unless ($preview) data-view="{{ route('news.view', $news->id, false) }}" @endunless>
         <x-site.breadcrumbs :items="$crumbs" :highlight="$topCategory->name" class="art-crumb" />
 
         <div class="art">

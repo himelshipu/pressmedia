@@ -47,7 +47,7 @@ class NewsController extends FrontController
             'topCategory' => $top,
             'mostRead' => $this->mostRead(5),
             'updates' => $item->is_live && feature('live') ? $item->liveUpdates()->limit(100)->get() : null,
-            'bodyParts' => ArticleBody::split(ArticleBody::lazyImages((string) $item->body?->body)),
+            'bodyParts' => ArticleBody::split(ArticleBody::embeds(ArticleBody::lazyImages((string) $item->body?->body))),
             'reportCount' => $item->reporter_id === null ? 0 : News::query()->published()->where('reporter_id', $item->reporter_id)->count(),
             'sameCategory' => News::query()->forList()
                 ->whereIn('category_id', $family)

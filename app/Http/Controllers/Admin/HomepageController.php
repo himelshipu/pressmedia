@@ -7,12 +7,15 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\SectionType;
 use App\Events\HomepageChanged;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\HomepageSaveRequest;
 use App\Http\Requests\Admin\HomeSectionRequest;
 use App\Http\Requests\Admin\ReorderRequest;
 use App\Models\Category;
 use App\Models\HomePlacement;
 use App\Models\HomeSection;
 use App\Models\SpecialEvent;
+use App\Support\Home\Layout;
+use App\Support\Home\Manager;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,22 +24,28 @@ use Illuminate\View\View;
 
 class HomepageController extends Controller
 {
-    public function index(): View
+    public function index(Manager $manager): View
     {
         return view('admin.homepage.index', [
-            'sections' => HomeSection::query()
-                ->with(['category:id,name', 'event:id,name'])
-                ->orderBy('sort_order')
-                ->orderBy('id')
-                ->get(),
-            'pins' => HomePlacement::query()
-                ->current()
-                ->with(['news:id,title', 'section.category:id,name', 'section.event:id,name'])
-                ->orderBy('home_section_id')
-                ->orderBy('position')
-                ->get(),
+            'rows' => $manager->rows(),
             'types' => $this->types(),
+            // Only the shape of the preview depends on it; its name is not shown.
+            'shape' => in_array(setting('home_layout'), ['magazine', 'modern'], true) ? (string) setting('home_layout') : 'classic',
         ]);
+    }
+
+    public function save(HomepageSaveRequest $request, Layout $layout): RedirectResponse
+    {
+        /** @var array{sections: list<int|string>, active?: list<int|string>, pins?: array<int|string, array<int, array{position: int|string, news_id: int|string, expires_at?: string|null}>>} $data */
+        $data = $request->validated();
+
+        $layout->save(
+            array_map(intval(...), $data['sections']),
+            array_map(intval(...), $data['active'] ?? []),
+            $data['pins'] ?? [],
+        );
+
+        return $this->changed('homepage.published');
     }
 
     public function create(Request $request): View

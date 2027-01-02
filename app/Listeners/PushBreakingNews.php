@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Listeners;
 
+use App\Events\BreakingPushRequested;
 use App\Events\NewsPublished;
 use App\Events\NewsUpdated;
 use App\Jobs\SendBreakingPush;
@@ -16,11 +17,11 @@ use App\Support\Push\Push;
  */
 class PushBreakingNews
 {
-    public function handle(NewsPublished|NewsUpdated $event): void
+    public function handle(NewsPublished|NewsUpdated|BreakingPushRequested $event): void
     {
         $news = $event->news;
 
-        if (! $news->is_breaking || ! $news->send_push || ! $news->isVisible() || ! Push::ready()
+        if (! $news->is_breaking || ! ($news->send_push || $event instanceof BreakingPushRequested) || ! $news->isVisible() || ! Push::ready()
             || $news->published_at?->lt(now()->subDay())) {
             return;
         }

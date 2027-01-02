@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AdController;
 use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\Auth\PasswordResetController;
 use App\Http\Controllers\Admin\Auth\SessionController;
+use App\Http\Controllers\Admin\BreakingPushController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GalleryController;
@@ -13,6 +14,7 @@ use App\Http\Controllers\Admin\HomepageController;
 use App\Http\Controllers\Admin\LiveUpdateController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\NewsPreviewController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PhotocardController;
 use App\Http\Controllers\Admin\ReporterController;
@@ -45,6 +47,8 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('staff')->group(function () {
     Route::get('/', DashboardController::class)->name('admin.dashboard');
+    Route::post('push/breaking/{news}', BreakingPushController::class)->whereNumber('news')
+        ->middleware(['feature:webpush', 'can:push.send', 'throttle:6,1'])->name('admin.push.breaking');
     Route::post('logout', [SessionController::class, 'destroy'])->name('logout');
 
     Route::name('admin.')->group(function () {
@@ -60,12 +64,19 @@ Route::middleware('staff')->group(function () {
         // NewsRequest authorises saving and publishing.
         Route::controller(NewsController::class)->group(function () {
             Route::get('news', 'index')->middleware('can:viewAny,'.News::class)->name('news.index');
+            Route::get('quick-post', 'quick')->middleware('can:create,'.News::class)->name('quick-post');
+            Route::post('quick-post', 'storeQuick')->name('quick-post.store');
+            Route::get('news-suggestions', 'suggest')->middleware('can:news.write')->name('news.suggest');
             Route::get('news/create', 'create')->middleware('can:create,'.News::class)->name('news.create');
             Route::post('news', 'store')->name('news.store');
             Route::get('news/{news}/edit', 'edit')->middleware('can:update,news')->name('news.edit');
             Route::put('news/{news}', 'update')->name('news.update');
             Route::delete('news/{news}', 'destroy')->middleware('can:delete,news')->name('news.destroy');
+            Route::post('news/{news}/restore', 'restore')->withTrashed()->middleware('can:delete,news')->name('news.restore');
+            Route::delete('news/{news}/forever', 'forceDestroy')->withTrashed()->middleware('can:delete,news')->name('news.force-destroy');
         });
+
+        Route::get('live', [LiveUpdateController::class, 'stories'])->middleware(['feature:live', 'can:live-updates.create'])->name('live.index');
 
         Route::controller(LiveUpdateController::class)->middleware(['feature:live', 'can:live-updates.create'])->prefix('news/{news}/live')->name('news.live')->group(function () {
             Route::get('/', 'index');
@@ -122,6 +133,7 @@ Route::middleware('staff')->group(function () {
         Route::controller(HomepageController::class)->middleware('can:homepage.manage')->prefix('homepage')->name('homepage.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('reorder', 'reorder')->name('reorder');
+            Route::put('layout', 'save')->name('save');
             Route::get('create', 'create')->name('create');
             Route::post('/', 'store')->name('store');
             Route::get('{section}/edit', 'edit')->name('edit');
@@ -129,6 +141,9 @@ Route::middleware('staff')->group(function () {
             Route::delete('{section}', 'destroy')->name('destroy');
             Route::delete('pins/{placement}', 'unpin')->name('unpin');
         });
+
+        // The page as readers would see it, from what is in the form now; nothing is saved.
+        Route::match(['post', 'put'], 'news-preview/{news?}', NewsPreviewController::class)->middleware('can:news.write')->name('news.preview');
 
         // Anyone who writes news may look up existing tags.
         Route::get('tag-suggestions', [TagController::class, 'suggest'])->middleware('can:news.write')->name('tags.suggest');

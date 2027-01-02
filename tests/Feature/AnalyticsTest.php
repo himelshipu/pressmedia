@@ -2,11 +2,15 @@
 
 declare(strict_types=1);
 
+use App\Jobs\SendBreakingPush;
 use App\Models\DailyView;
 use App\Models\News;
 use App\Models\Reporter;
 use App\Models\User;
 use App\Support\Reports;
+use App\Support\Settings;
+use Illuminate\Support\Facades\Queue;
+use NotificationChannels\WebPush\PushSubscription;
 
 it('counts readings by day', function () {
     $news = News::factory()->published()->create();
@@ -44,10 +48,41 @@ it('reports by story, reporter and account for 7 and 30 days', function () {
 });
 
 it('shows today on the dashboard', function () {
-    News::factory()->published()->create(['title' => 'Out today', 'published_at' => now()]);
-    News::factory()->create(['title' => 'Still a draft']);
+    $editor = User::factory()->create(['name' => 'Desk Person']);
+    $news = News::factory()->published()->create(['title' => 'Out today', 'user_id' => $editor->id, 'published_at' => now()]);
+    News::factory()->create(['created_at' => now()->subDays(2)]);
+    DailyView::add($news->id, 4);
 
-    $this->actingAs(User::factory()->create())->get('/admin')->assertOk()->assertSee('Out today')->assertSee('Still a draft');
+    $this->actingAs($editor)->get('/admin')->assertOk()
+        ->assertSee('Out today')
+        ->assertSee('1 more than yesterday')
+        ->assertSee('1 draft older than a day')
+        ->assertSee('1 news without a main picture')
+        ->assertSeeInOrder(['Team today', 'Desk Person']);
+});
+
+it('never lists a Superadmin in Team today', function () {
+    $hidden = User::factory()->superadmin()->create(['name' => 'Hidden Person']);
+    News::factory()->published()->create(['user_id' => $hidden->id, 'published_at' => now()]);
+
+    $this->actingAs($hidden)->get('/admin')->assertOk()->assertSee('Nobody has published yet today');
+});
+
+it('sends the latest breaking news once, and only for those allowed', function () {
+    config(['webpush.vapid.public_key' => 'test-public', 'webpush.vapid.private_key' => 'test-private']);
+    app(Settings::class)->set('features', ['webpush' => true]);
+    PushSubscription::query()->create(['subscribable_type' => 'guest', 'subscribable_id' => 1, 'endpoint' => 'https://fcm.googleapis.com/x']);
+    Queue::fake();
+    $news = News::factory()->published()->create(['is_breaking' => true, 'published_at' => now()]);
+
+    $this->actingAs(User::factory()->create())->post("/admin/push/breaking/{$news->id}")->assertForbidden();
+
+    $head = User::factory()->onlineHead()->create();
+    $this->actingAs($head)->get('/admin')->assertSee('Send notification');
+    $this->actingAs($head)->post("/admin/push/breaking/{$news->id}")->assertSessionHas('status');
+    $this->actingAs($head)->post("/admin/push/breaking/{$news->id}")->assertSessionHasErrors('push');
+
+    Queue::assertPushed(SendBreakingPush::class, 1);
 });
 
 it('is closed to Sub-editors', function () {

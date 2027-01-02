@@ -29,7 +29,10 @@ class BodySanitizer
             ->allowMediaSchemes(['http', 'https'])
             ->allowRelativeMedias();
 
-        foreach (['p', 'h2', 'h3', 'h4', 'br', 'hr', 'strong', 'b', 'em', 'i', 'u', 's', 'blockquote', 'ul', 'ol', 'li', 'figure', 'figcaption'] as $element) {
+        // A figure may stand for a video or another story; see ArticleBody::embeds().
+        $config = $config->allowElement('figure', ['data-youtube', 'data-related']);
+
+        foreach (['p', 'h2', 'h3', 'h4', 'br', 'hr', 'strong', 'b', 'em', 'i', 'u', 's', 'blockquote', 'ul', 'ol', 'li', 'figcaption'] as $element) {
             $config = $config->allowElement($element);
         }
 

@@ -1,116 +1,139 @@
 {{--
-    The admin shell. A dark rail on large screens, a thumb bar on phones.
-    "focus" drops both, for the writing screen, which brings its own header.
+    The admin shell of docs/design/admin: a dark rail from 768px up, a tab bar
+    on phones. "bare" leaves out the page heading, for screens that bring their own.
 --}}
-@props(['title', 'subtitle' => null, 'focus' => false])
+@props(['title', 'subtitle' => null, 'heading' => null, 'bare' => false, 'tabbar' => true])
 @php
     $user = auth()->user();
-    $menu = app(\App\Support\AdminMenu::class)->for($user);
+    $menu = collect(app(\App\Support\AdminMenu::class)->for($user));
     $isActive = fn (array $item): bool => request()->routeIs($item['route'], \Illuminate\Support\Str::beforeLast($item['route'], '.index').'.*');
-    $tabs = array_values(array_filter($menu, fn (array $item) => in_array($item['route'], ['admin.dashboard', 'admin.news.index'], true)));
+    $initial = mb_substr($user->name, 0, 1);
+    $canWrite = $user->can('create', \App\Models\News::class);
+    $tabs = array_values(array_filter([
+        ['label' => __('admin.layout.tabs.home'), 'route' => 'admin.dashboard', 'icon' => 'house'],
+        ['label' => __('admin.layout.tabs.news'), 'route' => 'admin.news.index', 'icon' => 'news'],
+        $canWrite ? ['label' => __('admin.layout.tabs.post'), 'route' => \Illuminate\Support\Facades\Route::has('admin.quick-post') ? 'admin.quick-post' : 'admin.news.create', 'icon' => 'post'] : null,
+        feature('live') && $user->can('live-updates.create') ? ['label' => __('admin.layout.tabs.live'), 'route' => 'admin.live.index', 'icon' => 'live'] : null,
+    ]));
 @endphp
 <x-layouts.admin :title="$title">
     <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:shadow">
         {{ __('admin.layout.skip') }}
     </a>
 
-    @if ($focus)
-        <x-admin.impersonation-bar />
-        <main id="content">{{ $slot }}</main>
-    @else
-        <div x-data="{ open: false }"
-            x-effect="document.documentElement.classList.toggle('max-lg:overflow-hidden', open)"
-            x-on:keydown.escape.window="open = false">
+    <div x-data="{ open: false }"
+        x-effect="document.documentElement.classList.toggle('max-md:overflow-hidden', open)"
+        x-on:keydown.escape.window="open = false">
 
-            <div x-cloak x-show="open" x-transition.opacity x-on:click="open = false" class="fixed inset-0 z-30 bg-neutral-950/50 lg:hidden"></div>
+        <div x-cloak x-show="open" x-transition.opacity x-on:click="open = false" class="fixed inset-0 z-30 bg-neutral-950/50 md:hidden"></div>
 
-            {{-- The rail; on phones the same list rises as a sheet. --}}
-            <aside id="sidebar" x-bind:class="open && 'max-lg:visible! max-lg:translate-y-0!'"
-                class="fixed z-40 flex flex-col bg-neutral-950 text-neutral-300 transition-[translate,visibility] duration-200
-                    max-lg:invisible max-lg:inset-x-0 max-lg:bottom-0 max-lg:max-h-[85dvh] max-lg:translate-y-full max-lg:rounded-t-xl
-                    lg:inset-y-0 lg:left-0 lg:w-56">
-                <div class="flex h-14 shrink-0 items-center justify-between gap-2 px-5">
-                    <a href="{{ route('admin.dashboard') }}" class="truncate font-serif text-lg font-bold text-white">{{ site_name() }}</a>
-                    <button type="button" x-on:click="open = false" class="-mr-2 p-2 hover:text-white lg:hidden">
-                        <x-admin.icon name="close" />
-                        <span class="sr-only">{{ __('admin.layout.close_menu') }}</span>
-                    </button>
-                </div>
-
-                <nav aria-label="{{ __('admin.layout.main_menu') }}" class="flex-1 overflow-y-auto py-2 max-lg:grid max-lg:grid-cols-2">
-                    @foreach ($menu as $item)
-                        <a href="{{ route($item['route']) }}" @if ($isActive($item)) aria-current="page" @endif
-                            @class([
-                                'flex items-center gap-3 border-l-2 px-[1.125rem] py-2 text-sm max-lg:py-3',
-                                'border-white bg-white/10 font-semibold text-white' => $isActive($item),
-                                'border-transparent hover:bg-white/5 hover:text-white' => ! $isActive($item),
-                            ])>
-                            <x-admin.icon :name="$item['icon']" class="size-[1.125rem]! opacity-70" />
-                            {{ __($item['label']) }}
-                        </a>
-                    @endforeach
-                </nav>
-
-                <div class="shrink-0 border-t border-white/10 px-5 py-3 max-lg:pb-6">
-                    <div class="flex items-center gap-3">
-                        <div class="min-w-0 flex-1">
-                            <p class="truncate text-sm font-semibold text-white">{{ $user->name }}</p>
-                            <p class="truncate text-xs text-neutral-400" title="{{ $user->email }}">{{ $user->role->label() }}</p>
-                        </div>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="p-2 hover:text-white" title="{{ __('admin.auth.sign_out') }}">
-                                <x-admin.icon name="logout" />
-                                <span class="sr-only">{{ __('admin.auth.sign_out') }}</span>
-                            </button>
-                        </form>
-                    </div>
-                    <a href="{{ route('home') }}" target="_blank" rel="noopener" class="mt-2 inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white">
-                        <x-admin.icon name="external" class="size-3.5!" />
-                        {{ __('admin.layout.view_site') }}
-                    </a>
-                </div>
-            </aside>
-
-            <div class="lg:pl-56">
-                <x-admin.impersonation-bar />
-
-                <header class="sticky top-0 z-20 flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-neutral-200 bg-white px-4 py-2 lg:px-8">
-                    <h1 class="text-lg font-semibold tracking-tight">{{ $title }}</h1>
-                    @isset($actions)
-                        <div class="flex flex-wrap items-center gap-2">{{ $actions }}</div>
-                    @endisset
-                </header>
-
-                <main id="content" class="px-4 pt-4 pb-28 lg:px-8 lg:pt-6 lg:pb-12">
-                    <x-admin.flash />
-                    @if ($subtitle)
-                        <p class="mb-4 max-w-3xl text-sm text-neutral-500">{{ $subtitle }}</p>
-                    @endif
-
-                    {{ $slot }}
-                </main>
+        {{-- The rail; on phones the same list rises as a sheet. --}}
+        <aside id="sidebar" x-bind:class="open && 'max-md:visible! max-md:translate-y-0!'"
+            class="fixed z-40 flex flex-col gap-1 bg-rail px-3.5 py-5 text-rail-ink transition-[translate,visibility] duration-200
+                max-md:invisible max-md:inset-x-0 max-md:bottom-0 max-md:max-h-[85dvh] max-md:translate-y-full max-md:rounded-t-2xl
+                md:inset-y-0 md:left-0 md:w-[248px]">
+            <div class="flex items-center gap-2.5 px-2.5 pb-[18px]">
+                <span class="flex size-[34px] shrink-0 items-center justify-center rounded-[9px] bg-brand font-serif text-[17px] font-bold text-white" aria-hidden="true">{{ mb_substr(site_name(), 0, 1) }}</span>
+                <a href="{{ route('admin.dashboard') }}" class="min-w-0 flex-1">
+                    <span class="block truncate font-serif text-base leading-tight font-bold text-white">{{ site_name() }}</span>
+                    <span class="block text-[11px] tracking-[0.4px]">{{ __('admin.layout.product') }}</span>
+                </a>
+                <button type="button" x-on:click="open = false" class="p-2 hover:text-white md:hidden">
+                    <x-admin.icon name="close" />
+                    <span class="sr-only">{{ __('admin.layout.close_menu') }}</span>
+                </button>
             </div>
 
-            <nav aria-label="{{ __('admin.layout.quick_menu') }}"
-                class="fixed inset-x-0 bottom-0 z-20 flex border-t border-neutral-200 bg-white pb-[env(safe-area-inset-bottom)] text-[11px] font-medium text-neutral-500 lg:hidden">
-                @foreach ($tabs as $item)
-                    <a href="{{ route($item['route']) }}" @class(['flex flex-1 flex-col items-center gap-1 py-2', 'text-neutral-950' => $isActive($item)])>
-                        <x-admin.icon :name="$item['icon']" />
-                        {{ __($item['label']) }}
-                    </a>
+            <nav aria-label="{{ __('admin.layout.main_menu') }}" class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
+                @foreach ($menu->groupBy(fn (array $item) => $item['group'] ?? '') as $group => $items)
+                    @if ($group !== '')
+                        <p class="px-3 pt-4 pb-1.5 text-[11px] tracking-[0.8px] text-rail-label uppercase">{{ __('admin.menu_groups.'.$group) }}</p>
+                    @endif
+                    @foreach ($items as $item)
+                        <a href="{{ route($item['route']) }}" @if ($isActive($item)) aria-current="page" @endif
+                            @class([
+                                'flex items-center gap-3 rounded-lg px-3 py-2.5 leading-[18px]',
+                                'bg-brand font-semibold text-white' => $isActive($item),
+                                'hover:bg-rail-hover hover:text-white' => ! $isActive($item),
+                            ])>
+                            <x-admin.icon :name="$item['icon']" />
+                            {{ __($item['label']) }}
+                            @if ($item['route'] === 'admin.news.index' && $draftsWaiting > 0)
+                                <span class="ml-auto rounded-full bg-rail-line px-2 py-px text-xs text-white">{{ trans_choice('admin.layout.drafts', $draftsWaiting) }}</span>
+                            @elseif ($item['route'] === 'admin.live.index' && $liveRunning)
+                                <span class="ml-auto size-2 rounded-full bg-alert"><span class="sr-only">{{ __('admin.layout.live_now') }}</span></span>
+                            @endif
+                        </a>
+                    @endforeach
                 @endforeach
-                @can('create', \App\Models\News::class)
-                    <a href="{{ route('admin.news.create') }}" class="flex flex-1 flex-col items-center gap-1 py-2 font-semibold text-brand">
-                        <x-admin.icon name="pen" />
-                        {{ __('admin.layout.write') }}
-                    </a>
-                @endcan
-                <button type="button" x-on:click="open = true" x-bind:aria-expanded="open" aria-controls="sidebar" class="flex flex-1 flex-col items-center gap-1 py-2">
-                    <x-admin.icon name="menu" />
-                    {{ __('admin.layout.menu') }}
-                </button>
             </nav>
+
+            <div class="relative mt-auto border-t border-rail-line pt-1 max-md:pb-4" x-data="{ card: false }" x-on:keydown.escape="card = false" x-on:click.outside="card = false">
+                <div x-cloak x-show="card" x-transition class="absolute inset-x-0 bottom-full mb-1 rounded-[10px] bg-rail-hover p-1 shadow-lg">
+                    <a href="{{ route('home') }}" target="_blank" rel="noopener" class="flex items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-rail-line hover:text-white">
+                        <x-admin.icon name="external" class="size-4!" /> {{ __('admin.layout.view_site') }}
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-rail-line hover:text-white">
+                            <x-admin.icon name="logout" class="size-4!" /> {{ __('admin.auth.sign_out') }}
+                        </button>
+                    </form>
+                </div>
+                <button type="button" x-on:click="card = ! card" x-bind:aria-expanded="card" class="flex w-full cursor-pointer items-center gap-2.5 rounded-lg p-3 text-left hover:bg-rail-hover">
+                    <span class="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-amber-500 font-bold text-[#111]" aria-hidden="true">{{ $initial }}</span>
+                    <span class="min-w-0">
+                        <span class="block truncate font-semibold text-white">{{ $user->name }}</span>
+                        <span class="block truncate text-xs" title="{{ $user->email }}">{{ $user->role->label() }}</span>
+                    </span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="md:pl-[248px]">
+            <header class="flex items-center justify-between gap-3 bg-rail px-[18px] pt-4 pb-3.5 text-white md:hidden">
+                <a href="{{ route('admin.dashboard') }}" class="flex min-w-0 items-center gap-2.5">
+                    <span class="flex size-[30px] shrink-0 items-center justify-center rounded-lg bg-brand font-serif font-bold" aria-hidden="true">{{ mb_substr(site_name(), 0, 1) }}</span>
+                    <b class="truncate font-serif text-base">{{ site_name() }}</b>
+                </a>
+                <button type="button" x-on:click="open = true" x-bind:aria-expanded="open" aria-controls="sidebar"
+                    class="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-amber-500 font-bold text-[#111]">
+                    <span aria-hidden="true">{{ $initial }}</span><span class="sr-only">{{ __('admin.layout.menu') }}</span>
+                </button>
+            </header>
+
+            <x-admin.impersonation-bar />
+
+            <main id="content" @class(['max-md:pb-24', 'flex flex-col gap-4 px-[18px] pt-4 md:gap-5 md:px-9 md:pt-7 md:pb-10' => ! $bare])>
+                @unless ($bare)
+                    <header class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="min-w-0">
+                            <h1 class="text-xl leading-normal font-bold tracking-[-0.3px] md:text-[26px]">{{ $heading ?? $title }}</h1>
+                            @if ($subtitle)
+                                <p class="mt-1 text-neutral-500">{{ $subtitle }}</p>
+                            @endif
+                        </div>
+                        @isset($actions)
+                            <div class="flex flex-wrap items-center gap-2.5">{{ $actions }}</div>
+                        @endisset
+                    </header>
+                    <x-admin.flash />
+                @endunless
+
+                {{ $slot }}
+            </main>
         </div>
-    @endif
+
+        <nav @if (! $tabbar) hidden @endif aria-label="{{ __('admin.layout.quick_menu') }}"
+            class="fixed inset-x-0 bottom-0 z-20 flex [&[hidden]]:hidden justify-around border-t border-rule bg-white pt-2 pb-[max(1.125rem,env(safe-area-inset-bottom))] text-[11px] text-neutral-500 md:hidden">
+            @foreach ($tabs as $item)
+                @php $current = request()->routeIs($item['route']); @endphp
+                <a href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif
+                    @class(['flex flex-1 flex-col items-center gap-[3px]', 'font-bold text-brand' => $current])>
+                    <x-admin.icon :name="$item['icon']" class="size-5!" />
+                    {{ $item['label'] }}
+                </a>
+            @endforeach
+        </nav>
+    </div>
 </x-layouts.admin>

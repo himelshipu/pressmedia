@@ -2,12 +2,13 @@ import { Editor } from '@tiptap/core';
 import Image from '@tiptap/extension-image';
 import StarterKit from '@tiptap/starter-kit';
 import { convertPastedHtml, convertPastedText } from '../bijoy/paste';
+import { RelatedNews, YouTube } from './embeds';
 
 /**
  * A TipTap editor writing its HTML to `onChange`. Pictures dropped or pasted
  * into it go through `uploadImage`, which resolves to {url, alt}.
  */
-export function createEditor({ element, content, onChange, onSelection, uploadImage }) {
+export function createEditor({ element, content, onChange, onSelection, uploadImage, onSlash }) {
     let editor;
 
     const insert = async (files, position) => {
@@ -35,6 +36,8 @@ export function createEditor({ element, content, onChange, onSelection, uploadIm
                 link: { openOnClick: false, defaultProtocol: 'https' },
             }),
             Image,
+            YouTube,
+            RelatedNews,
         ],
         editorProps: {
             attributes: { role: 'textbox', 'aria-multiline': 'true', 'aria-labelledby': 'body-label', lang: 'bn' },
@@ -47,6 +50,19 @@ export function createEditor({ element, content, onChange, onSelection, uploadIm
 
                 event.preventDefault();
                 insert(files, view.posAtCoords({ left: event.clientX, top: event.clientY })?.pos);
+
+                return true;
+            },
+            // "/" on an empty line offers what can be put there.
+            handleKeyDown(view, event) {
+                const { $from, empty } = view.state.selection;
+
+                if (event.key !== '/' || !empty || $from.parent.type.name !== 'paragraph' || $from.parent.content.size > 0) {
+                    return false;
+                }
+
+                event.preventDefault();
+                onSlash(view.coordsAtPos($from.pos));
 
                 return true;
             },

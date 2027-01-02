@@ -26,6 +26,7 @@ use App\Support\Settings;
 use App\Support\Views\DatabaseViewCounter;
 use App\Support\Views\RedisViewCounter;
 use App\Support\Views\ViewCounter;
+use App\View\Composers\AdminShell;
 use App\View\Composers\SiteChrome;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Database\Eloquent\Model;
@@ -79,6 +80,7 @@ class AppServiceProvider extends ServiceProvider
         Route::model('placement', HomePlacement::class);
 
         View::composer('components.layouts.site', SiteChrome::class);
+        View::composer('components.admin.layout', AdminShell::class);
 
         $this->flushContentWhenModelsChange();
 

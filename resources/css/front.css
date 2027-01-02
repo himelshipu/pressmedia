@@ -117,6 +117,19 @@
             aspect-ratio: auto 16 / 9;
             height: auto;
         }
+
+        & .embed-video iframe {
+            @apply block w-full rounded-md border-0;
+            aspect-ratio: 16 / 9;
+        }
+
+        & .also-read {
+            border-block: 1px solid var(--color-gray-200);
+            padding-block: 12px;
+
+            & span { @apply block text-sm font-semibold text-brand-ink; }
+            & a { @apply font-serif font-bold no-underline; color: var(--ink); }
+        }
     }
 
     .ticker-track {

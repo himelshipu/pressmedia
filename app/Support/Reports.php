@@ -11,6 +11,7 @@ use App\Models\User;
 use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Readings over the last few days, today included. Each row carries "period_views".
@@ -24,13 +25,33 @@ class Reports
     }
 
     /**
+     * Readings of each of the last days, oldest first. Past days no longer
+     * change, so only today is counted afresh.
+     *
+     * @return array<string, int> keyed by date
+     */
+    public function daily(int $days): array
+    {
+        $totals = [];
+
+        for ($back = $days - 1; $back >= 0; $back--) {
+            $day = now()->subDays($back)->toDateString();
+            $sum = fn (): int => (int) DailyView::query()->where('day', $day)->sum('views');
+
+            $totals[$day] = $back > 1 ? (int) Cache::remember("reports.day.{$day}", now()->addDay(), $sum) : $sum();
+        }
+
+        return $totals;
+    }
+
+    /**
      * @return Collection<int, News>
      */
     public function stories(int $days, int $limit = 20): Collection
     {
         return News::query()
-            ->select(['id', 'category_id', 'title', 'published_at', 'views'])
-            ->with('category:id,name')
+            ->select(['id', 'category_id', 'reporter_id', 'byline_text', 'title', 'published_at', 'views'])
+            ->with(['category:id,name', 'reporter:id,name'])
             ->whereIn('id', DailyView::query()->select('news_id')->where('day', '>=', $this->from($days)))
             ->withSum(['dailyViews as period_views' => $this->within($days)], 'views')
             ->orderByDesc('period_views')

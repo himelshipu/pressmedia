@@ -41,7 +41,7 @@ class NewsWriter
             }
 
             $attributes['excerpt'] = ($attributes['excerpt'] ?? null)
-                ?: (Str::limit(BodySanitizer::plainText($body), 200) ?: null);
+                ?: (Str::limit(BodySanitizer::plainText(ArticleBody::withoutEmbeds($body)), 200) ?: null);
 
             $news->fill($attributes);
 

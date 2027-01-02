@@ -2,11 +2,13 @@
 
 declare(strict_types=1);
 
+use App\Enums\Role;
 use App\Models\HomePlacement;
 use App\Models\News;
 use App\Models\Reporter;
 use App\Models\User;
 use Database\Seeders\DemoSeeder;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
@@ -55,4 +57,19 @@ it('replaces what it made before and leaves other stories alone', function () {
     expect(News::withTrashed()->count())->toBe(41)
         ->and(Reporter::query()->count())->toBe(6)
         ->and($own->fresh())->not->toBeNull();
+});
+
+it('makes a demo Admin only when a password is given for it', function () {
+    Storage::fake('public');
+
+    $this->artisan('db:seed', ['--class' => DemoSeeder::class]);
+    expect(User::query()->where('email', DemoSeeder::ADMIN_EMAIL)->exists())->toBeFalse();
+
+    config(['pressmedia.demo.admin_password' => 'a-local-only-password-1']);
+    $this->artisan('db:seed', ['--class' => DemoSeeder::class]);
+
+    $admin = User::query()->where('email', DemoSeeder::ADMIN_EMAIL)->sole();
+    expect($admin->role)->toBe(Role::Admin)
+        ->and(Hash::check('a-local-only-password-1', $admin->password))->toBeTrue()
+        ->and(News::query()->where('user_id', $admin->id)->count())->toBeGreaterThan(0);
 });

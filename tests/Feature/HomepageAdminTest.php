@@ -79,3 +79,39 @@ it('names untitled sections in English on the admin screen', function () {
 
     $this->get('/admin/homepage')->assertSee('Latest')->assertDontSee('site.section_titles');
 });
+
+it('saves the order, the switches and the pins in one go', function () {
+    Event::fake([HomepageChanged::class]);
+    $first = HomeSection::factory()->create(['sort_order' => 1]);
+    $second = HomeSection::factory()->create(['sort_order' => 2]);
+    [$one, $two] = News::factory()->published()->count(2)->create()->all();
+    HomePlacement::query()->create(['home_section_id' => $first->id, 'news_id' => $one->id, 'position' => 1]);
+
+    $this->put('/admin/homepage/layout', [
+        'sections' => [$second->id, $first->id],
+        'active' => [$second->id],
+        'pins' => [
+            $second->id => [1 => ['position' => 1, 'news_id' => $two->id, 'expires_at' => now()->addHour()->toIso8601String()]],
+            // The same story cannot hold two places.
+            $first->id => [2 => ['position' => 2, 'news_id' => $two->id, 'expires_at' => '']],
+        ],
+    ])->assertSessionHasNoErrors()->assertRedirect(route('admin.homepage.index'));
+
+    expect($second->fresh()->sort_order)->toBe(1)
+        ->and($first->fresh()->is_active)->toBeFalse()
+        ->and(HomePlacement::query()->get(['home_section_id', 'news_id', 'position'])->toArray())
+        ->toBe([['home_section_id' => $second->id, 'news_id' => $two->id, 'position' => 1]])
+        ->and(HomePlacement::query()->sole()->expires_at->gt(now()->addMinutes(55)))->toBeTrue();
+    Event::assertDispatched(HomepageChanged::class);
+
+    $this->actingAs(User::factory()->create())->put('/admin/homepage/layout', ['sections' => [$first->id]])->assertForbidden();
+});
+
+it('names no layout and shows no hidden account on the manager screen', function () {
+    User::factory()->superadmin()->create(['name' => 'Hidden Person', 'email' => 'hidden@example.com']);
+    HomeSection::factory()->create();
+
+    $this->actingAs(User::factory()->admin()->create())->get('/admin/homepage')->assertOk()
+        ->assertDontSee('magazine')->assertDontSee('Classic')
+        ->assertDontSee('Hidden Person')->assertDontSee('hidden@example.com');
+});

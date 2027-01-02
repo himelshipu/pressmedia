@@ -54,6 +54,8 @@ return [
     'pick_date' => 'তারিখ বাছুন',
     'show' => 'দেখুন',
     'published' => 'প্রকাশ',
+    'also_read' => 'আরও পড়ুন',
+    'video' => 'ভিডিও',
     'updated' => 'আপডেট',
     'tags' => 'ট্যাগ',
     'view_profile' => 'প্রোফাইল দেখুন',

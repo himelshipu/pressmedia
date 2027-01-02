@@ -10,7 +10,9 @@ use App\Models\Category;
 use App\Models\News;
 use App\Models\Reporter;
 use App\Models\User;
+use App\Support\BodySanitizer;
 use App\Support\Features;
+use App\Support\Settings;
 use Illuminate\Support\Facades\Event;
 
 beforeEach(function () {
@@ -164,4 +166,109 @@ it('protects categories and reporters that have news', function () {
     $this->delete("/admin/categories/{$this->category->id}")->assertSessionHas('error');
     $this->delete("/admin/reporters/{$reporter->id}")->assertSessionHas('error');
     expect($this->category->fresh())->not->toBeNull()->and($reporter->fresh())->not->toBeNull();
+});
+
+it('counts each list and finds a story by its reporter', function () {
+    $reporter = Reporter::factory()->create(['name' => 'Field Person']);
+    News::factory()->published()->create(['title' => 'Written by them', 'reporter_id' => $reporter->id]);
+    News::factory()->create(['title' => 'Somebody else']);
+
+    $this->actingAs(User::factory()->create())->get('/admin/news?search=Field')
+        ->assertOk()->assertSee('Written by them')->assertDontSee('Somebody else')->assertSee('2 news')->assertDontSee('Trash');
+
+    $this->get("/admin/news?reporter={$reporter->id}")->assertSee('Written by them')->assertDontSee('Somebody else');
+});
+
+it('keeps deleted news in the trash, to be restored or removed for good', function () {
+    $news = News::factory()->published()->create(['title' => 'Thrown away']);
+    $this->actingAs(User::factory()->admin()->create());
+
+    $this->delete("/admin/news/{$news->id}");
+    $this->get('/admin/news')->assertDontSee('Thrown away');
+    $this->get('/admin/news?status=trash')->assertSee('Thrown away');
+    $this->delete("/admin/news/{$news->id}/forever")->assertRedirect();
+    expect(News::query()->withTrashed()->count())->toBe(0);
+
+    $other = News::factory()->published()->create();
+    $this->delete("/admin/news/{$other->id}/forever")->assertNotFound();
+    $this->delete("/admin/news/{$other->id}");
+    $this->post("/admin/news/{$other->id}/restore");
+    expect($other->refresh()->trashed())->toBeFalse();
+});
+
+it('does not let a Sub-editor touch the trash', function () {
+    $news = News::factory()->published()->create();
+    $news->delete();
+    $this->actingAs(User::factory()->create());
+
+    $this->post("/admin/news/{$news->id}/restore")->assertForbidden();
+    $this->delete("/admin/news/{$news->id}/forever")->assertForbidden();
+});
+
+it('previews the unsaved form as the public page without saving it', function () {
+    $category = Category::factory()->create();
+    $this->actingAs(User::factory()->create());
+
+    $this->post('/admin/news-preview', [
+        'title' => 'Not yet saved', 'category_id' => $category->id,
+        'body' => '<p>Words</p><script>alert(1)</script>', 'tags' => ['fresh'],
+    ])->assertOk()->assertSee('Not yet saved')->assertSee('Words')->assertSee('noindex', false)
+        ->assertDontSee('alert(1)', false)->assertDontSee('data-view', false);
+
+    expect(News::query()->count())->toBe(0);
+});
+
+it('shows a video and a related story placed in the text', function () {
+    $other = News::factory()->published()->create(['title' => 'The earlier story']);
+    $hidden = News::factory()->create(['title' => 'Unpublished story']);
+    $news = News::factory()->published()->create();
+    $news->body()->create(['body' => app(BodySanitizer::class)->clean(
+        '<figure data-youtube="dQw4w9WgXcQ"><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">link</a></figure>'
+        ."<figure data-related=\"{$other->id}\"><a href=\"/x\">old title</a></figure>"
+        ."<figure data-related=\"{$hidden->id}\"><a href=\"/y\">Unpublished story</a></figure>"
+        .'<figure data-youtube="&quot;&gt;x">nothing</figure>',
+    )]);
+
+    $this->get($news->load('category')->url())->assertOk()
+        ->assertSee('youtube-nocookie.com/embed/dQw4w9WgXcQ', false)
+        ->assertSee('The earlier story')->assertDontSee('old title')->assertDontSee('Unpublished story');
+});
+
+it('saves and goes on to the photocard', function () {
+    config(['features.photocard' => true]);
+    app(Settings::class)->set('features', ['photocard' => true]);
+    $this->actingAs(User::factory()->admin()->create());
+
+    $response = $this->post('/admin/news', ['title' => 'For a card', 'category_id' => Category::factory()->create()->id, 'then' => 'photocard']);
+
+    $response->assertRedirect('/admin/photocards/'.News::query()->sole()->id.'/create');
+});
+
+it('suggests only published stories for a link inside the text', function () {
+    News::factory()->published()->create(['title' => 'Findable one']);
+    News::factory()->create(['title' => 'Findable draft']);
+
+    $this->actingAs(User::factory()->create())->getJson('/admin/news-suggestions?q=Findable')
+        ->assertOk()->assertJsonCount(1)->assertJsonPath('0.title', 'Findable one');
+});
+
+it('posts quickly from a phone with the story as plain text', function () {
+    $category = Category::factory()->create();
+    $this->actingAs(User::factory()->create());
+
+    $this->get('/admin/quick-post')->assertOk()->assertSee('Quick post')->assertSee($category->name);
+
+    $this->post('/admin/quick-post', [
+        'title' => 'From the field', 'category_id' => $category->id, 'action' => 'publish', 'is_breaking' => '1',
+        'story' => "First line <b>\nsecond line\n\nNew paragraph",
+    ])->assertSessionHasNoErrors()->assertRedirect(route('admin.quick-post'));
+
+    $news = News::query()->sole();
+
+    expect($news->state())->toBe('published')
+        ->and($news->is_breaking)->toBeTrue()
+        ->and($news->body->body)->toContain('<p>First line &lt;b&gt;<br')->toContain('<p>New paragraph</p>');
+
+    $this->post('/admin/quick-post', ['title' => 'No story', 'category_id' => $category->id, 'action' => 'publish'])
+        ->assertSessionHasErrors('body');
 });

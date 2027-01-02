@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homepage</title>
+<style>
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Noto Sans Bengali";src:url(fonts/noto-sans-bengali-bengali-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Noto Sans Bengali";src:url(fonts/noto-sans-bengali-bengali-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Noto Sans Bengali";src:url(fonts/noto-sans-bengali-bengali-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Noto Sans Bengali";src:url(fonts/noto-sans-bengali-bengali-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Noto Serif Bengali";src:url(fonts/noto-serif-bengali-bengali-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Noto Serif Bengali";src:url(fonts/noto-serif-bengali-bengali-700-normal.woff2) format("woff2");font-weight:700}
+
+body{margin:0;background:#F5F6F8}
+a{color:inherit;text-decoration:none}
+.nav a:hover{background:#1B2838;color:#fff}
+.row:hover{background:#F9FAFB}
+
+</style>
+</head>
+<body>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:Inter,'Noto Sans Bengali',sans-serif;color:#111827;font-size:14px;background:#F5F6F8">
+
+<aside style="flex:1 1 248px;max-width:248px;background:#0E1621;color:#A9B4C2;display:flex;flex-direction:column;padding:20px 14px;box-sizing:border-box;gap:4px">
+<div style="padding:4px 10px 18px;display:flex;align-items:center;gap:10px">
+<div style="width:34px;height:34px;border-radius:9px;background:#0B4F6C;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif Bengali';font-weight:700;font-size:17px">ন</div>
+<div><div style="color:#fff;font-family:'Noto Serif Bengali';font-weight:700;font-size:16px;line-height:1.2">নমুনা বার্তা</div><div style="font-size:11px;letter-spacing:.4px">PressMedia</div></div>
+</div>
+<nav class="nav" style="display:flex;flex-direction:column;gap:2px">
+<a href="dashboard.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a>
+<a href="news-list.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h12v16H6a2 2 0 0 1-2-2z"/><path d="M16 8h4v10a2 2 0 0 1-2 2"/><path d="M8 8h4M8 12h4M8 16h4"/></svg>News<span style="margin-left:auto;background:#1F2D3D;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px">7 drafts</span></a>
+<a href="news-editor.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>Live updates<span style="margin-left:auto;width:8px;height:8px;border-radius:50%;background:#EF4444"></span></a>
+<a href="news-editor.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Photocards</a>
+<a href="homepage-manager.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;background:#0B4F6C;color:#fff;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>Homepage</a>
+<div style="font-size:11px;letter-spacing:.8px;text-transform:uppercase;padding:16px 12px 6px;color:#6B7A8C">Newsroom</div>
+<a href="news-list.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg>Categories</a>
+<a href="news-list.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Reporters</a>
+<a href="news-list.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Special events</a>
+<a href="dashboard.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</a>
+<a href="dashboard.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4v4H7zM14 10h3M14 14h3"/></svg>Ads</a>
+<div style="font-size:11px;letter-spacing:.8px;text-transform:uppercase;padding:16px 12px 6px;color:#6B7A8C">Site</div>
+<a href="dashboard.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/></svg>Users</a>
+<a href="dashboard.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Settings</a>
+</nav>
+<div style="margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-top:1px solid #1F2D3D">
+<div style="width:34px;height:34px;border-radius:50%;background:#F59E0B;color:#111;display:flex;align-items:center;justify-content:center;font-weight:700">N</div>
+<div><div style="color:#fff;font-weight:600">Nasrin Akter</div><div style="font-size:12px">Admin</div></div>
+</div>
+</aside>
+<main style="flex:999 1 560px;min-width:0;padding:28px 36px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between">
+<div><h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.3px">Homepage</h1><div style="color:#6B7280;margin-top:4px">Drag sections to change their order. Changes go live as soon as you save.</div></div>
+<div style="display:flex;gap:10px"><button style="height:42px;padding:0 14px;border:1px solid #E5E7EB;border-radius:10px;background:#fff;font:inherit;font-weight:600">+ Add section</button><button style="height:42px;padding:0 18px;border:0;border-radius:10px;background:#0B4F6C;color:#fff;font:inherit;font-weight:700">Save</button></div>
+</header>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:10px">
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px"><span aria-hidden="true" style="color:#C0C6CF;font-size:18px;letter-spacing:-2px">⋮⋮</span><span style="width:36px;height:36px;border-radius:9px;background:#FEE2E2;color:#B91C1C;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">BRK</span><div style="flex:1"><div style="font-weight:600">Breaking ticker</div><div style="color:#6B7280;font-size:13px">Breaking news from the last 24 hours · 3 now</div></div><span style="width:40px;height:22px;border-radius:999px;background:#0B4F6C;position:relative"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff"></span></span><button style="border:1px solid #E5E7EB;background:#fff;border-radius:8px;height:34px;padding:0 12px;font:inherit;font-weight:600">Edit</button></div>
+
+<div style="background:#fff;border:2px solid #0B4F6C;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px rgba(11,79,108,.10)">
+<div style="display:flex;align-items:center;gap:14px"><span aria-hidden="true" style="color:#C0C6CF;font-size:18px;letter-spacing:-2px">⋮⋮</span><span style="width:36px;height:36px;border-radius:9px;background:#E6F0F4;color:#0B4F6C;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">LEAD</span><div style="flex:1"><div style="font-weight:600">Lead block</div><div style="color:#6B7280;font-size:13px">1 lead + 3 second leads · 2 pinned</div></div><span style="width:40px;height:22px;border-radius:999px;background:#0B4F6C;position:relative"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff"></span></span><button style="border:0;background:#0B4F6C;color:#fff;border-radius:8px;height:34px;padding:0 12px;font:inherit;font-weight:600">Close</button></div>
+<div style="background:#F8FAFC;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E5E7EB;border-radius:9px;padding:8px 10px"><b style="width:18px;color:#0B4F6C">1</b><div style="width:48px;height:32px;border-radius:6px;background:linear-gradient(135deg,#5B7C99,#2F4858)"></div><div style="flex:1;font-family:'Noto Sans Bengali';font-weight:600">রপ্তানি আয় বাড়াতে চার খাতে বিশেষ প্রণোদনা</div><span style="font-size:12px;color:#B45309;font-weight:600">Pinned · ends 4:00 PM</span><button aria-label="Unpin" style="border:0;background:transparent;color:#6B7280;font-size:16px">×</button></div>
+<div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E5E7EB;border-radius:9px;padding:8px 10px"><b style="width:18px;color:#0B4F6C">2</b><div style="width:48px;height:32px;border-radius:6px;background:linear-gradient(135deg,#7FA88B,#36593F)"></div><div style="flex:1;font-family:'Noto Sans Bengali';font-weight:600">থার্টি ফার্স্ট নাইট: রাজধানীর নিরাপত্তার সর্বশেষ</div><span style="font-size:12px;color:#B45309;font-weight:600">Pinned · no end</span><button aria-label="Unpin" style="border:0;background:transparent;color:#6B7280;font-size:16px">×</button></div>
+<div style="display:flex;align-items:center;gap:10px;border:1px dashed #CBD5E1;border-radius:9px;padding:8px 10px;color:#6B7280"><b style="width:18px">3</b><div style="flex:1">Automatic: newest news marked Lead</div><button style="border:0;background:transparent;color:#0B4F6C;font:inherit;font-weight:600">Pin a news</button></div>
+<div style="display:flex;align-items:center;gap:10px;border:1px dashed #CBD5E1;border-radius:9px;padding:8px 10px;color:#6B7280"><b style="width:18px">4</b><div style="flex:1">Automatic: newest news marked Lead</div><button style="border:0;background:transparent;color:#0B4F6C;font:inherit;font-weight:600">Pin a news</button></div>
+</div>
+</div>
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px"><span aria-hidden="true" style="color:#C0C6CF;font-size:18px;letter-spacing:-2px">⋮⋮</span><span style="width:36px;height:36px;border-radius:9px;background:#F3F4F6;color:#374151;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">NEW</span><div style="flex:1"><div style="font-weight:600">Latest + Most read</div><div style="color:#6B7280;font-size:13px">Tabs beside the lead · 6 items</div></div><span style="width:40px;height:22px;border-radius:999px;background:#0B4F6C;position:relative"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff"></span></span><button style="border:1px solid #E5E7EB;background:#fff;border-radius:8px;height:34px;padding:0 12px;font:inherit;font-weight:600">Edit</button></div>
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px"><span aria-hidden="true" style="color:#C0C6CF;font-size:18px;letter-spacing:-2px">⋮⋮</span><span style="width:36px;height:36px;border-radius:9px;background:#FEF3C7;color:#92400E;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">AD</span><div style="flex:1"><div style="font-weight:600">Advertisement · 970 × 90</div><div style="color:#6B7280;font-size:13px">Home middle · 1 active ad</div></div><span style="width:40px;height:22px;border-radius:999px;background:#0B4F6C;position:relative"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff"></span></span><button style="border:1px solid #E5E7EB;background:#fff;border-radius:8px;height:34px;padding:0 12px;font:inherit;font-weight:600">Edit</button></div>
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px"><span aria-hidden="true" style="color:#C0C6CF;font-size:18px;letter-spacing:-2px">⋮⋮</span><span style="width:36px;height:36px;border-radius:9px;background:#DBEAFE;color:#1E40AF;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">CAT</span><div style="flex:1"><div style="font-weight:600"><span style="font-family:'Noto Sans Bengali'">জাতীয়</span> · Big-left style</div><div style="color:#6B7280;font-size:13px">National · 5 items</div></div><span style="width:40px;height:22px;border-radius:999px;background:#0B4F6C;position:relative"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff"></span></span><button style="border:1px solid #E5E7EB;background:#fff;border-radius:8px;height:34px;padding:0 12px;font:inherit;font-weight:600">Edit</button></div>
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px"><span aria-hidden="true" style="color:#C0C6CF;font-size:18px;letter-spacing:-2px">⋮⋮</span><span style="width:36px;height:36px;border-radius:9px;background:#DBEAFE;color:#1E40AF;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">CAT</span><div style="flex:1"><div style="font-weight:600"><span style="font-family:'Noto Sans Bengali'">খেলা</span> · Grid of 4</div><div style="color:#6B7280;font-size:13px">Sports · 4 items</div></div><span style="width:40px;height:22px;border-radius:999px;background:#0B4F6C;position:relative"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff"></span></span><button style="border:1px solid #E5E7EB;background:#fff;border-radius:8px;height:34px;padding:0 12px;font:inherit;font-weight:600">Edit</button></div>
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;opacity:.85"><span aria-hidden="true" style="color:#C0C6CF;font-size:18px;letter-spacing:-2px">⋮⋮</span><span style="width:36px;height:36px;border-radius:9px;background:#F3E8FF;color:#6B21A8;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">EVT</span><div style="flex:1"><div style="font-weight:600">Special event · World Cup 2027</div><div style="color:#6B7280;font-size:13px">Hidden · turns on 1 February</div></div><span style="width:40px;height:22px;border-radius:999px;background:#E5E7EB;position:relative"><span style="position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff"></span></span><button style="border:1px solid #E5E7EB;background:#fff;border-radius:8px;height:34px;padding:0 12px;font:inherit;font-weight:600">Edit</button></div>
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px"><span aria-hidden="true" style="color:#C0C6CF;font-size:18px;letter-spacing:-2px">⋮⋮</span><span style="width:36px;height:36px;border-radius:9px;background:#111827;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">VID</span><div style="flex:1"><div style="font-weight:600">Video</div><div style="color:#6B7280;font-size:13px">Dark band · 5 newest videos</div></div><span style="width:40px;height:22px;border-radius:999px;background:#0B4F6C;position:relative"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff"></span></span><button style="border:1px solid #E5E7EB;background:#fff;border-radius:8px;height:34px;padding:0 12px;font:inherit;font-weight:600">Edit</button></div>
+</div>
+
+<aside style="flex:1 1 300px;max-width:340px;background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:18px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700">Live preview</span><a href="dashboard.html" style="color:#0B4F6C;font-weight:600;font-size:13px">Open site ↗</a></div>
+<div style="margin-top:14px;border:1px solid #E5E7EB;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#FCFCFD">
+<div style="height:10px;width:46%;background:#111827;border-radius:3px"></div>
+<div style="height:6px;background:#E5E7EB;border-radius:3px"></div>
+<div style="height:14px;background:#FEE2E2;border-radius:3px"></div>
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;outline:2px solid #0B4F6C;outline-offset:3px;border-radius:4px"><div style="height:88px;background:#CFE2EA;border-radius:4px"></div><div style="display:flex;flex-direction:column;gap:6px"><div style="height:41px;background:#E5E7EB;border-radius:4px"></div><div style="height:41px;background:#E5E7EB;border-radius:4px"></div></div><div style="display:flex;flex-direction:column;gap:4px"><div style="height:8px;background:#E5E7EB;border-radius:2px"></div><div style="height:8px;background:#E5E7EB;border-radius:2px"></div><div style="height:8px;background:#E5E7EB;border-radius:2px"></div><div style="height:8px;background:#E5E7EB;border-radius:2px"></div><div style="height:8px;background:#E5E7EB;border-radius:2px"></div></div></div>
+<div style="height:16px;background:#FEF3C7;border-radius:3px"></div>
+<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:6px"><div style="height:60px;background:#DBEAFE;border-radius:4px"></div><div style="display:flex;flex-direction:column;gap:4px"><div style="height:12px;background:#E5E7EB;border-radius:2px"></div><div style="height:12px;background:#E5E7EB;border-radius:2px"></div><div style="height:12px;background:#E5E7EB;border-radius:2px"></div></div></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><div style="height:34px;background:#DBEAFE;border-radius:4px"></div><div style="height:34px;background:#DBEAFE;border-radius:4px"></div><div style="height:34px;background:#DBEAFE;border-radius:4px"></div><div style="height:34px;background:#DBEAFE;border-radius:4px"></div></div>
+<div style="height:40px;background:#111827;border-radius:4px"></div>
+</div>
+<div style="margin-top:12px;color:#6B7280;font-size:13px;line-height:1.5">The outlined block is the section you are editing. Empty pin spots fill with the newest news on their own, so the homepage is never empty.</div>
+</aside>
+</div>
+</main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+<div class="embed-video"><iframe src="https://www.youtube-nocookie.com/embed/{{ $video }}" title="{{ __('site.video') }}" width="720" height="405" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>

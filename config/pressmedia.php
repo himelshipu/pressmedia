@@ -125,6 +125,11 @@ return [
     |
     */
 
+    // Password of the demo Admin that DemoSeeder makes on a developer's machine.
+    'demo' => [
+        'admin_password' => env('DEMO_ADMIN_PASSWORD'),
+    ],
+
     'push' => [
         'hosts' => [
             'fcm.googleapis.com',

@@ -15,9 +15,9 @@
     @endif
     <link rel="manifest" href="{{ route('app.manifest', [], false) }}">
     <link rel="apple-touch-icon" href="{{ route('app.icon', ['size' => 180, 'v' => \App\Support\AppIcon::version()], false) }}">
-    <meta name="theme-color" content="#0a0a0a">
+    <meta name="theme-color" content="#0e1621">
 </head>
-<body {{ $attributes->class('min-h-screen bg-white font-sans text-neutral-900 antialiased') }}>
+<body {{ $attributes->class('min-h-screen bg-page font-sans text-neutral-900 antialiased') }}>
     {{ $slot }}
 </body>
 </html>

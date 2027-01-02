@@ -1,13 +1,15 @@
 <x-admin.layout :title="__('photocards.title')">
-    <div class="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <x-admin.card :title="__('photocards.make')" flush>
+    <div class="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <x-admin.card :title="__('photocards.make')" flush class="self-start overflow-hidden">
             @forelse ($stories as $item)
-                <a href="{{ route('admin.photocards.create', $item->id) }}" class="block border-b border-neutral-100 py-2.5 last:border-0 hover:bg-neutral-50">
-                    <span class="line-clamp-2 text-[15px] font-semibold">{{ $item->title }}</span>
-                    <span class="text-xs text-neutral-500">{{ $item->published_at->format('j M, g:i A') }}</span>
+                <a href="{{ route('admin.photocards.create', $item->id) }}" class="list-row border-t border-b-0">
+                    <span class="min-w-0 flex-1">
+                        <span class="line-clamp-2 font-bn text-[15px] font-semibold">{{ $item->title }}</span>
+                        <span class="text-xs text-neutral-500">{{ $item->published_at->format('j M, g:i A') }}</span>
+                    </span>
                 </a>
             @empty
-                <p class="py-6 text-sm text-neutral-500">{{ __('photocards.no_stories') }}</p>
+                <x-admin.empty-state icon="news" :title="__('photocards.no_stories')" />
             @endforelse
         </x-admin.card>
 

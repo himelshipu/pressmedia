@@ -30,7 +30,9 @@ class AppManifestController extends FrontController
             'scope' => '/admin',
             'display' => 'standalone',
             'background_color' => '#ffffff',
-            'theme_color' => '#0a0a0a',
+            // The dark bar at the top of the admin.
+            'theme_color' => '#0e1621',
+            'shortcuts' => [['name' => __('news.quick.title'), 'url' => '/admin/quick-post', 'icons' => [$icon(192)]]],
             'icons' => [$icon(192), $icon(512)],
         ], 200, ['Content-Type' => 'application/manifest+json'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }

@@ -1,15 +1,28 @@
 import { request } from './http';
-import { seoScore } from './seo';
+import { HEADLINE_LENGTH, seoScore } from './seo';
 
 /** Shortcuts, the unsaved-changes warning and submitting of the news form. */
 export const newsForm = () => ({
     dirty: false,
     sending: false,
-    details: false,
     seo: seoScore({}),
+    headline: 0,
 
     init() {
         this.score();
+    },
+
+    // 'none', 'short', 'good' or 'long'.
+    get headlineFit() {
+        if (this.headline === 0) {
+            return 'none';
+        }
+
+        if (this.headline < HEADLINE_LENGTH.min) {
+            return 'short';
+        }
+
+        return this.headline > HEADLINE_LENGTH.max ? 'long' : 'good';
     },
 
     // Read the form after it has redrawn: pickers and tags fill their hidden fields late.
@@ -18,6 +31,7 @@ export const newsForm = () => ({
             const fields = new FormData(this.$root);
             const value = (name) => String(fields.get(name) ?? '');
 
+            this.headline = [...value('title').trim()].length;
             this.seo = seoScore({
                 title: value('meta_title').trim() || value('title'),
                 summary: value('meta_description') + value('excerpt'),
@@ -59,6 +73,11 @@ export const newsForm = () => ({
     },
 
     submitting(event) {
+        // A preview opens beside the form, which stays as it is.
+        if (event.submitter?.hasAttribute('data-preview')) {
+            return;
+        }
+
         if (this.sending) {
             event.preventDefault();
 

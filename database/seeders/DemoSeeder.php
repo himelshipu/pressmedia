@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Enums\Role;
 use App\Enums\SectionType;
 use App\Models\Category;
 use App\Models\DailyView;
@@ -15,6 +16,7 @@ use App\Models\Page;
 use App\Models\Reporter;
 use App\Models\SpecialEvent;
 use App\Models\Tag;
+use App\Models\User;
 use App\Support\ContentCache;
 use App\Support\Features;
 use App\Support\Images;
@@ -57,6 +59,26 @@ class DemoSeeder extends Seeder
         'opinion' => ['opinion', 4],
     ];
 
+    public const ADMIN_EMAIL = 'demo-admin@pressmedia.test';
+
+    /**
+     * The account the screenshot script signs in with. Made only on a
+     * developer's machine, and only when .env names its password.
+     */
+    private function demoAdmin(): ?User
+    {
+        $password = (string) config('pressmedia.demo.admin_password');
+
+        if ($password === '' || ! app()->environment('local', 'testing')) {
+            return null;
+        }
+
+        $admin = User::query()->firstOrNew(['email' => self::ADMIN_EMAIL]);
+        $admin->forceFill(['name' => 'Nasrin Akter', 'password' => $password, 'role' => Role::Admin, 'is_active' => true])->save();
+
+        return $admin;
+    }
+
     public function run(Images $images, MediaLibrary $library, Settings $settings, Features $features, ContentCache $content): void
     {
         if (app()->environment('production')) {
@@ -98,6 +120,11 @@ class DemoSeeder extends Seeder
         $made['events'][] = $event->id;
 
         $stories = $this->stories($data, $categories, $reporters, $pictures, $event, $made);
+
+        // Somebody has to have published them, or "Team today" stays empty.
+        if ($admin = $this->demoAdmin()) {
+            News::query()->whereKey($made['news'])->toBase()->update(['user_id' => $admin->id]);
+        }
         $this->homepage($categories, $event, $stories);
 
         foreach ($data['pages'] as $slug => $text) {
