@@ -8,7 +8,7 @@
         @if ($row['kind'] === 'lead')
             <div class="wrap">
                 @include('front.home.layouts.'.$layout, ['news' => $news, 'rail' => array_slice($row['blocks'], 1)])
-                <x-site.ad :width="970" :height="90" class="mt mx-auto" />
+                <x-ad position="home_top" class="mt mx-auto" />
             </div>
         @elseif ($row['kind'] === 'columns')
             @php $side = count($row['blocks']) === 2; @endphp
@@ -18,7 +18,7 @@
                 @endforeach
                 @if ($side)
                     <aside>
-                        <x-site.ad :height="250" />
+                        <x-ad position="home_side" />
                         <x-news.reporters :reporters="$reporters" :title="__('site.reporter')" class="mt-7" />
                     </aside>
                 @endif

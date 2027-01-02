@@ -10,10 +10,10 @@
     @if ($reporters->isEmpty())
         <x-admin.card flush><x-admin.empty-state icon="id" :title="__('reporters.empty')" /></x-admin.card>
     @else
-        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="border-t border-neutral-200 lg:grid lg:grid-cols-2 lg:gap-x-10 2xl:grid-cols-3">
             @foreach ($reporters as $reporter)
-                <li>
-                    <a href="{{ route('admin.reporters.edit', $reporter) }}" class="flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-4 shadow-xs hover:border-neutral-400">
+                <li class="border-b border-neutral-100">
+                    <a href="{{ route('admin.reporters.edit', $reporter) }}" class="flex items-center gap-3 py-2.5 hover:bg-neutral-50">
                         <x-admin.avatar :src="$reporter->photoUrl()" :name="$reporter->name" class="size-12!" />
                         <span class="min-w-0 flex-1">
                             <span class="block truncate font-semibold">{{ $reporter->name }}</span>

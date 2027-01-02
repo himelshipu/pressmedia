@@ -48,7 +48,7 @@
         {{-- The lead stories are not repeated in the list below. --}}
         <x-news.listing :news="$hasLead ? (clone $news)->setCollection($items->slice(3)) : $news" :title="__('site.latest')">
             <x-news.ranked :items="$mostRead" :title="__('site.in_this_category')" />
-            <x-site.ad :height="250" class="my-[30px]" />
+            <x-ad position="category_side" class="my-[30px]" />
             <x-news.reporters :reporters="$reporters" :title="__('site.category_reporters')" :designation="false" />
         </x-news.listing>
     </div>

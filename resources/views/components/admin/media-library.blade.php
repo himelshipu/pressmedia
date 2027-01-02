@@ -1,7 +1,7 @@
 {{-- One per page. Opens on "pick-media" and answers with "media-picked". --}}
 <dialog x-data="mediaLibrary(@js(['url' => route('admin.media.index'), 'tooLarge' => __('media.too_large'), 'failed' => __('common.save_failed')]))"
     x-on:pick-media.window="open($event.detail.target)" x-on:click.self="$el.close()" aria-labelledby="media-library-title"
-    class="m-auto h-[85vh] w-[calc(100%-1.5rem)] max-w-4xl flex-col overflow-hidden rounded-2xl p-0 shadow-xl backdrop:bg-neutral-900/50 open:flex">
+    class="m-auto h-[85vh] w-[calc(100%-1.5rem)] max-w-4xl flex-col overflow-hidden rounded-lg p-0 shadow-xl backdrop:bg-neutral-900/50 open:flex">
     <div class="flex items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3 sm:px-5">
         <h2 id="media-library-title" class="text-lg font-semibold">{{ __('media.library') }}</h2>
         <button type="button" x-on:click="$root.close()" class="rounded-lg p-1.5 text-neutral-500 hover:bg-neutral-100">

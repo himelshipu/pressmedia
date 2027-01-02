@@ -4,6 +4,13 @@ import { request } from './http';
 export const newsForm = () => ({
     dirty: false,
     sending: false,
+    details: false,
+
+    // One-line fields are textareas, so a long headline wraps instead of scrolling.
+    grow(field) {
+        field.style.height = 'auto';
+        field.style.height = `${field.scrollHeight}px`;
+    },
 
     shortcut(event) {
         if (!(event.ctrlKey || event.metaKey)) {
@@ -22,7 +29,9 @@ export const newsForm = () => ({
 
     // Enter in a one-line field must not submit the story by accident.
     ignoreEnter(event) {
-        if (event.target.tagName === 'INPUT' && !event.ctrlKey && !event.metaKey) {
+        const oneLine = event.target.tagName === 'INPUT' || 'single' in event.target.dataset;
+
+        if (oneLine && !event.ctrlKey && !event.metaKey) {
             event.preventDefault();
         }
     },

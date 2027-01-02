@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Auth\StaffUserProvider;
 use App\Enums\Permission;
+use App\Models\Ad;
 use App\Models\Category;
 use App\Models\HomePlacement;
 use App\Models\HomeSection;
@@ -16,6 +17,7 @@ use App\Models\Reporter;
 use App\Models\SpecialEvent;
 use App\Models\Tag;
 use App\Models\User;
+use App\Support\AdBoard;
 use App\Support\AdminMenu;
 use App\Support\ContentCache;
 use App\Support\Modules\ModuleLoader;
@@ -44,6 +46,7 @@ class AppServiceProvider extends ServiceProvider
         // Scoped, so queue workers reload settings between jobs.
         $this->app->scoped(Settings::class);
         $this->app->singleton(AdminMenu::class);
+        $this->app->scoped(AdBoard::class);
         $this->app->bind(ViewCounter::class, fn () => config('pressmedia.views.buffer') === 'redis'
             ? new RedisViewCounter()
             : new DatabaseViewCounter());
@@ -95,7 +98,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $flush = fn () => $this->app->make(ContentCache::class)->flush();
 
-        foreach ([News::class, Category::class, Reporter::class, Page::class, SpecialEvent::class, Tag::class, Media::class, HomeSection::class, HomePlacement::class] as $model) {
+        foreach ([Ad::class, News::class, Category::class, Reporter::class, Page::class, SpecialEvent::class, Tag::class, Media::class, HomeSection::class, HomePlacement::class] as $model) {
             Event::listen(["eloquent.saved: {$model}", "eloquent.deleted: {$model}"], $flush);
         }
     }

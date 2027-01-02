@@ -1,11 +1,12 @@
+{{-- A state, shown as a coloured dot and a word. --}}
 @props(['color' => 'gray'])
 <span {{ $attributes->class([
-    'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap',
+    'inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap before:size-1.5 before:rounded-full before:bg-current',
     match ($color) {
-        'green' => 'bg-emerald-100 text-emerald-800',
-        'amber' => 'bg-amber-100 text-amber-900',
-        'red' => 'bg-red-100 text-red-800',
-        'blue' => 'bg-sky-100 text-sky-900',
-        default => 'bg-neutral-100 text-neutral-700',
+        'green' => 'text-emerald-700',
+        'amber' => 'text-amber-700',
+        'red' => 'text-red-700',
+        'blue' => 'text-sky-700',
+        default => 'text-neutral-500',
     },
 ]) }}>{{ $slot }}</span>

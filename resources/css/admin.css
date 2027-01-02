@@ -14,8 +14,17 @@
 
 @layer components {
     .form-control {
-        @apply block w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-base shadow-xs sm:text-sm;
+        @apply block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-base sm:text-sm;
         @apply focus:border-brand focus:outline-2 focus:outline-brand/30 disabled:bg-neutral-100;
+    }
+
+    /* Fields that are part of the story on the writing screen: no boxes. */
+    .story-line {
+        @apply block w-full resize-none overflow-hidden border-0 bg-transparent p-0 outline-none placeholder:text-neutral-300;
+    }
+
+    .pill-field {
+        @apply max-w-full rounded-md border border-neutral-200 bg-white px-2.5 py-1.5 text-base font-medium hover:border-neutral-400 focus:border-brand sm:text-sm;
     }
 
     .form-control-invalid {
@@ -25,7 +34,12 @@
 
 @layer components {
     .editor-content .ProseMirror {
-        @apply min-h-80 px-4 py-4 text-lg leading-[1.8] outline-none;
+        @apply min-h-[50vh] py-5 text-lg leading-[1.85] outline-none;
+
+        & > p:only-child:has(> br:only-child)::before {
+            content: var(--placeholder);
+            @apply pointer-events-none float-left h-0 text-neutral-300;
+        }
 
         & > * + * {
             @apply mt-4;

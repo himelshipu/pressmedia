@@ -29,6 +29,9 @@ return [
         'empty_text' => 'News, categories and the other sections will appear here as they are added.',
     ],
     'layout' => [
+        'quick_menu' => 'Quick menu',
+        'write' => 'Write',
+        'menu' => 'Menu',
         'skip' => 'Skip to content',
         'main_menu' => 'Main menu',
         'open_menu' => 'Open menu',

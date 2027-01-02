@@ -46,6 +46,7 @@
         max-width: 100%;
     }
     .dark .adbox { background: var(--alt); border-color: var(--line); }
+    .adbox.adfilled { background: none; border: 0; margin-inline: auto; }
 
     /* Main menu */
     nav.main { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--line); position: relative; }

@@ -3,6 +3,11 @@
 declare(strict_types=1);
 
 return [
+    'all' => 'All',
+    'details' => 'Details',
+    'done' => 'Done',
+    'unsaved' => 'Unsaved changes',
+    'body_placeholder' => 'Write the story…',
     'title' => 'News',
     'new' => 'New News',
     'edit' => 'Edit news',

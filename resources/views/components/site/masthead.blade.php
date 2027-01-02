@@ -6,6 +6,6 @@
                 <div class="tag-line">{{ $tagline }}</div>
             @endif
         </div>
-        <x-site.ad :width="728" :height="90" />
+        <x-ad position="header" />
     </div>
 </div>

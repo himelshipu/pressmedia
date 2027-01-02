@@ -1,6 +1,10 @@
 @props(['name'])
 <svg {{ $attributes->class('size-5 shrink-0') }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     @switch($name)
+        @case('pen') <path d="M4 20h4L19 9l-4-4L4 16ZM13.500 6.500l4 4"/> @break
+        @case('link') <path d="M10 14a4 4 0 0 0 6 .500l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.500l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/> @break
+        @case('back') <path d="M19 12H5M11 6l-6 6 6 6"/> @break
+        @case('sliders') <path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 4v6M10 14v6"/> @break
         @case('home') <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/> @break
         @case('news') <path d="M4 5h13v14H5a1 1 0 0 1-1-1Zm13 4h3v9a1.5 1.5 0 0 1-3 0M7 9h7M7 12.500h7M7 16h4"/> @break
         @case('image') <path d="M4 5h16v14H4zM4 16l4.500-4.500 4 4 2.500-2.500 5 5"/><circle cx="15.500" cy="9.500" r="1.200"/> @break

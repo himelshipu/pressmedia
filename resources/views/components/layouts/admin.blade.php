@@ -11,7 +11,7 @@
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
     <x-brand-style />
 </head>
-<body {{ $attributes->class('min-h-screen bg-neutral-50 font-sans text-neutral-900 antialiased') }}>
+<body {{ $attributes->class('min-h-screen bg-white font-sans text-neutral-900 antialiased') }}>
     {{ $slot }}
 </body>
 </html>

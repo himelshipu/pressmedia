@@ -62,7 +62,7 @@
                 {{-- Sanitised when it was saved (BodySanitizer). --}}
                 <div class="article-body">{!! $bodyParts[0] !!}</div>
                 @if ($bodyParts[1] !== '')
-                    <x-site.ad :height="120" :label="__('site.ad_inline')" class="inad" />
+                    <x-ad position="article_inline" class="inad" />
                     <div class="article-body">{!! $bodyParts[1] !!}</div>
                 @endif
 
@@ -104,7 +104,7 @@
 
             <aside class="side">
                 <x-news.ranked :items="$mostRead" :title="__('site.most_read')" class="box" />
-                <x-site.ad :height="250" class="box" />
+                <x-ad position="article_side" class="box" />
                 @if ($sameCategory->isNotEmpty())
                     <section class="box">
                         <div class="tabs"><h2 class="on">{{ __('site.more_of', ['name' => $topCategory->name]) }}</h2></div>

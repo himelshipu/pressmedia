@@ -4,7 +4,7 @@
         <div class="w-full max-w-sm">
             <p class="text-center font-serif text-2xl font-bold">{{ site_name() }}</p>
 
-            <div class="mt-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8">
+            <div class="mt-6 border-t-2 border-neutral-900 pt-6">
                 <h1 class="text-xl font-semibold">{{ $title }}</h1>
                 @if ($intro)
                     <p class="mt-1 text-sm text-neutral-600">{{ $intro }}</p>

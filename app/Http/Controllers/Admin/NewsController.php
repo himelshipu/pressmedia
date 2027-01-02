@@ -53,7 +53,16 @@ class NewsController extends Controller
             ->simplePaginate(20)
             ->withQueryString();
 
-        return view('admin.news.index', ['news' => $news, 'filters' => $filters, 'categories' => Category::options()]);
+        return view('admin.news.index', [
+            'news' => $news,
+            'filters' => $filters,
+            'categories' => Category::options(),
+            // Only what is still waiting for somebody.
+            'counts' => [
+                'draft' => News::query()->where('status', 'draft')->count(),
+                'scheduled' => News::query()->scheduled()->count(),
+            ],
+        ]);
     }
 
     public function create(): View

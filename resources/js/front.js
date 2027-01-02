@@ -66,6 +66,32 @@ Alpine.data('share', (url, title) => ({
 
 Alpine.start();
 
+// AdSense is fetched only when an advert is about to be seen.
+const adverts = document.querySelectorAll('[data-adsense]');
+
+if (adverts.length) {
+    let loaded = false;
+
+    const watcher = new IntersectionObserver((entries) => {
+        entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
+            watcher.unobserve(target);
+
+            if (!loaded) {
+                loaded = true;
+                const script = document.createElement('script');
+                script.async = true;
+                script.crossOrigin = 'anonymous';
+                script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${target.dataset.adClient}`;
+                document.head.append(script);
+            }
+
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+        });
+    }, { rootMargin: '200px' });
+
+    adverts.forEach((advert) => watcher.observe(advert));
+}
+
 // Counted by a beacon, because the page itself may come from a cache. Once per visit.
 const story = document.querySelector('[data-view]');
 
