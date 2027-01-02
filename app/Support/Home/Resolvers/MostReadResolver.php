@@ -8,8 +8,7 @@ use App\Models\HomeSection;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
- * Most viewed among the stories of the last day or week. Views are counted from
- * T5.2 on; until then this is simply the newest.
+ * Most viewed among the stories of the last day or week.
  */
 class MostReadResolver extends SectionResolver
 {

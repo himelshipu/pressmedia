@@ -1,13 +1,10 @@
-@props(['title' => null, 'description' => null])
+@props(['title' => null, 'description' => null, 'image' => null, 'type' => 'website', 'canonical' => null, 'noindex' => false, 'schema' => [], 'published' => null])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ? $title.' | '.site_name() : site_name() }}</title>
-    @if ($description)
-        <meta name="description" content="{{ $description }}">
-    @endif
+    <x-seo :title="$title" :description="$description" :image="$image" :type="$type" :canonical="$canonical" :noindex="$noindex" :schema="$schema" :published="$published" />
 
     {{-- Applied before the first paint, so the page never flashes. --}}
     <script>

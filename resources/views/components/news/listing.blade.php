@@ -1,5 +1,5 @@
 {{-- A paged list of stories with a sidebar beside it. --}}
-@props(['news', 'title' => null])
+@props(['news', 'title' => null, 'empty' => null])
 <div {{ $attributes->class('body2') }}>
     <section>
         @if ($title)
@@ -8,7 +8,7 @@
         @forelse ($news as $item)
             <x-news.item :news="$item" />
         @empty
-            <p class="muted py-10 text-center">{{ __('site.no_news') }}</p>
+            <p class="muted py-10 text-center">{{ $empty ?? __('site.no_news') }}</p>
         @endforelse
         <x-site.pager :paginator="$news" />
     </section>

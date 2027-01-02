@@ -5,8 +5,12 @@ declare(strict_types=1);
 namespace App\Support\Home;
 
 use App\Enums\SectionType;
+use App\Models\HomePlacement;
 use App\Models\HomeSection;
 use App\Models\News;
+use App\Support\ContentCache;
+use App\Support\Snapshot;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Collection;
 
 /**
@@ -14,10 +18,44 @@ use Illuminate\Database\Eloquent\Collection;
  */
 class HomePage
 {
+    public function __construct(private readonly ContentCache $cache)
+    {
+    }
+
     /**
+     * From the cache when possible. A pin that runs out ends the entry early.
+     *
      * @return list<array{section: HomeSection, news: Collection<int, News>}>
      */
     public function build(): array
+    {
+        $cached = $this->cache->remember('home', $this->expiry(), fn (): array => array_map(
+            fn (array $block): array => [Snapshot::of($block['section']), Snapshot::ofMany($block['news'])],
+            $this->assemble(),
+        ));
+
+        return array_map(function (array $block): array {
+            /** @var HomeSection $section */
+            $section = Snapshot::restore($block[0]);
+            /** @var Collection<int, News> $news */
+            $news = Snapshot::restoreMany($block[1]);
+
+            return ['section' => $section, 'news' => $news];
+        }, $cached);
+    }
+
+    private function expiry(): DateTimeInterface
+    {
+        $latest = now()->addSeconds((int) config('pressmedia.cache.seconds'));
+        $pin = HomePlacement::query()->where('expires_at', '>', now())->orderBy('expires_at')->first(['expires_at']);
+
+        return $pin?->expires_at !== null && $pin->expires_at->lt($latest) ? $pin->expires_at : $latest;
+    }
+
+    /**
+     * @return list<array{section: HomeSection, news: Collection<int, News>}>
+     */
+    private function assemble(): array
     {
         $sections = HomeSection::query()
             ->with(['category:id,name,slug,is_active', 'category.children:id,name,slug,parent_id,is_active', 'event'])

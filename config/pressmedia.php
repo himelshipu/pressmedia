@@ -51,6 +51,35 @@ return [
         'max_kilobytes' => 5120,
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Caching
+    |--------------------------------------------------------------------------
+    |
+    | "seconds" is how long the app keeps lists it built; publishing clears them
+    | at once. "edge_seconds" is how long Cloudflare may keep a page. Without
+    | Cloudflare credentials nothing is purged.
+    |
+    */
+
+    /*
+    | Where views are gathered: "redis" holds them and writes every five
+    | minutes, "database" writes at once. Follows the cache driver.
+    */
+    'views' => [
+        'buffer' => $mode->drivers(['cache' => env('CACHE_STORE')])['cache'] === 'redis' ? 'redis' : 'database',
+    ],
+
+    'cache' => [
+        'seconds' => 300,
+        'edge_seconds' => (int) (env('EDGE_CACHE_SECONDS') ?: 300),
+    ],
+
+    'cloudflare' => [
+        'token' => env('CLOUDFLARE_API_TOKEN'),
+        'zone' => env('CLOUDFLARE_ZONE_ID'),
+    ],
+
     // Where DemoSeeder looks for pictures.
     'demo_images' => storage_path('app/demo-images'),
 

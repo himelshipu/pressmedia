@@ -32,6 +32,9 @@
 | `sudo -u www-data php artisan db:seed --class=DemoSeeder` | নকশা দেখার ডেমো পত্রিকা (৪০ খবর, ৬ প্রতিবেদক) বসায়; আবার চালালে আগেরটা সরিয়ে নতুন বসায়। **হোমপেজ সেকশন আর সাইটের নাম/যোগাযোগ বদলে দেয়।** আসল সাইটে চালাবেন না |
 | `php artisan db:seed --class=DefaultHomeSectionsSeeder` | ডিফল্ট হোমপেজ সেকশন বসায় (সেকশন আগে থেকে থাকলে কিছু করে না) |
 | `php artisan news:publish-due` | সময় হয়ে যাওয়া নির্ধারিত খবর হাতে প্রকাশ (সাধারণত নিজে থেকে হয়) |
+| `php artisan views:flush` | Redis-এ জমা ভিউ সংখ্যা ডাটাবেসে লেখে (scheduler প্রতি ৫ মিনিটে নিজে চালায়; Redis না থাকলে লাগে না) |
+| `php artisan scout:import "App\\Models\\News"` | **শুধু VPS (Meilisearch):** আগের সব খবর সার্চে তোলে; নতুন সাইটে বা সার্চ সার্ভার বদলালে একবার |
+| `php artisan scout:sync-index-settings` | **শুধু VPS:** সার্চের সেটিং পাঠায়; `config/scout.php` বদলালে |
 
 ডেমোর ছবি রাখবেন `storage/app/demo-images`-এ (JPG/PNG/WebP)। `reporter` দিয়ে শুরু নামের ফাইল প্রতিবেদকের ছবি হয়, বাকিগুলো খবরের ছবি। ছবি না থাকলে রঙিন গ্রেডিয়েন্ট দেখায়।
 
@@ -43,6 +46,14 @@
 ### "Permission denied" (laravel.log বা cache) দেখালে
 
 ওই ফাইলগুলো ওয়েব সার্ভারের তৈরি। কমান্ডটার আগে `sudo -u www-data` দিয়ে চালান।
+
+## স্পিড যাচাই
+
+| কমান্ড | কী করে | কখন |
+|---|---|---|
+| `npx --yes lighthouse http://pressmedia.local --view` | মোবাইল স্কোর (লক্ষ্য ৯০+) | পাবলিক পেজ বড় আকারে বদলালে। আগে `npm run dev` বন্ধ করে `npm run build` |
+
+`.env`-এ `CLOUDFLARE_API_TOKEN` আর `CLOUDFLARE_ZONE_ID` দিলে খবর বদলালে Cloudflare ক্যাশ নিজে থেকে মোছে; খালি থাকলে কিছু হয় না।
 
 ## টেস্ট ও কোড যাচাই
 

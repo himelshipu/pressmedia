@@ -7,44 +7,65 @@ use App\Http\Controllers\Front\EventController;
 use App\Http\Controllers\Front\HomeController;
 use App\Http\Controllers\Front\PageController;
 use App\Http\Controllers\Front\ReporterController;
+use App\Http\Controllers\Front\RobotsController;
+use App\Http\Controllers\Front\SearchController;
+use App\Http\Controllers\Front\SitemapController;
 use App\Http\Controllers\Front\TagController;
+use App\Http\Controllers\Front\ViewController;
 use App\Http\Controllers\InstallController;
 use App\Http\Middleware\EnsureNotInstalled;
 use App\Http\Middleware\SetAdminLocale;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', HomeController::class)->name('home');
+// Readers' pages: no session and no cookie, so Cloudflare can keep them.
+Route::middleware('public')->group(function () {
+    Route::post('v/{news}', ViewController::class)->whereNumber('news')->middleware('throttle:60,1')->name('news.view');
 
-Route::controller(ArchiveController::class)->group(function () {
-    Route::get('archive', 'index')->name('archive');
-    Route::get('archive/{date}', 'show')->where('date', '\d{4}-\d{2}-\d{2}')->name('archive.date');
-});
+    Route::get('/', HomeController::class)->name('home');
+    Route::get('search', SearchController::class)->middleware('throttle:30,1')->name('search');
+    Route::get('robots.txt', RobotsController::class)->name('robots');
 
-Route::get('tag/{slug}', TagController::class)->name('tag');
-
-Route::controller(ReporterController::class)->group(function () {
-    Route::get('reporters', 'index')->middleware('feature:reporters_page')->name('reporters');
-    Route::get('reporter/{reporter}/{slug?}', 'show')->whereNumber('reporter')->name('reporter');
-});
-
-Route::get('event/{slug}', EventController::class)->middleware('feature:events')->name('event');
-Route::get('page/{slug}', PageController::class)->name('page');
-
-// One-time setup. Closed for good once the site is installed.
-Route::controller(InstallController::class)
-    ->middleware([SetAdminLocale::class, EnsureNotInstalled::class])
-    ->group(function () {
-        Route::get('install', 'create')->name('install');
-        Route::post('install', 'store')->middleware('throttle:5,1')->name('install.store');
+    Route::controller(SitemapController::class)->group(function () {
+        Route::get('sitemap.xml', 'index')->name('sitemap');
+        Route::get('sitemap-pages.xml', 'pages')->name('sitemap.pages');
+        Route::get('sitemap-{month}.xml', 'month')->where('month', '\d{4}-\d{2}')->name('sitemap.month');
+        Route::get('news-sitemap.xml', 'news')->name('sitemap.news');
     });
 
-// Design and font check pages, never registered on a live site.
-if (app()->environment('local', 'testing')) {
-    Route::view('/dev/preview', 'front.dev.preview')->name('dev.preview');
+    Route::controller(ArchiveController::class)->group(function () {
+        Route::get('archive', 'index')->name('archive');
+        Route::get('archive/{date}', 'show')->where('date', '\d{4}-\d{2}-\d{2}')->name('archive.date');
+    });
 
-    Route::get('/dev/preview/admin', function () {
-        app()->setLocale('en');
+    Route::get('tag/{slug}', TagController::class)->name('tag');
 
-        return view('admin.dev.preview');
-    })->name('dev.preview.admin');
-}
+    Route::controller(ReporterController::class)->group(function () {
+        Route::get('reporters', 'index')->middleware('feature:reporters_page')->name('reporters');
+        Route::get('reporter/{reporter}/{slug?}', 'show')->whereNumber('reporter')->name('reporter');
+    });
+
+    Route::get('event/{slug}', EventController::class)->middleware('feature:events')->name('event');
+    Route::get('page/{slug}', PageController::class)->name('page');
+});
+
+// Everything below needs a session.
+Route::middleware('web')->group(function () {
+    // One-time setup. Closed for good once the site is installed.
+    Route::controller(InstallController::class)
+        ->middleware([SetAdminLocale::class, EnsureNotInstalled::class])
+        ->group(function () {
+            Route::get('install', 'create')->name('install');
+            Route::post('install', 'store')->middleware('throttle:5,1')->name('install.store');
+        });
+
+    // Design and font check pages, never registered on a live site.
+    if (app()->environment('local', 'testing')) {
+        Route::view('/dev/preview', 'front.dev.preview')->name('dev.preview');
+
+        Route::get('/dev/preview/admin', function () {
+            app()->setLocale('en');
+
+            return view('admin.dev.preview');
+        })->name('dev.preview.admin');
+    }
+});

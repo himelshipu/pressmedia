@@ -10,6 +10,14 @@ namespace App\Support;
 class ArticleBody
 {
     /**
+     * Pictures inside the text load when the reader gets near them.
+     */
+    public static function lazyImages(string $html): string
+    {
+        return str_replace('<img ', '<img loading="lazy" decoding="async" ', $html);
+    }
+
+    /**
      * Cut after the given number of paragraphs, never inside a list, quote or
      * table. The second part is empty when the story is too short for that.
      *

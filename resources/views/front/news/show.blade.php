@@ -7,10 +7,12 @@
     }
     $crumbs[$category->name] = route('category', $category->slug);
     $reporter = $news->reporter;
+    $schema = [\App\Support\Seo\Schema::article($news), \App\Support\Seo\Schema::breadcrumbs($crumbs)];
     $updated = $news->updated_at && $news->updated_at->diffInMinutes($news->published_at, true) >= 5 && $news->updated_at->gt($news->published_at);
 @endphp
-<x-layouts.site :title="$news->meta_title ?: $news->title" :description="$news->meta_description ?: $news->excerpt" :current="$category->parent_id ?? $category->id" class="has-sharebar">
-    <div class="wrap">
+<x-layouts.site :title="$news->meta_title ?: $news->title" :description="$news->meta_description ?: $news->excerpt" :current="$category->parent_id ?? $category->id" class="has-sharebar"
+    type="article" :canonical="$news->url()" :image="$news->thumbnail?->socialUrl()" :schema="$schema" :published="$news->published_at->toIso8601String()">
+    <div class="wrap" data-view="{{ route('news.view', $news->id, false) }}">
         <x-site.breadcrumbs :items="$crumbs" :highlight="$topCategory->name" class="art-crumb" />
 
         <div class="art">
@@ -51,7 +53,7 @@
                 </div>
 
                 <figure @class(['no-cap' => ! $news->thumbnail_caption])>
-                    <x-news.image :media="$news->thumbnail" :alt="$news->thumbnail_caption ?: $news->title" :width="1200" :seed="$news->id" priority />
+                    <x-image :media="$news->thumbnail" :alt="$news->thumbnail_caption ?: $news->title" :width="1200" :seed="$news->id" priority />
                     @if ($news->thumbnail_caption)
                         <figcaption class="cap">{{ $news->thumbnail_caption }}</figcaption>
                     @endif
@@ -74,7 +76,7 @@
 
                 @if (feature('events') && $news->event?->is_active)
                     <a href="{{ route('event', $news->event->slug) }}" class="evlink">
-                        <x-news.image :seed="$news->event->id" />
+                        <x-image :seed="$news->event->id" />
                         <span>
                             <span class="cat block">{{ __('site.special_event') }}</span>
                             <strong>{{ $news->event->name }}: {{ __('site.all_in_one') }} →</strong>

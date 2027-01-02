@@ -1,5 +1,6 @@
 @php use App\Enums\SectionType; @endphp
-<x-layouts.site :ticker="false" :data-layout="$layout">
+<x-layouts.site :ticker="false" :data-layout="$layout"
+    :schema="[\App\Support\Seo\Schema::organization(), \App\Support\Seo\Schema::website()]">
     <h1 class="sr-only">{{ site_name() }}</h1>
 
     @foreach ($rows as $row)

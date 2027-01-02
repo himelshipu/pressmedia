@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Middleware\CacheAtEdge;
 use App\Http\Middleware\EnsureFeatureIsEnabled;
 use App\Http\Middleware\EnsureImpersonating;
 use App\Http\Middleware\EnsureSuperadmin;
@@ -11,16 +12,18 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function (): void {
+            Route::group([], __DIR__.'/../routes/web.php');
+
             Route::middleware(['web', SetAdminLocale::class])
                 ->prefix('admin')
                 ->group(__DIR__.'/../routes/admin.php');
@@ -30,10 +33,13 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->group(__DIR__.'/../routes/system.php');
 
             // Category addresses are a single segment, so they are matched last.
-            Route::middleware('web')->group(__DIR__.'/../routes/categories.php');
+            Route::group([], __DIR__.'/../routes/categories.php');
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Readers: nothing that starts a session or sets a cookie.
+        $middleware->group('public', [SubstituteBindings::class, CacheAtEdge::class]);
+
         // A signed-in, still-active member of staff.
         $middleware->group('staff', ['auth', EnsureUserIsActive::class, AuthenticateSession::class]);
 

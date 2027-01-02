@@ -4,7 +4,7 @@
 @if ($style === 'big-left')
     <div class="bigleft">
         <article class="main card linked">
-            <x-news.image :media="$first->thumbnail" :alt="$first->title" :width="800" :seed="$first->id" />
+            <x-image :media="$first->thumbnail" :alt="$first->title" :width="800" :seed="$first->id" />
             <h3><a href="{{ $first->url() }}" class="stretch">{{ $first->title }}</a></h3>
             <p>{{ $first->excerpt }}</p>
         </article>
@@ -13,7 +13,7 @@
 @elseif ($style === 'list')
     <div class="column">
         <article class="feature linked">
-            <x-news.image :media="$first->thumbnail" :alt="$first->title" :width="400" :seed="$first->id" />
+            <x-image :media="$first->thumbnail" :alt="$first->title" :width="400" :seed="$first->id" />
             <h3><a href="{{ $first->url() }}" class="stretch">{{ $first->title }}</a></h3>
         </article>
         <x-news.stack :items="$news->slice(1)" :images="false" />

@@ -1,5 +1,6 @@
 @php $url = route('reporter', [$reporter->id, $reporter->slug]); @endphp
-<x-layouts.site :title="$reporter->name" :description="$reporter->designation">
+<x-layouts.site :title="$reporter->name" :description="$reporter->designation" type="profile" :image="$reporter->photoUrl()"
+    :schema="[\App\Support\Seo\Schema::person($reporter), \App\Support\Seo\Schema::breadcrumbs([$reporter->name => $url])]">
     <div class="wrap">
         <div class="chead">
             <x-site.breadcrumbs :items="[$reporter->name => null]" />

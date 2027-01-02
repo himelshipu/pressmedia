@@ -8,7 +8,7 @@
     <div class="mh">
         <button type="button" x-on:click="drawer = true" aria-label="{{ __('site.open_menu') }}" x-bind:aria-expanded="drawer"><span class="burger"></span></button>
         <x-site.logo />
-        <a href="{{ route('archive') }}" class="icon search" aria-label="{{ __('site.archive') }}"></a>
+        <a href="{{ route('search') }}" class="icon search" aria-label="{{ __('site.search') }}"></a>
     </div>
     <nav class="mnav" aria-label="{{ __('site.sections') }}">
         <a href="{{ route('home') }}" @class(['on' => request()->routeIs('home')])>{{ __('site.home') }}</a>

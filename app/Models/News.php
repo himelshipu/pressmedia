@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Laravel\Scout\Searchable;
 
 /**
  * The text of an item lives in news_bodies and is never joined into lists.
@@ -52,6 +53,8 @@ class News extends Model
     /** @use HasFactory<NewsFactory> */
     use HasFactory;
 
+    use Searchable;
+
     use SoftDeletes;
 
     protected $table = 'news';
@@ -65,6 +68,21 @@ class News extends Model
         'is_lead' => false,
         'is_live' => false,
     ];
+
+    /**
+     * Only real columns: the database driver searches these with LIKE.
+     *
+     * @return array<string, string|null>
+     */
+    public function toSearchableArray(): array
+    {
+        return $this->only(['shoulder', 'title', 'sub_title', 'excerpt']);
+    }
+
+    public function shouldBeSearchable(): bool
+    {
+        return $this->isVisible();
+    }
 
     /**
      * Readers can see it now.

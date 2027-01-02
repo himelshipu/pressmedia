@@ -37,6 +37,10 @@ class GenerateImageSizes implements ShouldQueue
             $sizes[$width] = $path;
         }
 
+        $path = Str::replaceEnd('-'.Media::LARGE.'.webp', '-social.webp', $media->path);
+        $this->images->store($this->images->read($source)->cover(1200, 630), $path);
+        $sizes[Media::SOCIAL] = $path;
+
         $media->update(['sizes' => $sizes]);
     }
 }

@@ -17,3 +17,8 @@ Schedule::command('queue:work --stop-when-empty --max-time=50 --tries=3')
     ->when(fn () => config('queue.default') === 'database');
 
 Schedule::command('news:publish-due')->everyMinute()->withoutOverlapping(10);
+
+Schedule::command('views:flush')
+    ->everyFiveMinutes()
+    ->withoutOverlapping(10)
+    ->when(fn () => config('pressmedia.views.buffer') === 'redis');

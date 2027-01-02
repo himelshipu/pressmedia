@@ -37,5 +37,7 @@ it('registers the listener once for each event', function (string $event) {
     Event::fake();
 
     Event::assertListening($event, FlushContentCache::class);
-    expect(app('events')->getRawListeners()[$event] ?? [])->toHaveCount(1);
+    // Registered twice would mean every cache write and purge happens twice.
+    $listeners = app('events')->getRawListeners()[$event] ?? [];
+    expect($listeners)->toHaveCount(count(array_unique($listeners, SORT_REGULAR)));
 })->with([NewsPublished::class, NewsUpdated::class, NewsDeleted::class, LiveUpdateAdded::class, HomepageChanged::class]);

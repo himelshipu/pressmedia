@@ -1,7 +1,7 @@
 {{-- A wide opening story, a row of cards, then the two lists side by side. --}}
 @php $rest = $news->slice(1); @endphp
 <section class="mag linked">
-    <x-news.image :media="$news->first()->thumbnail" :alt="$news->first()->title" :width="1200" :seed="$news->first()->id" priority />
+    <x-image :media="$news->first()->thumbnail" :alt="$news->first()->title" :width="1200" :seed="$news->first()->id" priority />
     <div>
         @if ($news->first()->shoulder)
             <div class="shoulder">{{ $news->first()->shoulder }}</div>

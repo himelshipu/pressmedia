@@ -24,7 +24,6 @@
                 </ul>
             </li>
         </ul>
-        {{-- Leads to the date archive until search arrives (T5.6). --}}
-        <a href="{{ route('archive') }}" class="icon search" aria-label="{{ __('site.archive') }}"></a>
+        <a href="{{ route('search') }}" class="icon search" aria-label="{{ __('site.search') }}"></a>
     </div>
 </nav>

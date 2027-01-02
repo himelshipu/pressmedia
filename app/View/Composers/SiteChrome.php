@@ -8,6 +8,8 @@ use App\Models\Category;
 use App\Models\News;
 use App\Models\Page;
 use App\Models\SpecialEvent;
+use App\Support\ContentCache;
+use App\Support\Snapshot;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\View\View;
@@ -17,21 +19,32 @@ use Illuminate\View\View;
  */
 class SiteChrome
 {
+    public function __construct(private readonly ContentCache $cache)
+    {
+    }
+
     public function compose(View $view): void
     {
-        $view->with([
-            'menu' => $this->menu(),
-            'breaking' => News::query()->published()
+        $chrome = $this->cache->remember('chrome', (int) config('pressmedia.cache.seconds'), fn (): array => [
+            'menu' => Snapshot::ofMany($this->menu()),
+            'breaking' => Snapshot::ofMany(News::query()->published()
                 ->with('category:id,slug')
                 ->where('is_breaking', true)
                 ->where('published_at', '>=', now()->subDay())
                 ->latest('published_at')
                 ->limit(8)
-                ->get(['id', 'category_id', 'title', 'slug']),
-            'sitePages' => Page::query()->filled()->orderBy('id')->get(['id', 'title', 'slug']),
+                ->get(['id', 'category_id', 'title', 'slug'])),
+            'sitePages' => Snapshot::ofMany(Page::query()->filled()->orderBy('id')->get(['id', 'title', 'slug'])),
             'activeEvent' => feature('events')
-                ? SpecialEvent::query()->where('is_active', true)->latest('id')->first(['id', 'name', 'slug'])
-                : null,
+                ? Snapshot::ofMany(SpecialEvent::query()->where('is_active', true)->latest('id')->limit(1)->get(['id', 'name', 'slug']))
+                : [],
+        ]);
+
+        $view->with([
+            'menu' => Snapshot::restoreMany($chrome['menu']),
+            'breaking' => Snapshot::restoreMany($chrome['breaking']),
+            'sitePages' => Snapshot::restoreMany($chrome['sitePages']),
+            'activeEvent' => Snapshot::restoreMany($chrome['activeEvent'])->first(),
         ]);
     }
 

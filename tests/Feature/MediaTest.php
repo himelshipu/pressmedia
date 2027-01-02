@@ -27,10 +27,10 @@ it('stores a 1200px WebP and makes three smaller sizes', function () {
     $media = Media::query()->findOrFail($response->json('id'));
 
     expect([$media->width, $media->height])->toBe([1200, 600])
-        ->and(array_keys($media->sizes))->toEqualCanonicalizing([1200, 800, 400, 150])
+        ->and(array_keys($media->sizes))->toEqualCanonicalizing([1200, 800, 400, 150, Media::SOCIAL])
         ->and(array_map(widthOf(...), [$media->sizes[1200], $media->sizes[800], $media->sizes[400], $media->sizes[150]]))->toBe([1200, 800, 400, 150])
         ->and($media->url(400))->toEndWith('-400.webp')->toStartWith('/storage/')
-        ->and(Storage::disk('public')->allFiles())->toHaveCount(4);
+        ->and(Storage::disk('public')->allFiles())->toHaveCount(5);
 });
 
 it('processes pictures through the database queue on shared hosting', function () {
@@ -53,7 +53,7 @@ it('can run the resize twice without harm', function () {
 
     app(GenerateImageSizes::class)->handle(new MediaUploaded($media));
 
-    expect(Storage::disk('public')->allFiles())->toHaveCount(4);
+    expect(Storage::disk('public')->allFiles())->toHaveCount(5);
 });
 
 it('rejects anything that is not an acceptable picture', function (UploadedFile $file) {

@@ -1,4 +1,4 @@
-<x-layouts.site :title="$event->name" :description="$event->description">
+<x-layouts.site :title="$event->name" :description="$event->description" :image="$event->banner?->socialUrl()">
     <header class="event" @if ($event->color) style="background: {{ $event->color }}" @endif>
         <div class="shell grid items-center gap-6 py-8 md:grid-cols-[minmax(0,1fr)_24rem]">
             <div>
@@ -9,7 +9,7 @@
                 @endif
             </div>
             @if ($event->banner)
-                <x-news.image :media="$event->banner" :alt="$event->name" priority />
+                <x-image :media="$event->banner" :alt="$event->name" priority />
             @endif
         </div>
     </header>

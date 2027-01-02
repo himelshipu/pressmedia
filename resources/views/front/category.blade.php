@@ -5,7 +5,8 @@
     $first = $items->first();
     $crumbs = $category->is($top) ? [$category->name => null] : [$top->name => route('category', $top->slug), $category->name => null];
 @endphp
-<x-layouts.site :title="$category->name" :description="$category->description" :current="$top->id">
+<x-layouts.site :title="$category->name" :description="$category->description" :current="$top->id"
+    :schema="[\App\Support\Seo\Schema::breadcrumbs(array_filter([$top->name => route('category', $top->slug), $category->name => route('category', $category->slug)]))]">
     <div class="wrap">
         <div class="chead">
             <x-site.breadcrumbs :items="$crumbs" />
@@ -26,7 +27,7 @@
         @if ($hasLead)
             <section class="top">
                 <article class="main linked">
-                    <x-news.image :media="$first->thumbnail" :alt="$first->title" :width="1200" :seed="$first->id" priority />
+                    <x-image :media="$first->thumbnail" :alt="$first->title" :width="1200" :seed="$first->id" priority />
                     @if ($first->shoulder)
                         <div class="shoulder">{{ $first->shoulder }}</div>
                     @endif
@@ -36,7 +37,7 @@
                 <div class="side2">
                     @foreach ($items->slice(1, 2) as $item)
                         <article class="linked">
-                            <x-news.image :media="$item->thumbnail" :alt="$item->title" :width="400" :seed="$item->id" />
+                            <x-image :media="$item->thumbnail" :alt="$item->title" :width="400" :seed="$item->id" />
                             <h2><a href="{{ $item->url() }}" class="stretch">{{ $item->title }}</a></h2>
                         </article>
                     @endforeach

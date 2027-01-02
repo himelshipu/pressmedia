@@ -235,7 +235,7 @@ System প্যানেল থাকবে `/admin/system` ঠিকানা�
 | ফটোকার্ড | ব্রাউজারে HTML + `modern-screenshot` দিয়ে PNG (PHP GD বাংলা যুক্তাক্ষর ভাঙে, তাই সার্ভারে নয়) |
 | বিজয় → ইউনিকোড | JavaScript কনভার্টার, এডিটরের paste ইভেন্টে |
 | সার্চ | Laravel Scout: শেয়ার্ড হোস্টিংয়ে `database` driver, VPS-এ Meilisearch |
-| সাইটম্যাপ | spatie/laravel-sitemap |
+| সাইটম্যাপ | প্যাকেজ ছাড়া, নিজস্ব XML view (spatie/laravel-sitemap বর্তমান Guzzle 8-এর সাথে বসে না) |
 | ব্যাকআপ | spatie/laravel-backup → সার্ভারের বাইরের S3-ধরনের স্টোরেজে |
 | Web Push | laravel-notification-channels/webpush |
 | টেস্ট ও কোড মান | Pest, Laravel Pint, Larastan |

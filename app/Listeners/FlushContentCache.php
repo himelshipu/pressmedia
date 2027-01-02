@@ -9,6 +9,7 @@ use App\Events\LiveUpdateAdded;
 use App\Events\NewsDeleted;
 use App\Events\NewsPublished;
 use App\Events\NewsUpdated;
+use App\Events\SettingsChanged;
 use App\Support\ContentCache;
 
 /**
@@ -20,7 +21,7 @@ class FlushContentCache
     {
     }
 
-    public function handle(NewsPublished|NewsUpdated|NewsDeleted|LiveUpdateAdded|HomepageChanged $event): void
+    public function handle(NewsPublished|NewsUpdated|NewsDeleted|LiveUpdateAdded|HomepageChanged|SettingsChanged $event): void
     {
         $this->cache->flush();
     }

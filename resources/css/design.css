@@ -61,6 +61,8 @@
     .drop a:hover { background: var(--alt); }
 
     .icon { width: 20px; height: 20px; display: inline-block; flex: none; border: 2px solid var(--ink2); border-radius: 50%; position: relative; }
+    .searchform { display: flex; gap: 8px; max-width: 640px; margin-block: 16px 8px; }
+    .searchform input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); padding: 8px 12px; font-size: 16px; }
     .icon.search::after { content: ""; position: absolute; width: 8px; height: 2px; background: var(--ink2); right: -7px; bottom: -3px; transform: rotate(45deg); }
 
     /* Breaking ticker */

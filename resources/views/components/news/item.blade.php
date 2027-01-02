@@ -1,7 +1,7 @@
 {{-- A row of a long list: picture, section, headline, summary and byline. --}}
 @props(['news', 'level' => 3])
 <article {{ $attributes->class('item linked') }}>
-    <x-news.image :media="$news->thumbnail" :alt="$news->title" :width="400" :seed="$news->id" />
+    <x-image :media="$news->thumbnail" :alt="$news->title" :width="400" :seed="$news->id" />
     <div>
         <div class="cat">{{ $news->category->name }}</div>
         <h{{ $level }}><a href="{{ $news->url() }}" class="stretch">{{ $news->title }}</a></h{{ $level }}>

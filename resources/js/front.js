@@ -65,3 +65,19 @@ Alpine.data('share', (url, title) => ({
 }));
 
 Alpine.start();
+
+// Counted by a beacon, because the page itself may come from a cache. Once per visit.
+const story = document.querySelector('[data-view]');
+
+if (story) {
+    const address = story.dataset.view;
+
+    try {
+        if (!sessionStorage.getItem(address)) {
+            sessionStorage.setItem(address, '1');
+            navigator.sendBeacon(address);
+        }
+    } catch {
+        navigator.sendBeacon(address);
+    }
+}
