@@ -19,6 +19,7 @@ class SpecialEventController extends Controller
         return view('admin.events.index', [
             'events' => SpecialEvent::query()
                 ->select(['id', 'name', 'slug', 'starts_at', 'ends_at', 'is_active'])
+                ->withCount('news')
                 ->orderByDesc('starts_at')
                 ->simplePaginate(20),
         ]);

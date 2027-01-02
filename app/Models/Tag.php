@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Support\Slug;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * @property int $id
@@ -17,6 +18,14 @@ use Illuminate\Database\Eloquent\Model;
 class Tag extends Model
 {
     public $timestamps = false;
+
+    /**
+     * @return BelongsToMany<News, $this>
+     */
+    public function news(): BelongsToMany
+    {
+        return $this->belongsToMany(News::class);
+    }
 
     /**
      * The tag with this name, created if new.

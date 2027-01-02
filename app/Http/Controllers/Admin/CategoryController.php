@@ -19,7 +19,13 @@ class CategoryController extends Controller
 {
     public function index(): View
     {
-        return view('admin.categories.index', ['categories' => Category::tree()]);
+        return view('admin.categories.index', ['categories' => Category::query()
+            ->whereNull('parent_id')
+            ->withCount('news')
+            ->with(['children' => fn ($query) => $query->withCount('news')])
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()]);
     }
 
     public function create(): View

@@ -23,6 +23,7 @@ class TagController extends Controller
         return view('admin.tags.index', [
             'search' => $search,
             'tags' => Tag::query()
+                ->withCount('news')
                 ->when($search !== '', fn ($query) => $query->where('name', 'like', Like::contains($search)))
                 ->orderBy('name')
                 ->simplePaginate(30)

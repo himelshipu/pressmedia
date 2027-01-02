@@ -16,4 +16,6 @@ return [
     'added' => 'Update posted.',
     'removed' => 'Update removed.',
     'empty' => 'No updates yet.',
+    'story' => 'Story',
+    'count' => 'Updates',
 ];

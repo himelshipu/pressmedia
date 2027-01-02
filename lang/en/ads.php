@@ -35,4 +35,5 @@ return [
         'article_side' => 'Story page, side',
     ],
     'states' => ['running' => 'Running', 'upcoming' => 'Upcoming', 'ended' => 'Ended', 'off' => 'Off'],
+    'runs' => 'Runs',
 ];

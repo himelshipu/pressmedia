@@ -20,7 +20,7 @@
         </x-admin.card>
 
         <x-admin.table>
-            <x-slot:head><tr><th>{{ __('preview.name') }}</th><th>{{ __('preview.status') }}</th></tr></x-slot:head>
+            <x-slot:head><th>{{ __('preview.name') }}</th><th>{{ __('preview.status') }}</th></x-slot:head>
             <tr><td>রাকিব হাসান</td><td><x-admin.badge color="green">{{ __('preview.active') }}</x-admin.badge></td></tr>
             <tr><td>তানজিলা রহমান</td><td><x-admin.badge>{{ __('preview.inactive') }}</x-admin.badge></td></tr>
         </x-admin.table>

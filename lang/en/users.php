@@ -21,4 +21,6 @@ return [
     'empty' => 'No users yet',
     'created' => 'User created.',
     'saved' => 'User saved.',
+    'email' => 'Email',
+    'signed_in' => 'Last signed in',
 ];

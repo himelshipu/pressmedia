@@ -85,6 +85,7 @@ return [
         'view_site' => 'View site',
         'dismiss' => 'Close',
         'product' => 'PressMedia',
+        'collapse' => 'Fold or unfold the sidebar',
         'drafts' => '{1} :count draft|[2,*] :count drafts',
         'live_now' => 'A live page is running',
         'tabs' => ['home' => 'Home', 'news' => 'News', 'post' => 'Post', 'live' => 'Live'],

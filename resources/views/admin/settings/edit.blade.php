@@ -3,29 +3,8 @@
     $menu = array_values((array) old('menu', $values['menu'] ?? []));
     $file = fn (string $key) => ($path = $value($key)) ? \Illuminate\Support\Facades\Storage::disk('public')->url($path) : null;
 @endphp
-<x-admin.layout :title="__('settings.title')">
-    <form method="POST" action="{{ route('admin.settings.update') }}" enctype="multipart/form-data" class="max-w-3xl space-y-10">
-        @csrf @method('PUT')
-
-        @if ($errors->any())
-            <x-admin.alert type="error">{{ $errors->first() }}</x-admin.alert>
-        @endif
-
-        <x-admin.card :title="__('settings.identity')">
-            <div class="grid gap-4 sm:grid-cols-2">
-                <x-admin.input name="site_name" :label="__('settings.site_name')" :value="$value('site_name') ?? site_name()" required maxlength="100" data-bijoy />
-                <x-admin.input name="tagline" :label="__('settings.tagline')" :value="$value('tagline')" maxlength="150" data-bijoy />
-                @foreach (['logo', 'favicon'] as $key)
-                    <div class="space-y-2">
-                        <x-admin.input type="file" :name="$key" :label="__('settings.'.$key)" :hint="__('settings.'.$key.'_hint')" accept="image/jpeg,image/png,image/webp" />
-                        @if ($file($key))
-                            <img src="{{ $file($key) }}" alt="" class="h-10 w-auto max-w-full">
-                            <x-admin.checkbox :name="'remove_'.$key" :label="__('settings.remove')" />
-                        @endif
-                    </div>
-                @endforeach
-            </div>
-        </x-admin.card>
+<x-admin.form-page :title="__('settings.title')" :action="route('admin.settings.update')" method="PUT"
+    :back="route('admin.dashboard')" :back-label="__('common.back')" enctype="multipart/form-data">
 
         <x-admin.card :title="__('settings.contact')">
             <div class="grid gap-4 sm:grid-cols-2">
@@ -94,6 +73,22 @@
             </div>
         </x-admin.card>
 
+    <x-slot:side>
+        <x-admin.card :title="__('settings.identity')">
+            <div class="space-y-4">
+                <x-admin.input name="site_name" :label="__('settings.site_name')" :value="$value('site_name') ?? site_name()" required maxlength="100" data-bijoy />
+                <x-admin.input name="tagline" :label="__('settings.tagline')" :value="$value('tagline')" maxlength="150" data-bijoy />
+                @foreach (['logo', 'favicon'] as $key)
+                    <div class="space-y-2">
+                        <x-admin.input type="file" :name="$key" :label="__('settings.'.$key)" :hint="__('settings.'.$key.'_hint')" accept="image/jpeg,image/png,image/webp" />
+                        @if ($file($key))
+                            <img src="{{ $file($key) }}" alt="" class="h-10 w-auto max-w-full">
+                            <x-admin.checkbox :name="'remove_'.$key" :label="__('settings.remove')" />
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+        </x-admin.card>
         <x-admin.card :title="__('settings.footer')">
             <div class="space-y-3">
                 <x-admin.textarea name="footer_text" :label="__('settings.footer_text')" :value="$value('footer_text')" rows="2" maxlength="500" data-bijoy />
@@ -102,7 +97,5 @@
                 </p>
             </div>
         </x-admin.card>
-
-        <x-admin.button>{{ __('common.save') }}</x-admin.button>
-    </form>
-</x-admin.layout>
+    </x-slot:side>
+</x-admin.form-page>

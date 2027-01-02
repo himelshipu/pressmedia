@@ -3,12 +3,14 @@
 
     $video = $gallery->type === GalleryType::Video;
 @endphp
-<x-admin.layout :title="$gallery->exists ? __('galleries.edit.'.$gallery->type->value) : __('galleries.new.'.$gallery->type->value)">
-    <x-admin.card class="max-w-3xl">
-        <form method="POST" action="{{ $gallery->exists ? route('admin.galleries.update', $gallery) : route('admin.galleries.store') }}" class="space-y-4">
-            @csrf
-            @if ($gallery->exists) @method('PUT') @else <input type="hidden" name="type" value="{{ $gallery->type->value }}"> @endif
+<x-admin.form-page :title="$gallery->exists ? __('galleries.edit.'.$gallery->type->value) : __('galleries.new.'.$gallery->type->value)"
+    :action="$gallery->exists ? route('admin.galleries.update', $gallery) : route('admin.galleries.store')"
+    :method="$gallery->exists ? 'PUT' : 'POST'" :back="route('admin.galleries.index', ['type' => $gallery->type->value])" :back-label="__('galleries.title')"
+    :delete="$gallery->exists && auth()->user()->can('news.delete') ? route('admin.galleries.destroy', $gallery) : null" :name="$gallery->title">
+    @unless ($gallery->exists) <input type="hidden" name="type" value="{{ $gallery->type->value }}"> @endunless
 
+    <x-admin.card>
+        <div class="space-y-4">
             <x-admin.input name="title" :label="__('galleries.name')" :value="$gallery->title" required maxlength="255" data-bijoy />
 
             @if ($video)
@@ -37,23 +39,20 @@
                     @error('photos') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
                 </div>
             @endif
-
-            <x-admin.media-picker name="cover_id" :label="__('galleries.cover')" :media="$cover" />
-            <x-admin.input name="slug" :label="__('galleries.slug')" :value="$gallery->slug" :hint="__('galleries.slug_hint')" maxlength="150" />
-            <x-admin.checkbox name="is_published" :label="__('galleries.publish')" :checked="! $gallery->exists || $gallery->published_at !== null" />
-
-            <div class="flex flex-wrap gap-2 pt-2">
-                <x-admin.button>{{ __('common.save') }}</x-admin.button>
-                <x-admin.button variant="secondary" :href="route('admin.galleries.index', ['type' => $gallery->type->value])">{{ __('common.cancel') }}</x-admin.button>
-            </div>
-        </form>
+        </div>
     </x-admin.card>
 
-    <x-admin.media-library />
+    <x-slot:side>
+        <x-admin.card :title="__('common.settings')">
+            <div class="space-y-5">
+                <x-admin.checkbox name="is_published" :label="__('galleries.publish')" :checked="! $gallery->exists || $gallery->published_at !== null" />
+                <x-admin.input name="slug" :label="__('galleries.slug')" :value="$gallery->slug" :hint="__('galleries.slug_hint')" maxlength="150" />
+            </div>
+        </x-admin.card>
+        <x-admin.card>
+            <x-admin.media-picker name="cover_id" :label="__('galleries.cover')" :media="$cover" />
+        </x-admin.card>
+    </x-slot:side>
 
-    @if ($gallery->exists)
-        @can('news.delete')
-            <x-admin.delete-button :action="route('admin.galleries.destroy', $gallery)" :name="$gallery->title" class="mt-4" />
-        @endcan
-    @endif
-</x-admin.layout>
+    <x-slot:after><x-admin.media-library /></x-slot:after>
+</x-admin.form-page>

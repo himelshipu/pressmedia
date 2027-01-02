@@ -28,7 +28,7 @@ class GalleryController extends Controller
             'types' => $types,
             'type' => $type,
             'galleries' => Gallery::query()
-                ->select(['id', 'title', 'slug', 'type', 'cover_id', 'items', 'published_at'])
+                ->select(['id', 'title', 'slug', 'type', 'cover_id', 'items', 'published_at', 'updated_at'])
                 ->where('type', $type->value)
                 ->with('cover')
                 ->orderByDesc('id')

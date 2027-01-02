@@ -33,4 +33,6 @@ return [
     'no_tags' => 'No tags found',
     'tag_saved' => 'Tag saved.',
     'tag_deleted' => 'Tag deleted.',
+    'url' => 'Address',
+    'stories' => 'Stories',
 ];

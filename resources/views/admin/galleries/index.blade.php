@@ -4,33 +4,42 @@
     </x-slot:actions>
 
     @if (count($types) > 1)
-        <nav class="mb-3 flex gap-1" aria-label="{{ __('galleries.title') }}">
+        <nav class="tabs mb-4" aria-label="{{ __('galleries.title') }}">
             @foreach ($types as $tab)
-                <a href="{{ route('admin.galleries.index', ['type' => $tab->value]) }}" @if ($tab === $type) aria-current="page" @endif
-                    @class(['rounded-md px-3 py-2 text-sm font-semibold', 'bg-neutral-900 text-white' => $tab === $type, 'text-neutral-600 hover:bg-neutral-100' => $tab !== $type])>{{ __('galleries.types.'.$tab->value) }}</a>
+                <a href="{{ route('admin.galleries.index', ['type' => $tab->value]) }}" @if ($tab === $type) aria-current="page" @endif class="tab">{{ __('galleries.types.'.$tab->value) }}</a>
             @endforeach
         </nav>
     @endif
 
-    <x-admin.card flush>
-        @forelse ($galleries as $gallery)
-            <a href="{{ route('admin.galleries.edit', $gallery) }}" class="flex items-center gap-3 border-b border-neutral-100 px-4 py-3 last:border-0 hover:bg-neutral-50">
-                @php $first = $gallery->items[0]['youtube'] ?? null; @endphp
-                @if ($src = $gallery->cover?->url(400) ?? ($first ? \App\Support\YouTube::thumbnail($first) : null))
-                    <img src="{{ $src }}" alt="" width="96" height="54" loading="lazy" class="aspect-video w-24 shrink-0 rounded object-cover">
-                @else
-                    <span class="aspect-video w-24 shrink-0 rounded bg-neutral-100"></span>
-                @endif
-                <span class="min-w-0 flex-1">
-                    <span class="block font-semibold">{{ $gallery->title }}</span>
-                    <span class="block text-sm text-neutral-500">{{ trans_choice('galleries.count.'.$gallery->type->value, count($gallery->items)) }}</span>
-                </span>
-                <x-admin.badge :color="$gallery->published_at ? 'green' : 'gray'">{{ __('news.states.'.($gallery->published_at ? 'published' : 'draft')) }}</x-admin.badge>
-            </a>
-        @empty
-            <x-admin.empty-state icon="image" :title="__('galleries.empty')" />
-        @endforelse
-    </x-admin.card>
-
-    <div class="mt-4">{{ $galleries->links() }}</div>
+    <x-admin.table :items="$galleries" :empty-title="__('galleries.empty')" empty-icon="image">
+        <x-slot:head>
+            <th>{{ __('galleries.name') }}</th>
+            <th class="text-right max-sm:hidden">{{ __('galleries.items') }}</th>
+            <th class="max-md:hidden">{{ __('pages.updated') }}</th>
+            <th>{{ __('common.status') }}</th>
+            <th class="text-right"><span class="sr-only">{{ __('common.actions') }}</span></th>
+        </x-slot:head>
+        @foreach ($galleries as $gallery)
+            @php $first = $gallery->items[0]['youtube'] ?? null; @endphp
+            <tr>
+                <td>
+                    <a href="{{ route('admin.galleries.edit', $gallery) }}" class="flex items-center gap-3 font-bn text-[15px] font-semibold hover:text-brand">
+                        @if ($src = $gallery->cover?->url(400) ?? ($first ? \App\Support\YouTube::thumbnail($first) : null))
+                            <img src="{{ $src }}" alt="" width="72" height="40" loading="lazy" class="aspect-video w-[72px] shrink-0 rounded-md object-cover max-sm:hidden">
+                        @else
+                            <span class="aspect-video w-[72px] shrink-0 rounded-md bg-neutral-100 max-sm:hidden"></span>
+                        @endif
+                        {{ $gallery->title }}
+                    </a>
+                </td>
+                <td class="text-right tabular-nums max-sm:hidden">{{ count($gallery->items) }}</td>
+                <td class="whitespace-nowrap text-neutral-600 max-md:hidden">{{ $gallery->updated_at?->format('j M Y') }}</td>
+                <td><x-admin.badge :color="$gallery->published_at ? 'green' : 'gray'">{{ __('news.states.'.($gallery->published_at ? 'published' : 'draft')) }}</x-admin.badge></td>
+                <td>
+                    <x-admin.row-actions :edit="route('admin.galleries.edit', $gallery)"
+                        :delete="auth()->user()->can('news.delete') ? route('admin.galleries.destroy', $gallery) : null" :name="$gallery->title" />
+                </td>
+            </tr>
+        @endforeach
+    </x-admin.table>
 </x-admin.layout>

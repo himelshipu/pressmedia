@@ -10,6 +10,8 @@
 
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
     <x-brand-style />
+    {{-- Before the first paint, so a folded sidebar does not jump. --}}
+    <script>if (localStorage.getItem('rail') === '1') document.documentElement.classList.add('rail-collapsed')</script>
     @if ($favicon = setting('favicon'))
         <link rel="icon" href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($favicon) }}">
     @endif

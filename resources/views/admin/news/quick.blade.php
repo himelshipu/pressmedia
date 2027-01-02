@@ -94,7 +94,7 @@
         </div>
 
         {{-- Above the tab bar of a phone. --}}
-        <div class="fixed inset-x-0 bottom-[calc(44px+max(18px,env(safe-area-inset-bottom)))] z-10 border-t border-neutral-200 bg-white px-[18px] py-3 md:bottom-0 md:left-[248px]">
+        <div class="fixed inset-x-0 bottom-[calc(44px+max(18px,env(safe-area-inset-bottom)))] z-10 border-t border-neutral-200 bg-white px-[18px] py-3 md:bottom-0 md:left-[var(--rail)]">
             <div class="mx-auto flex max-w-[27.75rem] gap-2.5">
                 <button type="submit" name="action" value="save" class="h-12 rounded-xl border border-neutral-200 bg-white px-4 font-semibold">{{ __('news.quick.save') }}</button>
                 @can('publish', \App\Models\News::class)

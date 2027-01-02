@@ -12,25 +12,29 @@
         </x-admin.alert>
     @endif
 
-    <x-admin.card flush>
-        @forelse ($users as $account)
-            <a href="{{ route('admin.users.edit', $account) }}" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-neutral-100 px-4 py-3 last:border-0 hover:bg-neutral-50">
-                <span class="min-w-0 flex-1 max-sm:basis-full">
-                    <span class="block truncate font-semibold">{{ $account->name }}</span>
-                    <span class="block truncate text-sm text-neutral-500">{{ $account->email }}</span>
-                </span>
-                <span class="flex flex-wrap items-center gap-2 text-sm text-neutral-500">
-                    <span>{{ $account->last_login_at ? __('users.last_login', ['time' => $account->last_login_at->diffForHumans()]) : __('users.never_signed_in') }}</span>
-                    <x-admin.badge color="blue">{{ $account->role->label() }}</x-admin.badge>
-                    @unless ($account->is_active)
-                        <x-admin.badge>{{ __('common.inactive') }}</x-admin.badge>
-                    @endunless
-                </span>
-            </a>
-        @empty
-            <x-admin.empty-state icon="users" :title="__('users.empty')" />
-        @endforelse
-    </x-admin.card>
-
-    <div class="mt-4">{{ $users->links() }}</div>
+    <x-admin.table :items="$users" :empty-title="__('users.empty')" empty-icon="users">
+        <x-slot:head>
+            <th>{{ __('common.name') }}</th>
+            <th class="max-lg:hidden">{{ __('users.email') }}</th>
+            <th>{{ __('users.role') }}</th>
+            <th class="max-md:hidden">{{ __('users.signed_in') }}</th>
+            <th class="max-sm:hidden">{{ __('common.status') }}</th>
+            <th class="text-right"><span class="sr-only">{{ __('common.actions') }}</span></th>
+        </x-slot:head>
+        @foreach ($users as $account)
+            <tr>
+                <td>
+                    <a href="{{ route('admin.users.edit', $account) }}" class="flex items-center gap-3 font-semibold hover:text-brand">
+                        <x-admin.avatar :name="$account->name" class="size-9!" />
+                        {{ $account->name }}
+                    </a>
+                </td>
+                <td class="text-neutral-600 max-lg:hidden">{{ $account->email }}</td>
+                <td><x-admin.badge color="blue">{{ $account->role->label() }}</x-admin.badge></td>
+                <td class="whitespace-nowrap text-neutral-600 max-md:hidden">{{ $account->last_login_at?->diffForHumans() ?? __('users.never_signed_in') }}</td>
+                <td class="max-sm:hidden"><x-admin.badge :color="$account->is_active ? 'green' : 'gray'">{{ $account->is_active ? __('common.active') : __('common.inactive') }}</x-admin.badge></td>
+                <td><x-admin.row-actions :edit="route('admin.users.edit', $account)" /></td>
+            </tr>
+        @endforeach
+    </x-admin.table>
 </x-admin.layout>

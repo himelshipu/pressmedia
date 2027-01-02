@@ -54,6 +54,22 @@
     :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 }
 
+/* The sidebar, wide or folded to its icons. */
+:root { --rail: 248px; }
+
+@media (min-width: 768px) {
+    :root.rail-collapsed { --rail: 72px; }
+    .rail-collapsed .rail-text { display: none; }
+    .rail-collapsed .rail-brand { flex-direction: column; padding-inline: 0; }
+    .rail-collapsed .rail-item { justify-content: center; padding-inline: 0; }
+    .rail-collapsed .rail-group { height: 1px; margin: 6px 10px; padding: 0; overflow: hidden; color: transparent; background: var(--color-rail-line); flex-shrink: 0; }
+    .rail-collapsed .rail-dot { position: absolute; top: 7px; right: 10px; }
+}
+
+@media (min-width: 768px) and (max-height: 760px) {
+    .rail-collapsed .rail-brand > :first-child { display: none; }
+}
+
 @layer components {
     .btn {
         @apply inline-flex h-[42px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[10px] border border-transparent px-[18px] text-sm font-semibold whitespace-nowrap transition-colors disabled:cursor-default disabled:opacity-50;

@@ -15,4 +15,5 @@ return [
     'empty' => 'No pages yet',
     'saved' => 'Page saved.',
     'deleted' => 'Page deleted.',
+    'updated' => 'Updated',
 ];

@@ -31,6 +31,7 @@ class ReporterController extends Controller
             'search' => $search,
             'reporters' => Reporter::query()
                 ->select(['id', 'name', 'designation', 'photo', 'is_active'])
+                ->withCount('news')
                 ->when($search !== '', fn ($query) => $query->where('name', 'like', Like::contains($search)))
                 ->orderByDesc('is_active')
                 ->orderBy('name')

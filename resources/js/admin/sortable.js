@@ -37,7 +37,7 @@ export default (url) => ({
     },
 
     move(button, step) {
-        const row = button.closest('li');
+        const row = button.closest('[data-id]');
         const other = step < 0 ? row.previousElementSibling : row.nextElementSibling;
 
         if (other?.dataset.id) {

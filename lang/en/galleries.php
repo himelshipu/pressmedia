@@ -24,4 +24,5 @@ return [
     'publish' => 'Show on the site',
     'saved' => 'Gallery saved.',
     'deleted' => 'Gallery deleted.',
+    'items' => 'Items',
 ];

@@ -31,37 +31,43 @@
         <aside id="sidebar" x-bind:class="open && 'max-md:visible! max-md:translate-y-0!'"
             class="fixed z-40 flex flex-col gap-1 bg-rail px-3.5 py-5 text-rail-ink transition-[translate,visibility] duration-200
                 max-md:invisible max-md:inset-x-0 max-md:bottom-0 max-md:max-h-[85dvh] max-md:translate-y-full max-md:rounded-t-2xl
-                md:inset-y-0 md:left-0 md:w-[248px]">
-            <div class="flex items-center gap-2.5 px-2.5 pb-[18px]">
+                md:inset-y-0 md:left-0 md:w-[var(--rail)] md:transition-[width]">
+            <div class="rail-brand flex items-center gap-2.5 px-2.5 pb-3.5">
                 <span class="flex size-[34px] shrink-0 items-center justify-center rounded-[9px] bg-brand font-serif text-[17px] font-bold text-white" aria-hidden="true">{{ mb_substr(site_name(), 0, 1) }}</span>
-                <a href="{{ route('admin.dashboard') }}" class="min-w-0 flex-1">
+                <a href="{{ route('admin.dashboard') }}" class="rail-text min-w-0 flex-1">
                     <span class="block truncate font-serif text-base leading-tight font-bold text-white">{{ site_name() }}</span>
                     <span class="block text-[11px] tracking-[0.4px]">{{ __('admin.layout.product') }}</span>
                 </a>
+                <button type="button" x-data="{ narrow: document.documentElement.classList.contains('rail-collapsed') }"
+                    x-on:click="narrow = document.documentElement.classList.toggle('rail-collapsed'); localStorage.setItem('rail', narrow ? '1' : '0')"
+                    x-bind:aria-pressed="narrow" title="{{ __('admin.layout.collapse') }}"
+                    class="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-rail-hover hover:text-white max-md:hidden">
+                    <x-admin.icon name="sidebar" /><span class="sr-only">{{ __('admin.layout.collapse') }}</span>
+                </button>
                 <button type="button" x-on:click="open = false" class="p-2 hover:text-white md:hidden">
                     <x-admin.icon name="close" />
                     <span class="sr-only">{{ __('admin.layout.close_menu') }}</span>
                 </button>
             </div>
 
-            <nav aria-label="{{ __('admin.layout.main_menu') }}" class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
+            <nav aria-label="{{ __('admin.layout.main_menu') }}" class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto [@media(max-height:760px)]:gap-0 [scrollbar-width:none]">
                 @foreach ($menu->groupBy(fn (array $item) => $item['group'] ?? '') as $group => $items)
                     @if ($group !== '')
-                        <p class="px-3 pt-4 pb-1.5 text-[11px] tracking-[0.8px] text-rail-label uppercase">{{ __('admin.menu_groups.'.$group) }}</p>
+                        <p class="rail-group px-3 pt-4 pb-1.5 text-[11px] tracking-[0.8px] text-rail-label uppercase [@media(max-height:860px)]:pt-2.5 [@media(max-height:860px)]:pb-1 [@media(max-height:760px)]:pt-1.5 [@media(max-height:760px)]:pb-0">{{ __('admin.menu_groups.'.$group) }}</p>
                     @endif
                     @foreach ($items as $item)
-                        <a href="{{ route($item['route']) }}" @if ($isActive($item)) aria-current="page" @endif
+                        <a href="{{ route($item['route']) }}" title="{{ __($item['label']) }}" @if ($isActive($item)) aria-current="page" @endif
                             @class([
-                                'flex items-center gap-3 rounded-lg px-3 py-2.5 leading-[18px]',
+                                'rail-item relative flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 leading-[18px] [@media(max-height:860px)]:py-2 [@media(max-height:760px)]:py-[5px] [@media(max-height:690px)]:py-1',
                                 'bg-brand font-semibold text-white' => $isActive($item),
                                 'hover:bg-rail-hover hover:text-white' => ! $isActive($item),
                             ])>
                             <x-admin.icon :name="$item['icon']" />
-                            {{ __($item['label']) }}
+                            <span class="rail-text truncate">{{ __($item['label']) }}</span>
                             @if ($item['route'] === 'admin.news.index' && $draftsWaiting > 0)
-                                <span class="ml-auto rounded-full bg-rail-line px-2 py-px text-xs text-white">{{ trans_choice('admin.layout.drafts', $draftsWaiting) }}</span>
+                                <span class="rail-text ml-auto rounded-full bg-rail-line px-2 py-px text-xs text-white">{{ trans_choice('admin.layout.drafts', $draftsWaiting) }}</span>
                             @elseif ($item['route'] === 'admin.live.index' && $liveRunning)
-                                <span class="ml-auto size-2 rounded-full bg-alert"><span class="sr-only">{{ __('admin.layout.live_now') }}</span></span>
+                                <span class="rail-dot ml-auto size-2 rounded-full bg-alert"><span class="sr-only">{{ __('admin.layout.live_now') }}</span></span>
                             @endif
                         </a>
                     @endforeach
@@ -69,7 +75,7 @@
             </nav>
 
             <div class="relative mt-auto border-t border-rail-line pt-1 max-md:pb-4" x-data="{ card: false }" x-on:keydown.escape="card = false" x-on:click.outside="card = false">
-                <div x-cloak x-show="card" x-transition class="absolute inset-x-0 bottom-full mb-1 rounded-[10px] bg-rail-hover p-1 shadow-lg">
+                <div x-cloak x-show="card" x-transition class="absolute bottom-full left-0 z-10 mb-1 w-full min-w-44 rounded-[10px] bg-rail-hover p-1 shadow-lg">
                     <a href="{{ route('home') }}" target="_blank" rel="noopener" class="flex items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-rail-line hover:text-white">
                         <x-admin.icon name="external" class="size-4!" /> {{ __('admin.layout.view_site') }}
                     </a>
@@ -80,9 +86,9 @@
                         </button>
                     </form>
                 </div>
-                <button type="button" x-on:click="card = ! card" x-bind:aria-expanded="card" class="flex w-full cursor-pointer items-center gap-2.5 rounded-lg p-3 text-left hover:bg-rail-hover">
+                <button type="button" x-on:click="card = ! card" x-bind:aria-expanded="card" class="rail-item flex w-full cursor-pointer items-center gap-2.5 rounded-lg p-3 text-left hover:bg-rail-hover [@media(max-height:860px)]:py-2">
                     <span class="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-amber-500 font-bold text-[#111]" aria-hidden="true">{{ $initial }}</span>
-                    <span class="min-w-0">
+                    <span class="rail-text min-w-0">
                         <span class="block truncate font-semibold text-white">{{ $user->name }}</span>
                         <span class="block truncate text-xs" title="{{ $user->email }}">{{ $user->role->label() }}</span>
                     </span>
@@ -90,7 +96,7 @@
             </div>
         </aside>
 
-        <div class="md:pl-[248px]">
+        <div class="transition-[padding] md:pl-[var(--rail)]">
             <header class="flex items-center justify-between gap-3 bg-rail px-[18px] pt-4 pb-3.5 text-white md:hidden">
                 <a href="{{ route('admin.dashboard') }}" class="flex min-w-0 items-center gap-2.5">
                     <span class="flex size-[30px] shrink-0 items-center justify-center rounded-lg bg-brand font-serif font-bold" aria-hidden="true">{{ mb_substr(site_name(), 0, 1) }}</span>
@@ -122,6 +128,7 @@
 
                 {{ $slot }}
             </main>
+            <x-admin.confirm-delete />
         </div>
 
         <nav @if (! $tabbar) hidden @endif aria-label="{{ __('admin.layout.quick_menu') }}"
