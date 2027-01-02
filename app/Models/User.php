@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -46,6 +48,24 @@ class User extends Authenticatable
     public function isSuperadmin(): bool
     {
         return $this->role === Role::Superadmin;
+    }
+
+    /**
+     * Stories this account published.
+     *
+     * @return HasMany<News, $this>
+     */
+    public function news(): HasMany
+    {
+        return $this->hasMany(News::class);
+    }
+
+    /**
+     * @return HasManyThrough<DailyView, News, $this>
+     */
+    public function dailyViews(): HasManyThrough
+    {
+        return $this->hasManyThrough(DailyView::class, News::class);
     }
 
     /**

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\DailyView;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -22,3 +23,5 @@ Schedule::command('views:flush')
     ->everyFiveMinutes()
     ->withoutOverlapping(10)
     ->when(fn () => config('pressmedia.views.buffer') === 'redis');
+
+Schedule::command('model:prune', ['--model' => [DailyView::class]])->daily();

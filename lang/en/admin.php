@@ -24,9 +24,14 @@ return [
     ],
     'dashboard' => [
         'title' => 'Dashboard',
-        'welcome' => 'Welcome back, :name.',
-        'empty_title' => 'Your newsroom is ready',
-        'empty_text' => 'News, categories and the other sections will appear here as they are added.',
+        'published_today' => 'Published today',
+        'drafts' => 'Drafts',
+        'scheduled' => 'Scheduled',
+        'views_today' => 'Views today',
+        'most_read' => 'Most read today',
+        'no_drafts' => 'No drafts waiting.',
+        'nothing_today' => 'Nothing published yet today.',
+        'no_views' => 'No readings yet today.',
     ],
     'layout' => [
         'quick_menu' => 'Quick menu',

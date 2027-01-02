@@ -6,6 +6,7 @@ namespace Database\Seeders;
 
 use App\Enums\SectionType;
 use App\Models\Category;
+use App\Models\DailyView;
 use App\Models\HomePlacement;
 use App\Models\HomeSection;
 use App\Models\Media;
@@ -309,6 +310,10 @@ class DemoSeeder extends Seeder
                 'published_at' => now()->subMinutes(10 + ($n < 8 ? $n * 8 : 60 + ($n - 8) * 95)),
             ]);
             $news->forceFill(['status' => 'published', 'announced_at' => now(), 'views' => 1000 - (($n * 37) % 40) * 20])->save();
+            // A spread over the last week, so the reports have something to show.
+            for ($ago = 0; $ago < 7; $ago++) {
+                DailyView::query()->insert(['news_id' => $news->id, 'day' => now()->subDays($ago)->toDateString(), 'views' => (($n * 37 + $ago * 11) % 40) + 3]);
+            }
             $news->body()->create(['body' => $body]);
             $news->tags()->attach(array_map(fn (string $tag) => Tag::named($tag)->id, $tags));
 

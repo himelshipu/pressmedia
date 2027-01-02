@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
@@ -60,6 +61,14 @@ class Reporter extends Model
     public function news(): HasMany
     {
         return $this->hasMany(News::class);
+    }
+
+    /**
+     * @return HasManyThrough<DailyView, News, $this>
+     */
+    public function dailyViews(): HasManyThrough
+    {
+        return $this->hasManyThrough(DailyView::class, News::class);
     }
 
     /**

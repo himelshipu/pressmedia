@@ -318,6 +318,7 @@ media            : id, path, sizes (json), width, height, alt, uploaded_by, time
 home_sections    : id, type, title, category_id (nullable), event_id (nullable),
                    items, style, sort_order, is_active
 home_placements  : id, home_section_id, news_id, position, expires_at (nullable)
+news_daily_views : id, news_id, day, views (৯০ দিন রাখা হয়)
 ads              : id, position, type (adsense|image), code, image, link,
                    starts_at, ends_at, is_active
 photocards       : id, news_id, image, template, created_by, created_at

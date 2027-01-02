@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -216,6 +217,14 @@ class News extends Model
     public function body(): HasOne
     {
         return $this->hasOne(NewsBody::class);
+    }
+
+    /**
+     * @return HasMany<DailyView, $this>
+     */
+    public function dailyViews(): HasMany
+    {
+        return $this->hasMany(DailyView::class);
     }
 
     /**

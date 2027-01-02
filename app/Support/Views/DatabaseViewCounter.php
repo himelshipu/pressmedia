@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Views;
 
+use App\Models\DailyView;
 use App\Models\News;
 
 /**
@@ -13,7 +14,9 @@ class DatabaseViewCounter implements ViewCounter
 {
     public function record(int $newsId): void
     {
-        News::query()->published()->whereKey($newsId)->toBase()->increment('views');
+        if (News::query()->published()->whereKey($newsId)->toBase()->increment('views') > 0) {
+            DailyView::add($newsId, 1);
+        }
     }
 
     public function flush(): int

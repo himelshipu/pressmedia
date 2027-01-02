@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\AdController;
+use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\Auth\PasswordResetController;
 use App\Http\Controllers\Admin\Auth\SessionController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -79,6 +80,8 @@ Route::middleware('staff')->group(function () {
             Route::get('users/{user}/edit', 'edit')->middleware('can:update,user')->name('users.edit');
             Route::put('users/{user}', 'update')->name('users.update');
         });
+
+        Route::get('analytics', AnalyticsController::class)->middleware('can:analytics.view')->name('analytics');
 
         Route::resource('ads', AdController::class)->except('show')->middleware('can:ads.manage');
 
