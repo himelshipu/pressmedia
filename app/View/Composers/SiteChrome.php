@@ -4,14 +4,12 @@ declare(strict_types=1);
 
 namespace App\View\Composers;
 
-use App\Models\Category;
 use App\Models\News;
 use App\Models\Page;
 use App\Models\SpecialEvent;
 use App\Support\ContentCache;
+use App\Support\SiteMenu;
 use App\Support\Snapshot;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\View\View;
 
 /**
@@ -19,14 +17,14 @@ use Illuminate\View\View;
  */
 class SiteChrome
 {
-    public function __construct(private readonly ContentCache $cache)
+    public function __construct(private readonly ContentCache $cache, private readonly SiteMenu $menu)
     {
     }
 
     public function compose(View $view): void
     {
         $chrome = $this->cache->remember('chrome', (int) config('pressmedia.cache.seconds'), fn (): array => [
-            'menu' => Snapshot::ofMany($this->menu()),
+            'menu' => $this->menu->build(),
             'breaking' => Snapshot::ofMany(News::query()->published()
                 ->with('category:id,slug')
                 ->where('is_breaking', true)
@@ -41,24 +39,10 @@ class SiteChrome
         ]);
 
         $view->with([
-            'menu' => Snapshot::restoreMany($chrome['menu']),
+            'menu' => collect($chrome['menu']),
             'breaking' => Snapshot::restoreMany($chrome['breaking']),
             'sitePages' => Snapshot::restoreMany($chrome['sitePages']),
             'activeEvent' => Snapshot::restoreMany($chrome['activeEvent'])->first(),
         ]);
-    }
-
-    /**
-     * @return Collection<int, Category>
-     */
-    private function menu(): Collection
-    {
-        return Category::query()
-            ->whereNull('parent_id')
-            ->where('is_active', true)
-            ->with(['children' => fn (Relation $query) => $query->where('is_active', true)])
-            ->orderBy('sort_order')
-            ->orderBy('id')
-            ->get(['id', 'name', 'slug', 'parent_id']);
     }
 }

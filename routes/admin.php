@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\ReporterController;
+use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\SpecialEventController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\UserController;
@@ -84,6 +85,11 @@ Route::middleware('staff')->group(function () {
         Route::get('analytics', AnalyticsController::class)->middleware('can:analytics.view')->name('analytics');
 
         Route::resource('ads', AdController::class)->except('show')->middleware('can:ads.manage');
+
+        Route::controller(SettingsController::class)->middleware('can:settings.manage')->group(function () {
+            Route::get('settings', 'edit')->name('settings.edit');
+            Route::put('settings', 'update')->name('settings.update');
+        });
 
         Route::resource('pages', PageController::class)->except('show')->middleware('can:settings.manage');
 

@@ -1,4 +1,4 @@
-<div class="masthead">
+<div @class(['masthead', 'centered' => setting('header_style') === 'centered'])>
     <div class="wrap">
         <div>
             <x-site.logo />

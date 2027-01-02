@@ -12,6 +12,9 @@
         <div class="cols">
             <div>
                 <x-site.logo />
+                @if ($words = setting('footer_text'))
+                    <p class="about">{{ $words }}</p>
+                @endif
                 <p class="about">
                     @if ($editor = setting('editor_name')) {{ __('site.editor') }}: {{ $editor }}<br> @endif
                     @if ($publisher = setting('publisher_name')) {{ __('site.publisher') }}: {{ $publisher }}<br> @endif
@@ -30,8 +33,8 @@
             <nav aria-label="{{ __('site.sections') }}">
                 <h2>{{ __('site.sections') }}</h2>
                 <ul>
-                    @foreach ($menu->take(5) as $category)
-                        <li><a href="{{ route('category', $category->slug) }}">{{ $category->name }}</a></li>
+                    @foreach ($menu->whereNotNull('id')->take(5) as $category)
+                        <li><a href="{{ $category['url'] }}">{{ $category['name'] }}</a></li>
                     @endforeach
                 </ul>
             </nav>

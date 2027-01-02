@@ -24,6 +24,10 @@
 
     @vite(['resources/css/front.css', 'resources/js/front.js'])
     <x-brand-style />
+    @if ($favicon = setting('favicon'))
+        <link rel="icon" href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($favicon) }}">
+        <link rel="apple-touch-icon" href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($favicon) }}">
+    @endif
 </head>
 <body {{ $attributes->class('site min-h-screen antialiased') }}>
     {{ $slot }}

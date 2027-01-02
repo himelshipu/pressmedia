@@ -10,6 +10,9 @@
 
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
     <x-brand-style />
+    @if ($favicon = setting('favicon'))
+        <link rel="icon" href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($favicon) }}">
+    @endif
 </head>
 <body {{ $attributes->class('min-h-screen bg-white font-sans text-neutral-900 antialiased') }}>
     {{ $slot }}

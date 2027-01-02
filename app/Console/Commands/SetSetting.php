@@ -31,8 +31,8 @@ class SetSetting extends Command
         $definitions = config('pressmedia.settings');
 
         // The feature list is changed one flag at a time; installed_at never.
-        if (! isset($definitions[$key]) || in_array($key, ['features', 'installed_at'], true)) {
-            $names = array_diff(array_keys($definitions), ['features', 'installed_at']);
+        if (! isset($definitions[$key]) || in_array($key, ['features', 'menu', 'installed_at'], true)) {
+            $names = array_diff(array_keys($definitions), ['features', 'menu', 'installed_at']);
             $this->components->error('Unknown setting. Use one of: '.implode(', ', $names).', features.<name>');
 
             return self::FAILURE;

@@ -13,7 +13,7 @@
     <nav class="mnav" aria-label="{{ __('site.sections') }}">
         <a href="{{ route('home') }}" @class(['on' => request()->routeIs('home')])>{{ __('site.home') }}</a>
         @foreach ($menu as $category)
-            <a href="{{ route('category', $category->slug) }}" @class(['on' => $current === $category->id])>{{ $category->name }}</a>
+            <a href="{{ $category['url'] }}" @class(['on' => $category['id'] && $current === $category['id']])>{{ $category['name'] }}</a>
         @endforeach
     </nav>
 
@@ -31,11 +31,11 @@
             <ul class="mt-4 divide-y divide-[var(--line)]">
                 @foreach ($menu as $category)
                     <li class="py-2.5">
-                        <a href="{{ route('category', $category->slug) }}" class="font-semibold">{{ $category->name }}</a>
-                        @if ($category->children->isNotEmpty())
+                        <a href="{{ $category['url'] }}" class="font-semibold">{{ $category['name'] }}</a>
+                        @if ($category['children'])
                             <div class="muted mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                                @foreach ($category->children as $child)
-                                    <a href="{{ route('category', $child->slug) }}">{{ $child->name }}</a>
+                                @foreach ($category['children'] as $child)
+                                    <a href="{{ $child['url'] }}">{{ $child['name'] }}</a>
                                 @endforeach
                             </div>
                         @endif

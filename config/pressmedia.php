@@ -9,6 +9,8 @@ $mode = HostingMode::tryFrom((string) env('APP_HOSTING')) ?? HostingMode::Shared
 
 return [
 
+    'version' => '1.0.0',
+
     /*
     |--------------------------------------------------------------------------
     | Hosting mode
@@ -137,6 +139,10 @@ return [
         'youtube_url' => ['system' => false, 'rules' => ['nullable', 'url', 'max:255']],
         'x_url' => ['system' => false, 'rules' => ['nullable', 'url', 'max:255']],
         'instagram_url' => ['system' => false, 'rules' => ['nullable', 'url', 'max:255']],
+        'favicon' => ['system' => false, 'rules' => ['nullable', 'string', 'max:255']],
+        'footer_text' => ['system' => false, 'rules' => ['nullable', 'string', 'max:500']],
+        // Arranged on the Settings page; empty means every category.
+        'menu' => ['system' => false, 'default' => [], 'rules' => ['present', 'array']],
         'home_layout' => ['system' => true, 'default' => 'classic', 'rules' => ['required', 'in:classic,magazine,modern']],
         'header_style' => ['system' => true, 'default' => 'default', 'rules' => ['required', 'in:default,centered']],
         'theme_color' => ['system' => true, 'default' => '#0b4f6c', 'rules' => ['required', 'hex_color']],

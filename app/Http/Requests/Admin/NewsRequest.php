@@ -9,6 +9,7 @@ use App\Models\HomeSection;
 use App\Models\News;
 use App\Models\SpecialEvent;
 use App\Support\BodySanitizer;
+use App\Support\Package;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -99,6 +100,10 @@ class NewsRequest extends FormRequest
             $action = $this->input('action');
             $goingLive = $action === 'publish' || ($action === 'save' && $news?->state() !== 'draft' && $news !== null);
             $body = (string) $this->input('body');
+
+            if ($action === 'publish' && ! $this->user()?->isSuperadmin() && app(Package::class)->blocksPublishing()) {
+                $validator->errors()->add('action', __('admin.package.blocked'));
+            }
 
             if ($goingLive && BodySanitizer::plainText($body) === '' && ! str_contains($body, '<img')) {
                 $validator->errors()->add('body', __('news.body_required'));

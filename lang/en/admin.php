@@ -33,6 +33,10 @@ return [
         'nothing_today' => 'Nothing published yet today.',
         'no_views' => 'No readings yet today.',
     ],
+    'package' => [
+        'expired' => 'This site\'s package has run out. Please renew it soon to keep publishing.',
+        'blocked' => 'Publishing is paused because this site\'s package has run out. Please renew it.',
+    ],
     'layout' => [
         'quick_menu' => 'Quick menu',
         'write' => 'Write',

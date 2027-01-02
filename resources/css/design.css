@@ -29,6 +29,8 @@
 
     /* Masthead */
     .masthead .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 22px; }
+    .masthead.centered .wrap { flex-direction: column; text-align: center; }
+    nav.main.centered .wrap { justify-content: center; }
     .logo { display: inline-block; font-family: var(--font-serif); font-weight: 700; font-size: 46px; letter-spacing: -.5px; color: var(--ink); line-height: 1; }
     .logo span { color: var(--brand-ink); }
     .logo img { display: block; height: 1em; width: auto; max-width: 260px; object-fit: contain; }

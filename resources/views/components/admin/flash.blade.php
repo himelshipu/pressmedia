@@ -1,3 +1,9 @@
+{{-- Deliberately says nothing about who the provider is. --}}
+@if (app(\App\Support\Package::class)->isExpired())
+    <x-admin.alert type="warning" class="mb-4">
+        {{ app(\App\Support\Package::class)->blocksPublishing() ? __('admin.package.blocked') : __('admin.package.expired') }}
+    </x-admin.alert>
+@endif
 @foreach (['status' => 'success', 'warning' => 'warning', 'error' => 'error'] as $key => $type)
     @if (session($key))
         <div x-data="{ shown: true }" x-show="shown" class="relative mb-4">
