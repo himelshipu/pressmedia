@@ -8,10 +8,13 @@ use App\Http\Controllers\Admin\Auth\PasswordResetController;
 use App\Http\Controllers\Admin\Auth\SessionController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\HomepageController;
+use App\Http\Controllers\Admin\LiveUpdateController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\PhotocardController;
 use App\Http\Controllers\Admin\ReporterController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\SpecialEventController;
@@ -62,6 +65,29 @@ Route::middleware('staff')->group(function () {
             Route::get('news/{news}/edit', 'edit')->middleware('can:update,news')->name('news.edit');
             Route::put('news/{news}', 'update')->name('news.update');
             Route::delete('news/{news}', 'destroy')->middleware('can:delete,news')->name('news.destroy');
+        });
+
+        Route::controller(LiveUpdateController::class)->middleware(['feature:live', 'can:live-updates.create'])->prefix('news/{news}/live')->name('news.live')->group(function () {
+            Route::get('/', 'index');
+            Route::post('/', 'store')->name('.store');
+            Route::delete('{update}', 'destroy')->whereNumber('update')->name('.destroy');
+        });
+
+        Route::controller(PhotocardController::class)->middleware(['feature:photocard', 'can:photocards.create'])->prefix('photocards')->name('photocards.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('{news}/create', 'create')->name('create');
+            Route::post('{news}', 'store')->name('store');
+            Route::delete('{photocard}', 'destroy')->name('destroy');
+        });
+
+        // The controller hides each type while its feature is off.
+        Route::controller(GalleryController::class)->middleware('can:news.write')->prefix('galleries')->name('galleries.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('create', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('{gallery}/edit', 'edit')->name('edit');
+            Route::put('{gallery}', 'update')->name('update');
+            Route::delete('{gallery}', 'destroy')->middleware('can:news.delete')->name('destroy');
         });
 
         Route::controller(MediaController::class)->middleware('can:upload,'.Media::class)->group(function () {

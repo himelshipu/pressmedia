@@ -18,7 +18,9 @@ class CacheAtEdge
     {
         $response = $next($request);
 
-        if ($request->isMethodCacheable() && in_array($response->getStatusCode(), [200, 301], true)) {
+        // A page that asked for a shorter time of its own keeps it.
+        if ($request->isMethodCacheable() && in_array($response->getStatusCode(), [200, 301], true)
+            && ! $response->headers->hasCacheControlDirective('s-maxage')) {
             $response->headers->set('Cache-Control', 'public, max-age=0, s-maxage='.(int) config('pressmedia.cache.edge_seconds'));
         }
 

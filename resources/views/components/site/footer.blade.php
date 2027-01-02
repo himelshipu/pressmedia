@@ -46,6 +46,12 @@
                         <li><a href="{{ route('reporters') }}">{{ __('site.reporters') }}</a></li>
                     @endfeature
                     <li><a href="{{ route('archive') }}">{{ __('site.archive') }}</a></li>
+                    @feature('video')
+                        <li><a href="{{ route('videos') }}">{{ __('site.videos') }}</a></li>
+                    @endfeature
+                    @feature('photos')
+                        <li><a href="{{ route('photos') }}">{{ __('site.photos') }}</a></li>
+                    @endfeature
                     @if ($event)
                         <li><a href="{{ route('event', $event->slug) }}">{{ __('site.events') }}</a></li>
                     @endif

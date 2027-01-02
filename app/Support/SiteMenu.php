@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support;
 
+use App\Enums\GalleryType;
 use App\Models\Category;
 use App\Models\Page;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -45,7 +46,15 @@ class SiteMenu
         $chosen = (array) setting('menu', []);
 
         if ($chosen === []) {
-            return array_values($categories->whereNull('parent_id')->map($entry)->all());
+            $menu = array_values($categories->whereNull('parent_id')->map($entry)->all());
+
+            foreach (GalleryType::cases() as $type) {
+                if ($type->enabled()) {
+                    $menu[] = ['id' => null, 'name' => (string) __('site.'.$type->route(), [], 'bn'), 'url' => route($type->route(), [], false), 'children' => []];
+                }
+            }
+
+            return $menu;
         }
 
         $pages = Page::query()->filled()->get(['id', 'title', 'slug'])->keyBy('id');

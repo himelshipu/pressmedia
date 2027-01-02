@@ -37,10 +37,19 @@ class NewsRequest extends FormRequest
             $this->merge([$flag => $this->boolean($flag)]);
         }
 
+        if ($this->maySendPush()) {
+            $this->merge(['send_push' => $this->boolean('send_push')]);
+        }
+
         $this->merge([
             'action' => $this->input('action', 'save'),
             'tags' => array_values(array_filter((array) $this->input('tags', []), fn ($tag) => is_string($tag) && trim($tag) !== '')),
         ]);
+    }
+
+    private function maySendPush(): bool
+    {
+        return feature('webpush') && (bool) $this->user()?->can(Permission::SendPush->value);
     }
 
     /**
@@ -80,6 +89,8 @@ class NewsRequest extends FormRequest
             'tags.*' => ['string', 'max:100'],
             'is_breaking' => ['boolean'],
             'is_lead' => ['boolean'],
+            // Absent for anyone who may not send alerts, which leaves the choice untouched.
+            ...($this->maySendPush() ? ['send_push' => ['boolean']] : []),
             ...(feature('live') ? ['is_live' => ['boolean']] : []),
             'slug' => ['nullable', 'string', 'max:150', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'],
             'excerpt' => ['nullable', 'string', 'max:500'],

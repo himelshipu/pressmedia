@@ -15,7 +15,7 @@ class SettingsRequest extends FormRequest
 {
     public const TEXT = [
         'site_name', 'tagline', 'editor_name', 'publisher_name', 'contact_address', 'contact_phone',
-        'facebook_url', 'youtube_url', 'x_url', 'instagram_url', 'footer_text',
+        'facebook_url', 'youtube_url', 'x_url', 'instagram_url', 'footer_text', 'prayer_city',
     ];
 
     public function authorize(): bool

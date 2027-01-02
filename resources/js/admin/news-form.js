@@ -1,10 +1,32 @@
 import { request } from './http';
+import { seoScore } from './seo';
 
 /** Shortcuts, the unsaved-changes warning and submitting of the news form. */
 export const newsForm = () => ({
     dirty: false,
     sending: false,
     details: false,
+    seo: seoScore({}),
+
+    init() {
+        this.score();
+    },
+
+    // Read the form after it has redrawn: pickers and tags fill their hidden fields late.
+    score() {
+        this.$nextTick(() => {
+            const fields = new FormData(this.$root);
+            const value = (name) => String(fields.get(name) ?? '');
+
+            this.seo = seoScore({
+                title: value('meta_title').trim() || value('title'),
+                summary: value('meta_description') + value('excerpt'),
+                hasImage: value('thumbnail_id') !== '',
+                caption: value('thumbnail_caption'),
+                tags: fields.getAll('tags[]').length,
+            });
+        });
+    },
 
     // One-line fields are textareas, so a long headline wraps instead of scrolling.
     grow(field) {

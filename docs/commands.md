@@ -33,6 +33,7 @@
 | `php artisan db:seed --class=DefaultHomeSectionsSeeder` | ডিফল্ট হোমপেজ সেকশন বসায় (সেকশন আগে থেকে থাকলে কিছু করে না) |
 | `php artisan news:publish-due` | সময় হয়ে যাওয়া নির্ধারিত খবর হাতে প্রকাশ (সাধারণত নিজে থেকে হয়) |
 | `php artisan views:flush` | Redis-এ জমা ভিউ সংখ্যা ডাটাবেসে লেখে (scheduler প্রতি ৫ মিনিটে নিজে চালায়; Redis না থাকলে লাগে না) |
+| `php artisan webpush:vapid` | **Web Push চালু করতে:** সাইটপ্রতি একবার কী বানিয়ে `.env`-এ লেখে। পরে বদলালে সব গ্রাহক হারাবে; push শুধু https সাইটে চলে |
 | `php artisan scout:import "App\\Models\\News"` | **শুধু VPS (Meilisearch):** আগের সব খবর সার্চে তোলে; নতুন সাইটে বা সার্চ সার্ভার বদলালে একবার |
 | `php artisan scout:sync-index-settings` | **শুধু VPS:** সার্চের সেটিং পাঠায়; `config/scout.php` বদলালে |
 

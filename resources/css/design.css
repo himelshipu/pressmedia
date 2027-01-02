@@ -64,6 +64,13 @@
     .drop a:hover { background: var(--alt); }
 
     .icon { width: 20px; height: 20px; display: inline-block; flex: none; border: 2px solid var(--ink2); border-radius: 50%; position: relative; }
+    .liveblog { margin-block: 30px; }
+    .liveblog ol { border-left: 2px solid var(--red, #c8102e); margin-left: 5px; }
+    .liveblog li { position: relative; padding: 0 0 22px 20px; }
+    .liveblog li::before { content: ""; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--red, #c8102e); }
+    .liveblog time { display: block; font-size: 13px; color: var(--ink2); }
+    .liveblog h3 { font-family: var(--font-serif); font-size: 19px; font-weight: 700; }
+    .liveblog p { white-space: pre-line; line-height: 1.8; }
     .searchform { display: flex; gap: 8px; max-width: 640px; margin-block: 16px 8px; }
     .searchform input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); padding: 8px 12px; font-size: 16px; }
     .icon.search::after { content: ""; position: absolute; width: 8px; height: 2px; background: var(--ink2); right: -7px; bottom: -3px; transform: rotate(45deg); }
@@ -391,4 +398,34 @@
         .sharebar > * { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
         .sharebar i { width: 22px; height: 22px; border-radius: 6px; background: var(--brand-soft); display: flex; align-items: center; justify-content: center; font-style: normal; color: var(--brand-ink); }
     }
+}
+
+/* Videos and photo albums. */
+@layer components {
+    .play { color: var(--brand-ink); font-size: .75em; }
+    .gallery { max-width: 900px; }
+    .gallery h1 { font-size: clamp(26px, 4vw, 38px); margin-block: 10px 4px; }
+    .gallery figure { margin-top: 22px; }
+    .gallery figure > img { width: 100%; height: auto; border-radius: 4px; }
+    .gallery figcaption { margin-top: 8px; color: var(--ink2); font-size: 14.5px; }
+    .gallery .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: #000; }
+    .gallery .frame iframe, .gallery .frame button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .gallery .frame button { cursor: pointer; }
+    .gallery .frame img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery .frame button span { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 68px; height: 48px; border-radius: 12px; background: rgb(0 0 0 / .75); color: #fff; font-size: 20px; }
+    .gallery .share-row { margin-top: 26px; }
+}
+
+/* Prayer times: a small fold-out beside the date, open in place in the phone menu. */
+@layer components {
+    .prayer { position: relative; }
+    .prayer summary { cursor: pointer; font-weight: 600; color: var(--brand-ink); list-style: none; white-space: nowrap; }
+    .prayer summary::after { content: " ▾"; }
+    .prayer summary::-webkit-details-marker { display: none; }
+    .prayer .box { position: absolute; top: calc(100% + 10px); left: 0; z-index: 30; width: 220px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); box-shadow: 0 12px 30px rgb(0 0 0 / .14); }
+    .prayer .box p { font-size: 12px; color: var(--ink2); margin-bottom: 6px; }
+    .prayer dl div { display: flex; justify-content: space-between; padding-block: 5px; border-top: 1px solid var(--line); font-size: 14px; }
+    .prayer dd { font-weight: 600; }
+    .prayer.in-drawer { margin-top: 14px; font-size: 14px; }
+    .prayer.in-drawer .box { position: static; width: auto; margin-top: 8px; box-shadow: none; }
 }

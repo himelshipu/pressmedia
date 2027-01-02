@@ -52,6 +52,7 @@ return [
         'dashboard' => 'Dashboard',
         'news' => 'News',
         'photocards' => 'Photocards',
+        'galleries' => 'Galleries',
         'homepage' => 'Homepage',
         'categories' => 'Categories',
         'events' => 'Events',

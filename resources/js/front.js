@@ -64,7 +64,92 @@ Alpine.data('share', (url, title) => ({
     },
 }));
 
+/**
+ * Breaking news alerts. The browser asks for permission only after a click,
+ * and the button stays hidden where push cannot work.
+ */
+Alpine.data('pushAlerts', (publicKey, address) => ({
+    supported: false,
+    on: false,
+    busy: false,
+    blocked: false,
+
+    async init() {
+        this.supported = window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window;
+
+        if (!this.supported) {
+            return;
+        }
+
+        const registration = await navigator.serviceWorker.getRegistration('/');
+        this.on = Boolean(await registration?.pushManager.getSubscription());
+    },
+
+    async toggle() {
+        this.busy = true;
+        this.blocked = false;
+
+        try {
+            await navigator.serviceWorker.register('/push-sw.js', { scope: '/' });
+            const registration = await navigator.serviceWorker.ready;
+            const current = await registration.pushManager.getSubscription();
+
+            if (current) {
+                await this.send('DELETE', { endpoint: current.endpoint });
+                await current.unsubscribe();
+                this.on = false;
+
+                return;
+            }
+
+            if ((await Notification.requestPermission()) !== 'granted') {
+                this.blocked = true;
+
+                return;
+            }
+
+            const subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: publicKey });
+            await this.send('POST', subscription.toJSON());
+            this.on = true;
+        } catch {
+            this.blocked = true;
+        } finally {
+            this.busy = false;
+        }
+    },
+
+    async send(method, body) {
+        const response = await fetch(address, {
+            method,
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(body),
+        });
+
+        if (!response.ok) {
+            throw new Error(`push ${response.status}`);
+        }
+    },
+}));
+
 Alpine.start();
+
+// A live story asks for its updates every minute, while somebody is looking.
+const live = document.querySelector('[data-live]');
+
+if (live) {
+    setInterval(async () => {
+        if (document.hidden) {
+            return;
+        }
+
+        const response = await fetch(live.dataset.live).catch(() => null);
+
+        if (response?.ok) {
+            // Our own server's escaped HTML.
+            live.innerHTML = await response.text();
+        }
+    }, 60_000);
+}
 
 // AdSense is fetched only when an advert is about to be seen.
 const adverts = document.querySelectorAll('[data-adsense]');

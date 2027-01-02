@@ -46,6 +46,7 @@ class PurgeEdgeCache
         return array_values(array_filter([
             route('home'),
             $news->url(),
+            $news->is_live ? route('live', $news->id) : null,
             $category ? route('category', $category->slug) : null,
             $category?->parent ? route('category', $category->parent->slug) : null,
         ]));

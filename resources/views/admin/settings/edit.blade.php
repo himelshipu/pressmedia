@@ -39,6 +39,15 @@
             </div>
         </x-admin.card>
 
+        @feature('prayer_time')
+            <x-admin.card :title="__('settings.prayer')">
+                <x-admin.select name="prayer_city" :label="__('settings.prayer_city')" :value="\App\Support\Prayer\PrayerTimes::city()"
+                    :options="collect(array_keys(config('pressmedia.prayer.cities')))->mapWithKeys(fn (string $city) => [$city => ucfirst($city)])->all()" />
+            </x-admin.card>
+        @else
+            <input type="hidden" name="prayer_city" value="{{ $value('prayer_city') }}">
+        @endfeature
+
         <x-admin.card :title="__('settings.menu')">
             <div x-data="menuBuilder(@js($menu))">
                 <p class="text-sm text-neutral-500">{{ __('settings.menu_hint') }}</p>

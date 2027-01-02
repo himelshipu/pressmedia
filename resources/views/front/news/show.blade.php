@@ -7,7 +7,7 @@
     }
     $crumbs[$category->name] = route('category', $category->slug);
     $reporter = $news->reporter;
-    $schema = [\App\Support\Seo\Schema::article($news), \App\Support\Seo\Schema::breadcrumbs($crumbs)];
+    $schema = [\App\Support\Seo\Schema::article($news, $updates), \App\Support\Seo\Schema::breadcrumbs($crumbs)];
     $updated = $news->updated_at && $news->updated_at->diffInMinutes($news->published_at, true) >= 5 && $news->updated_at->gt($news->published_at);
 @endphp
 <x-layouts.site :title="$news->meta_title ?: $news->title" :description="$news->meta_description ?: $news->excerpt" :current="$category->parent_id ?? $category->id" class="has-sharebar"
@@ -64,6 +64,15 @@
                 @if ($bodyParts[1] !== '')
                     <x-ad position="article_inline" class="inad" />
                     <div class="article-body">{!! $bodyParts[1] !!}</div>
+                @endif
+
+                @if ($updates)
+                    <section class="liveblog" aria-live="polite">
+                        <x-site.section-header :title="__('site.live_updates')" />
+                        <ol data-live="{{ route('live', $news->id, false) }}">
+                            @include('front.news.live-updates')
+                        </ol>
+                    </section>
                 @endif
 
                 @if ($news->tags->isNotEmpty())

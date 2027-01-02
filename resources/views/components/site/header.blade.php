@@ -26,7 +26,10 @@
                 <button type="button" x-on:click="drawer = false" class="p-2 text-2xl leading-none" aria-label="{{ __('site.close_menu') }}">×</button>
             </div>
             <p class="muted small mt-2">{{ \App\Support\BanglaDate::full(now()) }}<br>{{ \App\Support\BanglaDate::bongabdo(now()) }}</p>
-            <div class="mt-4 flex gap-2"><x-site.tools /></div>
+            <div class="mt-4 flex flex-wrap gap-2"><x-site.tools /></div>
+            @feature('prayer_time')
+                <x-site.prayer-times class="in-drawer" />
+            @endfeature
 
             <ul class="mt-4 divide-y divide-[var(--line)]">
                 @foreach ($menu as $category)

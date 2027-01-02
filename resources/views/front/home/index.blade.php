@@ -25,6 +25,10 @@
             </div>
         @elseif ($section->type === SectionType::Breaking)
             <x-site.ticker :items="$news" />
+        @elseif ($section->type->gallery())
+            <div class="wrap mt">
+                <x-home.galleries :section="$section" />
+            </div>
         @elseif ($section->type === SectionType::Event && $section->style === 'banner')
             <x-site.event-band :event="$section->event" :title="$section->heading()" />
         @else

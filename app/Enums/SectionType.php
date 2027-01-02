@@ -13,8 +13,7 @@ use App\Support\Home\Resolvers\MostReadResolver;
 use App\Support\Home\Resolvers\SectionResolver;
 
 /**
- * Kinds of homepage section. Video, photo and advert sections are added with
- * those features.
+ * Kinds of homepage section. Advert places are fixed by the layouts instead.
  */
 enum SectionType: string
 {
@@ -24,6 +23,14 @@ enum SectionType: string
     case MostRead = 'most_read';
     case Category = 'category';
     case Event = 'event';
+    case Video = 'video';
+    case Photo = 'photo';
+
+    /** The kind of gallery shown, for the sections that show galleries. */
+    public function gallery(): ?GalleryType
+    {
+        return GalleryType::tryFrom($this->value);
+    }
 
     /**
      * @return class-string<SectionResolver>
@@ -37,6 +44,8 @@ enum SectionType: string
             self::MostRead => MostReadResolver::class,
             self::Category => CategoryResolver::class,
             self::Event => EventResolver::class,
+            // Galleries are not stories; their component finds them.
+            self::Video, self::Photo => SectionResolver::class,
         };
     }
 
@@ -64,6 +73,6 @@ enum SectionType: string
     /** Offered when adding a section. */
     public function isAvailable(): bool
     {
-        return $this !== self::Event || feature('events');
+        return $this === self::Event ? feature('events') : ($this->gallery()?->enabled() ?? true);
     }
 }

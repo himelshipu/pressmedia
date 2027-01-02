@@ -34,7 +34,7 @@ class BrandImages
         } elseif ($source !== null) {
             // PNG, because not every phone accepts a WebP icon.
             $path = 'brand/icon-'.Str::uuid().'.png';
-            Storage::disk('public')->put($path, $this->images->read($source)->coverDown(180, 180)->encodeUsingFormat(Format::PNG)->toString());
+            Storage::disk('public')->put($path, $this->images->read($source)->coverDown(512, 512)->encodeUsingFormat(Format::PNG)->toString());
         }
 
         $this->settings->set($key, $path);

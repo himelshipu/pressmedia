@@ -8,6 +8,7 @@ use App\Auth\StaffUserProvider;
 use App\Enums\Permission;
 use App\Models\Ad;
 use App\Models\Category;
+use App\Models\Gallery;
 use App\Models\HomePlacement;
 use App\Models\HomeSection;
 use App\Models\Media;
@@ -61,6 +62,11 @@ class AppServiceProvider extends ServiceProvider
         // Surface N+1 queries during development without breaking live sites.
         Model::preventLazyLoading(! $this->app->isProduction());
 
+        // Push services want to know whom to contact; the site's address will do.
+        if (! config('webpush.vapid.subject')) {
+            config(['webpush.vapid.subject' => config('app.url')]);
+        }
+
         Auth::provider('staff', fn (Application $app, array $config) => new StaffUserProvider(
             $app->make('hash'),
             $config['model'],
@@ -98,7 +104,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $flush = fn () => $this->app->make(ContentCache::class)->flush();
 
-        foreach ([Ad::class, News::class, Category::class, Reporter::class, Page::class, SpecialEvent::class, Tag::class, Media::class, HomeSection::class, HomePlacement::class] as $model) {
+        foreach ([Ad::class, News::class, Category::class, Reporter::class, Page::class, SpecialEvent::class, Gallery::class, Tag::class, Media::class, HomeSection::class, HomePlacement::class] as $model) {
             Event::listen(["eloquent.saved: {$model}", "eloquent.deleted: {$model}"], $flush);
         }
     }

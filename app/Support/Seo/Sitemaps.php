@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Support\Seo;
 
+use App\Enums\GalleryType;
 use App\Models\Category;
+use App\Models\Gallery;
 use App\Models\News;
 use App\Models\Page;
 use App\Models\Reporter;
@@ -60,6 +62,18 @@ class Sitemaps
             if (feature('events')) {
                 foreach (SpecialEvent::query()->where('is_active', true)->where('starts_at', '<=', now())->get(['id', 'slug']) as $event) {
                     $addresses[] = route('event', $event->slug);
+                }
+            }
+
+            foreach (GalleryType::cases() as $type) {
+                if (! $type->enabled()) {
+                    continue;
+                }
+
+                $addresses[] = route($type->route());
+
+                foreach (Gallery::query()->published()->where('type', $type->value)->get(['id', 'slug', 'type']) as $gallery) {
+                    $addresses[] = $gallery->url();
                 }
             }
 

@@ -307,7 +307,7 @@ events           : id, name, slug, banner, description, color, starts_at, ends_a
 news             : id, category_id, event_id (nullable), reporter_id (nullable),
                    byline_text (nullable), user_id (কে প্রকাশ করেছেন), shoulder, title,
                    sub_title, slug, excerpt, thumbnail_id, thumbnail_caption,
-                   status (draft|published), is_breaking, is_lead, is_live,
+                   status (draft|published), is_breaking, is_lead, is_live, send_push, pushed_at,
                    meta_title, meta_description, published_at, views,
                    timestamps, soft deletes
 news_bodies      : news_id (PK), body (longtext)

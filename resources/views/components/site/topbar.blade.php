@@ -1,7 +1,12 @@
 @props(['pages'])
 <div class="topbar">
     <div class="wrap">
-        <div>{{ \App\Support\BanglaDate::full(now()) }} &nbsp;·&nbsp; {{ \App\Support\BanglaDate::bongabdo(now()) }}</div>
+        <div class="r">
+            <span>{{ \App\Support\BanglaDate::full(now()) }} &nbsp;·&nbsp; {{ \App\Support\BanglaDate::bongabdo(now()) }}</span>
+            @feature('prayer_time')
+                <x-site.prayer-times />
+            @endfeature
+        </div>
         <div class="r">
             <a href="{{ route('archive') }}">{{ __('site.archive') }}</a>
             @foreach (['advertise', 'contact'] as $slug)

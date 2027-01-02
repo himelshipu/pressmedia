@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Support\Home;
 
 use App\Enums\SectionType;
+use App\Models\Gallery;
 use App\Models\HomePlacement;
 use App\Models\HomeSection;
 use App\Models\News;
@@ -70,9 +71,11 @@ class HomePage
         foreach ($sections as $section) {
             // What the lead block shows is not repeated further down.
             $exclude = in_array($section->type, [SectionType::Lead, SectionType::Breaking], true) ? [] : $led;
-            $news = app($section->type->resolver())->resolve($section, $exclude);
+            $gallery = $section->type->gallery();
+            $news = $gallery === null ? app($section->type->resolver())->resolve($section, $exclude) : new Collection();
+            $empty = $gallery === null ? $news->isEmpty() : ! ($gallery->enabled() && Gallery::query()->published()->where('type', $gallery->value)->exists());
 
-            if ($news->isEmpty()) {
+            if ($empty) {
                 continue;
             }
 

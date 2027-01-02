@@ -118,6 +118,47 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Web Push
+    |--------------------------------------------------------------------------
+    |
+    | Push services that browsers use. A subscription elsewhere is refused.
+    |
+    */
+
+    'push' => [
+        'hosts' => [
+            'fcm.googleapis.com',
+            'android.googleapis.com',
+            'push.services.mozilla.com',
+            'push.apple.com',
+            'notify.windows.com',
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Prayer times
+    |--------------------------------------------------------------------------
+    |
+    | Cities the newsroom may choose, as latitude and longitude.
+    |
+    */
+
+    'prayer' => [
+        'cities' => [
+            'dhaka' => [23.8103, 90.4125],
+            'chattogram' => [22.3569, 91.7832],
+            'rajshahi' => [24.3745, 88.6042],
+            'khulna' => [22.8456, 89.5403],
+            'barishal' => [22.7010, 90.3535],
+            'sylhet' => [24.8949, 91.8687],
+            'rangpur' => [25.7439, 89.2752],
+            'mymensingh' => [24.7471, 90.4203],
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Known settings
     |--------------------------------------------------------------------------
     |
@@ -140,6 +181,7 @@ return [
         'x_url' => ['system' => false, 'rules' => ['nullable', 'url', 'max:255']],
         'instagram_url' => ['system' => false, 'rules' => ['nullable', 'url', 'max:255']],
         'favicon' => ['system' => false, 'rules' => ['nullable', 'string', 'max:255']],
+        'prayer_city' => ['system' => false, 'rules' => ['nullable', 'in:dhaka,chattogram,rajshahi,khulna,barishal,sylhet,rangpur,mymensingh']],
         'footer_text' => ['system' => false, 'rules' => ['nullable', 'string', 'max:500']],
         // Arranged on the Settings page; empty means every category.
         'menu' => ['system' => false, 'default' => [], 'rules' => ['present', 'array']],

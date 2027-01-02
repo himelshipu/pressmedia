@@ -16,7 +16,7 @@
 @endphp
 <x-admin.layout :title="$news->exists ? __('news.edit') : __('news.new')" focus>
     <form method="POST" action="{{ $news->exists ? route('admin.news.update', $news) : route('admin.news.store') }}"
-        x-data="newsForm" x-init="details = @js($details)" x-on:input="dirty = true" x-on:change="dirty = true" x-on:submit="submitting($event)"
+        x-data="newsForm" x-init="details = @js($details)" x-on:input="dirty = true; score()" x-on:change="dirty = true" x-on:submit="submitting($event)"
         x-on:keydown.window="shortcut($event)" x-on:keydown.enter="ignoreEnter($event)" x-on:keydown.escape.window="details = false"
         x-on:beforeunload.window="warn($event)">
         @csrf
@@ -31,8 +31,17 @@
             <x-admin.badge :color="['published' => 'green', 'scheduled' => 'blue', 'draft' => 'gray'][$state]" class="ml-1">{{ __('news.states.'.$state) }}</x-admin.badge>
             <span x-cloak x-show="dirty" class="truncate text-xs text-neutral-400">{{ __('news.unsaved') }}</span>
 
-            <x-admin.button type="button" variant="ghost" class="ml-auto" x-on:click="details = true" x-bind:aria-expanded="details" aria-controls="details">
+            @if ($news->exists && ! $isDraft && feature('photocard'))
+                <x-admin.button variant="ghost" class="max-sm:hidden" :href="route('admin.photocards.create', $news->id)">{{ __('photocards.title') }}</x-admin.button>
+            @endif
+            @if ($news->exists && $news->is_live && feature('live'))
+                <x-admin.button variant="ghost" class="ml-auto" :href="route('admin.news.live', $news)">{{ __('live.manage') }}</x-admin.button>
+            @endif
+
+            <x-admin.button type="button" variant="ghost" @class(['ml-auto' => ! ($news->exists && $news->is_live && feature('live'))]) x-on:click="details = true" x-bind:aria-expanded="details" aria-controls="details">
                 <x-admin.icon name="sliders" class="size-4!" /> {{ __('news.details') }}
+                <span aria-hidden="true" class="size-2 rounded-full" x-bind:class="{ good: 'bg-green-500', fair: 'bg-amber-500', poor: 'bg-red-500' }[seo.level]"></span>
+                <span class="sr-only" x-text="@js(__('news.seo_score')) + ' ' + seo.passed + '/5'"></span>
             </x-admin.button>
 
             {{-- On phones these sit at the bottom, under the thumb. --}}
@@ -127,6 +136,9 @@
                     <x-admin.input type="datetime-local" name="published_at" :label="__('news.publish_at')" :value="$news->published_at?->format('Y-m-d\TH:i')" :hint="__('news.publish_at_hint')" />
                     <div class="space-y-3">
                         <x-admin.checkbox name="is_breaking" :label="__('news.breaking')" :checked="$news->is_breaking" />
+                        @if (feature('webpush') && auth()->user()->can('push.send'))
+                            <x-admin.checkbox name="send_push" :label="__('news.send_push')" :checked="! $news->exists || $news->send_push" />
+                        @endif
                         <x-admin.checkbox name="is_lead" :label="__('news.lead')" :checked="$news->is_lead" />
                         @feature('live')
                             <x-admin.checkbox name="is_live" :label="__('news.live')" :checked="$news->is_live" />
@@ -150,6 +162,14 @@
 
                 <div class="space-y-4">
                     <h3 class="text-sm font-semibold">{{ __('news.seo') }}</h3>
+                    <ul class="space-y-1 text-sm" aria-label="{{ __('news.seo_score') }}">
+                        @foreach (__('news.seo_checks') as $check => $label)
+                            <li class="flex items-start gap-2" x-bind:class="seo.checks.{{ $check }} ? 'text-neutral-400' : 'text-neutral-900'">
+                                <span aria-hidden="true" class="w-4 shrink-0 font-bold" x-bind:class="seo.checks.{{ $check }} ? 'text-green-600' : 'text-red-600'" x-text="seo.checks.{{ $check }} ? '✓' : '✕'"></span>
+                                <span>{{ $label }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
                     <x-admin.input name="slug" :label="__('news.slug')" :value="$news->slug" :hint="__('news.slug_hint')" maxlength="150" />
                     <x-admin.textarea name="excerpt" :label="__('news.excerpt')" :value="$news->excerpt" :hint="__('news.excerpt_hint')" rows="3" maxlength="500" data-bijoy />
                     <x-admin.input name="meta_title" :label="__('news.meta_title')" :value="$news->meta_title" maxlength="255" data-bijoy />

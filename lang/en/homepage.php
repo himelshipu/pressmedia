@@ -10,8 +10,12 @@ return [
         'most_read' => 'Most read',
         'category' => 'Category block',
         'event' => 'Special event block',
+        'video' => 'Videos',
+        'photo' => 'Photo albums',
     ],
     'help' => [
+        'video' => 'The newest videos.',
+        'photo' => 'The newest photo albums.',
         'lead' => 'The top stories. Pinned first, then those marked “lead”, then the newest.',
         'breaking' => 'Breaking news of the last 24 hours.',
         'latest' => 'The newest stories from every category.',

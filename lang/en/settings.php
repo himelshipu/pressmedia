@@ -11,7 +11,7 @@ return [
     'logo' => 'Logo',
     'logo_hint' => 'A wide picture with a clear background. Without one the name is written out.',
     'favicon' => 'Browser tab icon',
-    'favicon_hint' => 'A square picture, at least 180 × 180.',
+    'favicon_hint' => 'A square picture, at least 512 × 512. It is also the icon of the admin app on phones.',
     'remove' => 'Remove',
     'contact' => 'Contact and social',
     'editor_name' => 'Editor',
@@ -28,6 +28,8 @@ return [
     'up' => 'Move up',
     'down' => 'Move down',
     'footer' => 'Footer',
+    'prayer' => 'Prayer times',
+    'prayer_city' => 'City the times are for',
     'footer_text' => 'A few words about the paper',
     'edit_pages' => 'Edit the footer pages',
 ];

@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Support\Seo;
 
+use App\Models\LiveUpdate;
 use App\Models\News;
 use App\Models\Reporter;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * Structured data for search engines. Nothing here may come from a user
@@ -50,9 +53,10 @@ class Schema
     /**
      * Needs category, reporter and thumbnail loaded.
      *
+     * @param  Collection<int, LiveUpdate>|null  $updates  of a live story
      * @return array<string, mixed>
      */
-    public static function article(News $news): array
+    public static function article(News $news, ?Collection $updates = null): array
     {
         $published = $news->published_at?->toIso8601String();
         $image = $news->thumbnail?->socialUrl();
@@ -80,6 +84,12 @@ class Schema
             'inLanguage' => 'bn',
             'author' => $author,
             'publisher' => self::organization(),
+            'liveBlogUpdate' => $updates?->map(fn (LiveUpdate $update): array => [
+                '@type' => 'BlogPosting',
+                'headline' => $update->title ?: Str::limit($update->content, 100),
+                'articleBody' => $update->content,
+                'datePublished' => $update->created_at->toIso8601String(),
+            ])->all(),
         ]);
     }
 

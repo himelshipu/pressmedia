@@ -27,6 +27,7 @@ class AdminMenu
         ['label' => 'admin.menu.dashboard', 'route' => 'admin.dashboard', 'icon' => 'home'],
         ['label' => 'admin.menu.news', 'route' => 'admin.news.index', 'icon' => 'news', 'ability' => 'news.view'],
         ['label' => 'admin.menu.photocards', 'route' => 'admin.photocards.index', 'icon' => 'image', 'ability' => 'photocards.create', 'feature' => 'photocard'],
+        ['label' => 'admin.menu.galleries', 'route' => 'admin.galleries.index', 'icon' => 'image', 'ability' => 'news.write', 'feature' => 'video|photos'],
         ['label' => 'admin.menu.homepage', 'route' => 'admin.homepage.index', 'icon' => 'layout', 'ability' => 'homepage.manage'],
         ['label' => 'admin.menu.categories', 'route' => 'admin.categories.index', 'icon' => 'folder', 'ability' => 'categories.manage'],
         ['label' => 'admin.menu.events', 'route' => 'admin.events.index', 'icon' => 'calendar', 'ability' => 'events.manage', 'feature' => 'events'],
@@ -56,7 +57,8 @@ class AdminMenu
                 return false;
             }
 
-            if (isset($item['feature']) && ! feature($item['feature'])) {
+            // "a|b" shows the entry while either is on.
+            if (isset($item['feature']) && ! array_filter(explode('|', $item['feature']), feature(...))) {
                 return false;
             }
 

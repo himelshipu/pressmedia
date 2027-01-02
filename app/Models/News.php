@@ -39,6 +39,7 @@ use Laravel\Scout\Searchable;
  * @property bool $is_breaking
  * @property bool $is_lead
  * @property bool $is_live
+ * @property bool $send_push
  * @property string|null $meta_title
  * @property string|null $meta_description
  * @property Carbon|null $published_at
@@ -46,7 +47,7 @@ use Laravel\Scout\Searchable;
  */
 #[Fillable([
     'category_id', 'event_id', 'reporter_id', 'byline_text', 'shoulder', 'title', 'sub_title', 'slug', 'excerpt',
-    'thumbnail_id', 'thumbnail_caption', 'is_breaking', 'is_lead', 'is_live', 'meta_title', 'meta_description',
+    'thumbnail_id', 'thumbnail_caption', 'is_breaking', 'is_lead', 'is_live', 'send_push', 'meta_title', 'meta_description',
     'published_at',
 ])]
 class News extends Model
@@ -68,6 +69,7 @@ class News extends Model
         'is_breaking' => false,
         'is_lead' => false,
         'is_live' => false,
+        'send_push' => false,
     ];
 
     /**
@@ -220,6 +222,16 @@ class News extends Model
     }
 
     /**
+     * Newest first.
+     *
+     * @return HasMany<LiveUpdate, $this>
+     */
+    public function liveUpdates(): HasMany
+    {
+        return $this->hasMany(LiveUpdate::class)->orderByDesc('created_at')->orderByDesc('id');
+    }
+
+    /**
      * @return HasMany<DailyView, $this>
      */
     public function dailyViews(): HasMany
@@ -245,6 +257,7 @@ class News extends Model
             'is_breaking' => 'boolean',
             'is_lead' => 'boolean',
             'is_live' => 'boolean',
+            'send_push' => 'boolean',
             'published_at' => 'datetime',
             'announced_at' => 'datetime',
         ];
